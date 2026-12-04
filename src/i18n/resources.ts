@@ -27,18 +27,6 @@ export const resources = {
         contact: "Contact",
         test: "Test",
       },
-      about: {
-        stats: {
-          team_one: "Team member",
-          team_other: "Team members",
-          publications_one: "Publication",
-          publications_other: "Publications",
-          blog_one: "Blog post",
-          blog_other: "Blog posts",
-          news_one: "News item",
-          news_other: "News items",
-        },
-      },
       home: {
         mission: "We research trustworthy intelligence for autonomous systems.",
         contactLab: "Contact us",
@@ -132,14 +120,6 @@ export const resources = {
         news: "소식",
         contact: "연락처",
         test: "테스트",
-      },
-      about: {
-        stats: {
-          team: "구성원",
-          publications: "연구 성과",
-          blog: "블로그",
-          news: "소식",
-        },
       },
       home: {
         mission: "자율 시스템을 위한 신뢰할 수 있는 지능을 연구합니다.",
