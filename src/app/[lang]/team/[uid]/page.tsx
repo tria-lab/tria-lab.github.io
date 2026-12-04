@@ -14,6 +14,7 @@ import {
   getTeam,
   getTeamMemberById,
   getTeamMemberImage,
+  staticUidParam,
 } from "@/lib/content/getTeam"
 import { SiGooglescholar, SiGithub } from "@icons-pack/react-simple-icons"
 import { ArrowRight, Mail, User } from "lucide-react"
@@ -26,7 +27,7 @@ import type { Person, WithContext } from "schema-dts"
 export async function generateStaticParams() {
   const { professors, students } = getTeam()
   return locales.flatMap((lang) =>
-    [...professors, ...students].map((member) => ({ lang, uid: member.uid })),
+    [...professors, ...students].map((member) => ({ lang, uid: staticUidParam(member.uid) })),
   )
 }
 

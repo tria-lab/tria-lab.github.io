@@ -79,3 +79,15 @@ export function getTeamMemberImage(uid: string): string | undefined {
 
   return `/team/${matches[0]}`
 }
+
+/**
+ * The `uid` value to return from `generateStaticParams()`.
+ *
+ * Next.js 16.4–16.5's dev server checks the percent-encoded request path against the raw
+ * static params under `output: "export"`, so every non-ASCII uid (all of ours) fails with
+ * "missing param … in generateStaticParams()". Encoding in dev only works around that, and
+ * builds keep the raw uid so exported folder names stay readable.
+ */
+export function staticUidParam(uid: string) {
+  return process.env.NODE_ENV === "development" ? encodeURIComponent(uid) : uid
+}

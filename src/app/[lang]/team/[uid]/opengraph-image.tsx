@@ -1,6 +1,6 @@
 import OpenGraphImage, { openGraphImageSize } from "@/components/OpenGraphImage"
 import { getTranslation, hasLocale, locales } from "@/i18n/config"
-import { getMemberName, getTeam, getTeamMemberById } from "@/lib/content/getTeam"
+import { getMemberName, getTeam, getTeamMemberById, staticUidParam } from "@/lib/content/getTeam"
 import { ImageResponse } from "@vercel/og"
 
 export const dynamic = "force-static"
@@ -10,7 +10,9 @@ export const contentType = "image/png"
 
 export function generateStaticParams() {
   const { professors, students } = getTeam()
-  return locales.flatMap((lang) => [...professors, ...students].map(({ uid }) => ({ lang, uid })))
+  return locales.flatMap((lang) =>
+    [...professors, ...students].map(({ uid }) => ({ lang, uid: staticUidParam(uid) })),
+  )
 }
 
 export default async function Image({
