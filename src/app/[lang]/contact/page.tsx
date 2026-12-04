@@ -35,14 +35,14 @@ export default async function Contact({ params }: PageProps<"/[lang]/contact">) 
       )}
 
       <section className="mb-12">
-        <div className="mb-8 grid gap-8 md:grid-cols-2">
-          <div>
-            <h3 className="mb-2 text-lg font-semibold">{t("contact.address")}</h3>
-            <p dangerouslySetInnerHTML={{ __html: address.replace(/\n/g, "<br/>") }} />
-          </div>
+        <div className="mb-8 grid gap-8">
           <div>
             <h3 className="mb-2 text-lg font-semibold">{t("contact.email")}</h3>
             <A href={`mailto:${email}`}>{email}</A>
+          </div>
+          <div>
+            <h3 className="mb-2 text-lg font-semibold">{t("contact.address")}</h3>
+            <p dangerouslySetInnerHTML={{ __html: address.replace(/\n/g, "<br/>") }} />
           </div>
         </div>
 
