@@ -4,7 +4,6 @@ import { formatDate, getTranslation, hasLocale, localePath, locales } from "@/i1
 import { localizedMetadata } from "@/i18n/metadata"
 import { getDirMetadata } from "@/lib/content/getMetadata"
 import { getPublications } from "@/lib/content/getPublications"
-import { getTeam } from "@/lib/content/getTeam"
 import { ArrowRight } from "lucide-react"
 import type { Metadata } from "next"
 
@@ -23,37 +22,12 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
   const { lang } = await params
   if (!hasLocale(lang)) return null
   const { t } = await getTranslation(lang)
-  const { professors, students } = getTeam()
   const publications = getPublications()
   const blogPosts = getDirMetadata(lang, "blog")
   const newsPosts = getDirMetadata(lang, "news")
   const latestPublication = publications[0]
   const latestBlog = blogPosts[0]
   const latestNews = newsPosts[0]
-  const teamCount = professors.length + students.length
-
-  const stats = [
-    {
-      count: teamCount,
-      label: t("home.stats.team", { count: teamCount }),
-      href: "/team",
-    },
-    {
-      count: publications.length,
-      label: t("home.stats.publications", { count: publications.length }),
-      href: "/publications",
-    },
-    {
-      count: blogPosts.length,
-      label: t("home.stats.blog", { count: blogPosts.length }),
-      href: "/blog",
-    },
-    {
-      count: newsPosts.length,
-      label: t("home.stats.news", { count: newsPosts.length }),
-      href: "/news",
-    },
-  ] as const
 
   return (
     <div className="overflow-x-clip">
@@ -84,38 +58,6 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
             </A>
           </div>
         </div>
-      </section>
-
-      <section aria-labelledby="home-snapshot" className="mx-auto max-w-6xl px-6 pb-20 lg:pb-28">
-        <ul className="grid border-y border-hongik-light-gray sm:grid-cols-2 lg:grid-cols-4">
-          {stats.map(({ count, label, href }, index) => (
-            <li
-              key={href}
-              className={`border-hongik-light-gray ${
-                index < stats.length - 1 ? "border-b" : ""
-              } ${index === 2 ? "sm:border-b-0" : ""} ${index % 2 === 0 ? "sm:border-r" : ""} ${
-                index === 1 ? "lg:border-r" : ""
-              } lg:border-b-0`}
-            >
-              <A
-                href={localePath(lang, href)}
-                className="group flex min-h-36 w-full flex-col items-start justify-between p-5 no-underline hover:bg-hongik-bright-gray hover:no-underline lg:min-h-40 lg:p-6"
-              >
-                <span className="text-4xl font-bold tracking-tight text-hongik-black tabular-nums lg:text-5xl">
-                  {count}
-                </span>
-                <span className="flex w-full items-center justify-between gap-4 text-hongik-stone-gray group-hover:text-hongik-medium-blue">
-                  {label}
-                  <ArrowRight
-                    aria-hidden="true"
-                    size={18}
-                    className="shrink-0 transition-transform group-hover:translate-x-1"
-                  />
-                </span>
-              </A>
-            </li>
-          ))}
-        </ul>
       </section>
 
       <section aria-labelledby="home-recent-work" className="bg-hongik-bright-gray">
