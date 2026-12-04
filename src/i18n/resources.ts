@@ -5,7 +5,6 @@ export const resources = {
         description: "TRustworthy Intelligence for Autonomous systems Laboratory",
       },
       nav: {
-        home: "Home",
         about: "About",
         team: "Team",
         publications: "Publications",
@@ -113,7 +112,6 @@ export const resources = {
         description: "TRustworthy Intelligence for Autonomous systems Laboratory",
       },
       nav: {
-        home: "홈",
         about: "소개",
         team: "구성원",
         publications: "연구 성과",

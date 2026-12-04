@@ -8,7 +8,6 @@ import { useState, useEffect } from "react"
 import { useTranslation } from "react-i18next"
 
 const navLinks = [
-  { href: "/", label: "home" },
   { href: "/about", label: "about" },
   { href: "/team", label: "team" },
   { href: "/publications", label: "publications" },
