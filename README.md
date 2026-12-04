@@ -4,7 +4,7 @@
 
 TRIA: **TR**ustworthy **I**ntelligence for **A**utonomous systems Laboratory
 
-This repository contains source code for the TRIA lab website.
+This repository contains source code for the TRIA Lab website.
 
 ## Configuration
 
