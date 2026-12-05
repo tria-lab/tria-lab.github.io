@@ -1,7 +1,9 @@
 import BlogMetadata from "@/components/BlogMetadata"
 import { A } from "@/components/Link"
+import Markdown from "@/components/Markdown"
 import { formatDate, getTranslation, hasLocale, localePath, locales } from "@/i18n/config"
 import { localizedMetadata } from "@/i18n/metadata"
+import getContent from "@/lib/content/getContent"
 import { getDirMetadata } from "@/lib/content/getMetadata"
 import { getPublications } from "@/lib/content/getPublications"
 import { ArrowRight, Rss } from "lucide-react"
@@ -27,6 +29,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
   const newsPosts = getDirMetadata(lang, "news")
   const latestBlogPosts = blogPosts.slice(0, 2)
   const latestNewsPosts = newsPosts.slice(0, 2)
+  const homeMd = getContent(lang, "home")
 
   return (
     <div className="overflow-x-clip">
@@ -58,6 +61,16 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
           </div>
         </div>
       </section>
+
+      {homeMd.content.trim() && (
+        <section className="border-t border-hongik-light-gray">
+          <div className="mx-auto max-w-6xl px-6 py-20 lg:py-28">
+            <div className="max-w-4xl">
+              <Markdown lang={lang}>{homeMd.content}</Markdown>
+            </div>
+          </div>
+        </section>
+      )}
 
       <section aria-labelledby="home-latest" className="border-t border-hongik-light-gray">
         <div className="mx-auto max-w-6xl px-6 py-20 lg:py-28">
