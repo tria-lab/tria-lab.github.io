@@ -2,6 +2,7 @@
 
 import { type Locale, localePath } from "@/i18n/config"
 import { cn } from "@/lib/utils"
+import { Globe } from "lucide-react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { useState, useEffect } from "react"
@@ -95,8 +96,9 @@ export default function Navbar({ lang }: { lang: Locale }) {
             hrefLang={alternateLang}
             lang={alternateLang}
             aria-label={t("nav.switchTo", { language: t(`language.${alternateLang}`) })}
-            className="hidden rounded-sm border border-hongik-light-gray px-2.5 py-1.5 text-sm font-medium no-underline transition-colors hover:border-hongik-medium-blue hover:text-hongik-medium-blue md:block"
+            className="hidden rounded-sm border border-hongik-light-gray px-2.5 py-1.5 text-sm font-medium no-underline transition-colors hover:border-hongik-medium-blue hover:text-hongik-medium-blue md:flex md:items-center md:gap-1.5"
           >
+            <Globe className="size-4" />
             {alternateLang === "ko" ? "한국어" : "English"}
           </Link>
 
@@ -168,8 +170,9 @@ export default function Navbar({ lang }: { lang: Locale }) {
                 hrefLang={alternateLang}
                 lang={alternateLang}
                 onClick={() => setIsOpen(false)}
-                className="block rounded-sm px-4 py-2 font-medium no-underline transition-colors hover:bg-[#f7fafc] hover:text-hongik-medium-blue"
+                className="flex items-center gap-2 rounded-sm px-4 py-2 font-medium no-underline transition-colors hover:bg-[#f7fafc] hover:text-hongik-medium-blue"
               >
+                <Globe className="size-4" />
                 {alternateLang === "ko" ? "한국어" : "English"}
               </Link>
             </li>
