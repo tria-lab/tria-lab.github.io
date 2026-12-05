@@ -18,7 +18,7 @@ export const resources = {
       page: {
         home: "Home",
         about: "About",
-        members: "Members",
+        team: "Team",
         publications: "Publications",
         blog: "Blog",
         news: "News",
@@ -110,7 +110,7 @@ export const resources = {
       page: {
         home: "홈",
         about: "소개",
-        members: "구성원",
+        team: "구성원",
         publications: "연구 성과",
         blog: "블로그",
         news: "소식",

@@ -13,7 +13,7 @@ import { ChevronRight, Mail, User } from "lucide-react"
 import Image from "next/image"
 import Link from "next/link"
 
-export default async function Members({ lang }: { lang: Locale }) {
+export default async function Team({ lang }: { lang: Locale }) {
   const { t } = await getTranslation(lang)
   const { professors, students } = getTeam()
 

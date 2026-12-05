@@ -46,7 +46,7 @@ export async function generateMetadata({
   const name = getMemberName(member, lang)
   return localizedMetadata({
     lang,
-    title: `${name} | ${t("page.members")}`,
+    title: `${name} | ${t("page.team")}`,
     path: `/team/${member.uid}`,
     imagePath: `/team/${member.uid}/opengraph-image`,
     description: lang === "ko" ? member.nameEn : member.nameKo,

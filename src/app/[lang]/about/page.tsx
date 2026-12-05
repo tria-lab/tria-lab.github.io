@@ -1,4 +1,4 @@
-import Members from "./Members"
+import Team from "./Team"
 import Markdown from "@/components/Markdown"
 import { getTranslation, hasLocale } from "@/i18n/config"
 import { localizedMetadata } from "@/i18n/metadata"
@@ -29,7 +29,7 @@ export default async function About({ params }: PageProps<"/[lang]/about">) {
         <Markdown lang={lang}>{about.content}</Markdown>
       </article>
 
-      <Members lang={lang} />
+      <Team lang={lang} />
     </div>
   )
 }
