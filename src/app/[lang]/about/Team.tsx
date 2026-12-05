@@ -12,6 +12,7 @@ import { SiGithub, SiGooglescholar } from "@icons-pack/react-simple-icons"
 import { ChevronRight, Mail, User } from "lucide-react"
 import Image from "next/image"
 import Link from "next/link"
+import { ViewTransition } from "react"
 
 export default async function Team({ lang }: { lang: Locale }) {
   const { t } = await getTranslation(lang)
@@ -39,22 +40,24 @@ export default async function Team({ lang }: { lang: Locale }) {
                   className="absolute inset-0 z-10 rounded-lg"
                   aria-label={t("team.profile", { name })}
                 />
-                <div className="mb-4 flex aspect-3/4 overflow-hidden">
-                  {imageSrc ? (
-                    <Image
-                      src={imageSrc}
-                      alt={name}
-                      width={1000}
-                      height={750}
-                      className="size-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03]"
-                    />
-                  ) : (
-                    <User
-                      className="size-full text-gray-200 transition-transform duration-300 ease-out group-hover:scale-[1.03]"
-                      strokeWidth={0.5}
-                    />
-                  )}
-                </div>
+                <ViewTransition name={`team-pfp-${uid}`}>
+                  <div className="mb-4 flex aspect-3/4 overflow-hidden">
+                    {imageSrc ? (
+                      <Image
+                        src={imageSrc}
+                        alt={name}
+                        width={1000}
+                        height={750}
+                        className="size-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03]"
+                      />
+                    ) : (
+                      <User
+                        className="size-full text-gray-200 transition-transform duration-300 ease-out group-hover:scale-[1.03]"
+                        strokeWidth={0.5}
+                      />
+                    )}
+                  </div>
+                </ViewTransition>
                 <h3 className="inline text-xl font-semibold">{name}</h3>{" "}
                 {googleScholar && (
                   <A href={googleScholar} title="Google Scholar" noIcon className="relative z-20">
@@ -92,23 +95,25 @@ export default async function Team({ lang }: { lang: Locale }) {
                 key={uid}
                 className="group relative flex items-center gap-4 border-b border-hongik-light-gray px-2 py-4 transition-colors hover:bg-hongik-bright-gray"
               >
-                <span className="flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-full bg-hongik-bright-gray">
-                  {imageSrc ? (
-                    <Image
-                      src={imageSrc}
-                      alt=""
-                      width={96}
-                      height={96}
-                      className="size-full object-cover"
-                    />
-                  ) : (
-                    <User
-                      aria-hidden="true"
-                      className="size-3/5 text-hongik-medium-gray"
-                      strokeWidth={1.5}
-                    />
-                  )}
-                </span>
+                <ViewTransition name={`team-pfp-${uid}`}>
+                  <span className="flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-full bg-hongik-bright-gray">
+                    {imageSrc ? (
+                      <Image
+                        src={imageSrc}
+                        alt=""
+                        width={96}
+                        height={96}
+                        className="size-full object-cover"
+                      />
+                    ) : (
+                      <User
+                        aria-hidden="true"
+                        className="size-3/5 text-hongik-medium-gray"
+                        strokeWidth={1.5}
+                      />
+                    )}
+                  </span>
+                </ViewTransition>
                 <div className="min-w-0 flex-1">
                   <h3 className="flex items-center gap-2 text-lg font-semibold">
                     <Link

@@ -105,21 +105,23 @@ export default async function TeamMemberPage({
     <div className="mx-auto max-w-4xl px-6 py-12">
       <JsonLd data={jsonLd} />
       <div className="flex flex-col gap-8 md:flex-row">
-        <div className="w-full max-w-75 shrink-0 rounded-sm border border-black/20">
-          {imageSrc ? (
-            <Image
-              src={imageSrc}
-              alt={name}
-              width={300}
-              height={400}
-              className="aspect-3/4 w-full rounded-lg object-cover"
-            />
-          ) : (
-            <div className="flex aspect-3/4 w-full items-center justify-center rounded-lg">
-              <User className="size-full text-gray-200" strokeWidth={0.5} />
-            </div>
-          )}
-        </div>
+        <ViewTransition name={`team-pfp-${member.uid}`}>
+          <div className="w-full max-w-75 shrink-0 rounded-sm border border-black/20">
+            {imageSrc ? (
+              <Image
+                src={imageSrc}
+                alt={name}
+                width={300}
+                height={400}
+                className="aspect-3/4 w-full rounded-lg object-cover"
+              />
+            ) : (
+              <div className="flex aspect-3/4 w-full items-center justify-center rounded-lg">
+                <User className="size-full text-gray-200" strokeWidth={0.5} />
+              </div>
+            )}
+          </div>
+        </ViewTransition>
 
         <div className="flex-1">
           <h1 className="text-4xl font-bold">{name}</h1>

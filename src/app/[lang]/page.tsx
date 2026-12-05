@@ -9,6 +9,7 @@ import { getDirMetadata } from "@/lib/content/getMetadata"
 import { getPublications } from "@/lib/content/getPublications"
 import { ArrowRight, Rss } from "lucide-react"
 import type { Metadata } from "next"
+import { ViewTransition } from "react"
 
 export function generateStaticParams() {
   return locales.map((lang) => ({ lang }))
@@ -104,22 +105,28 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
                   </div>
                   {latestPublications.length > 0 ? (
                     <div className="flex flex-col gap-10">
-                      {latestPublications.map((publication) => (
+                      {latestPublications.map((publication, index) => (
                         <article key={`${publication.date}-${publication.titleEn}`}>
-                          <h4 className="mb-3 text-2xl/snug font-semibold text-balance">
-                            <A href={publication.link}>
-                              {lang === "en" ? publication.titleEn : publication.titleKo}
-                            </A>
-                          </h4>
-                          <time
-                            dateTime={publication.date.replaceAll(".", "-")}
-                            className="mb-4 block text-sm text-zinc-500"
-                          >
-                            {formatDate(publication.date.replaceAll(".", "-"), lang)}
-                          </time>
-                          <p className="leading-relaxed text-pretty text-hongik-stone-gray">
-                            {lang === "en" ? publication.authorsEn : publication.authorsKo}
-                          </p>
+                          <ViewTransition name={`publication-title-${index}`}>
+                            <h4 className="mb-3 text-2xl/snug font-semibold text-balance">
+                              <A href={publication.link}>
+                                {lang === "en" ? publication.titleEn : publication.titleKo}
+                              </A>
+                            </h4>
+                          </ViewTransition>
+                          <ViewTransition name={`publication-date-${index}`}>
+                            <time
+                              dateTime={publication.date.replaceAll(".", "-")}
+                              className="mb-4 block text-sm text-zinc-500"
+                            >
+                              {formatDate(publication.date.replaceAll(".", "-"), lang)}
+                            </time>
+                          </ViewTransition>
+                          <ViewTransition name={`publication-authors-${index}`}>
+                            <p className="leading-relaxed text-pretty text-hongik-stone-gray">
+                              {lang === "en" ? publication.authorsEn : publication.authorsKo}
+                            </p>
+                          </ViewTransition>
                         </article>
                       ))}
                     </div>
@@ -151,10 +158,14 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
                     <div className="flex flex-col gap-10">
                       {latestBlogPosts.map((post) => (
                         <article key={post.slug}>
-                          <h4 className="mb-3 text-2xl/snug font-semibold text-balance">
-                            <A href={localePath(lang, `/blog/${post.slug}`)}>{post.title}</A>
-                          </h4>
-                          <BlogMetadata metadata={post} lang={lang} className="mb-4 flex-wrap" />
+                          <ViewTransition name={`blog-title-${post.slug}`}>
+                            <h4 className="mb-3 text-2xl/snug font-semibold text-balance">
+                              <A href={localePath(lang, `/blog/${post.slug}`)}>{post.title}</A>
+                            </h4>
+                          </ViewTransition>
+                          <ViewTransition name={`blog-meta-${post.slug}`}>
+                            <BlogMetadata metadata={post} lang={lang} className="mb-4 flex-wrap" />
+                          </ViewTransition>
                           <p className="leading-relaxed text-pretty text-hongik-stone-gray">
                             {post.excerpt}
                           </p>
@@ -189,12 +200,16 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
                     <div className="flex flex-col gap-10">
                       {latestNewsPosts.map((post) => (
                         <article key={post.slug}>
-                          <h4 className="mb-3 text-2xl/snug font-semibold text-balance">
-                            <A href={localePath(lang, `/news/${post.slug}`)}>{post.title}</A>
-                          </h4>
-                          <time dateTime={post.date} className="mb-4 block text-sm text-zinc-500">
-                            {formatDate(post.date, lang)}
-                          </time>
+                          <ViewTransition name={`news-title-${post.slug}`}>
+                            <h4 className="mb-3 text-2xl/snug font-semibold text-balance">
+                              <A href={localePath(lang, `/news/${post.slug}`)}>{post.title}</A>
+                            </h4>
+                          </ViewTransition>
+                          <ViewTransition name={`news-meta-${post.slug}`}>
+                            <time dateTime={post.date} className="mb-4 block text-sm text-zinc-500">
+                              {formatDate(post.date, lang)}
+                            </time>
+                          </ViewTransition>
                           <p className="leading-relaxed text-pretty text-hongik-stone-gray">
                             {post.excerpt}
                           </p>

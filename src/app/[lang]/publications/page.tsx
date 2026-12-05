@@ -5,6 +5,7 @@ import { localizedMetadata } from "@/i18n/metadata"
 import { getPublications } from "@/lib/content/getPublications"
 import { Rss } from "lucide-react"
 import type { Metadata } from "next"
+import { ViewTransition } from "react"
 
 export async function generateMetadata({
   params,
@@ -41,9 +42,17 @@ export default async function Publications({ params }: PageProps<"/[lang]/public
           {publications.length > 0 ? (
             publications.map(({ titleEn, titleKo, authorsEn, authorsKo, date, link }, index) => (
               <div key={index} className="border-b pb-6">
-                <h3 className="mb-2 text-xl font-medium">{lang === "en" ? titleEn : titleKo}</h3>
-                <p className="mb-2 text-zinc-600">{lang === "en" ? authorsEn : authorsKo}</p>
-                <p className="mb-2 text-zinc-600">{formatDate(date.replaceAll(".", "-"), lang)}</p>
+                <ViewTransition name={`publication-title-${index}`}>
+                  <h3 className="mb-2 text-xl font-medium">{lang === "en" ? titleEn : titleKo}</h3>
+                </ViewTransition>
+                <ViewTransition name={`publication-authors-${index}`}>
+                  <p className="mb-2 text-zinc-600">{lang === "en" ? authorsEn : authorsKo}</p>
+                </ViewTransition>
+                <ViewTransition name={`publication-date-${index}`}>
+                  <p className="mb-2 text-zinc-600">
+                    {formatDate(date.replaceAll(".", "-"), lang)}
+                  </p>
+                </ViewTransition>
                 <A href={link}>{t("common.read")}</A>
               </div>
             ))
