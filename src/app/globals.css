@@ -55,6 +55,8 @@ body {
 html {
   /* Keep layout width constant whether or not the page scrolls. */
   scrollbar-gutter: stable;
+  /* Keep keyboard focus clear of the fixed navbar and sticky year bands. */
+  scroll-padding-top: 9rem;
 }
 
 /* mapcn style */
@@ -64,5 +66,12 @@ html {
   }
   .maplibregl-popup-tip {
     @apply hidden!;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html,
+  body {
+    scroll-behavior: auto;
   }
 }

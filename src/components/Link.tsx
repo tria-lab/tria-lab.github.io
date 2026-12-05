@@ -13,7 +13,9 @@ function A({
 }) {
   const external = props.href?.startsWith("http://") || props.href?.startsWith("https://") || false
 
-  const E = external ? "a" : Link
+  // XML feeds are documents, not Next.js routes to prefetch or navigate client-side.
+  const xmlDocument = /\.xml(?:[?#]|$)/i.test(props.href)
+  const E = external || xmlDocument ? "a" : Link
 
   return (
     <E

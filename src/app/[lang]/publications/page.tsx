@@ -1,3 +1,4 @@
+import styles from "./Publications.module.css"
 import JsonLd, { publicationJsonLd } from "@/components/JsonLd"
 import { A } from "@/components/Link"
 import { formatDate, getTranslation, hasLocale, localePath } from "@/i18n/config"
@@ -21,43 +22,59 @@ export default async function Publications({ params }: PageProps<"/[lang]/public
   if (!hasLocale(lang)) return null
   const { t } = await getTranslation(lang)
   const publications = getPublications()
+  const years = [...new Set(publications.map(({ date }) => date.split(".")[0]))]
 
   return (
-    <div className="mx-auto max-w-4xl px-6 py-12">
+    <div className="mx-auto max-w-4xl px-6 py-12 wrap-anywhere">
       {publications.map((publication) => (
         <JsonLd key={publication.uid} data={publicationJsonLd({ lang, publication })} />
       ))}
       <h1 className="mb-8 text-4xl font-bold">
         {t("page.publications")}{" "}
-        <A target="_blank" href={localePath(lang, "/publications.xml")} className="text-zinc-500">
+        <A
+          target="_blank"
+          href={localePath(lang, "/publications.xml")}
+          className="text-zinc-500"
+          aria-label={lang === "en" ? "Publications RSS feed" : "논문 RSS 피드"}
+        >
           <Rss />
         </A>
       </h1>
-
-      <section className="mb-12">
-        <div className="space-y-8">
-          {publications.length > 0 ? (
-            publications.map(({ uid, titleEn, titleKo, authorsEn, authorsKo, date, link }) => (
-              <div key={uid} className="border-b pb-6">
-                <ViewTransition name={`publication-title-${uid}`}>
-                  <h3 className="mb-2 text-xl font-medium">{lang === "en" ? titleEn : titleKo}</h3>
-                </ViewTransition>
-                <ViewTransition name={`publication-authors-${uid}`}>
-                  <p className="mb-2 text-zinc-600">{lang === "en" ? authorsEn : authorsKo}</p>
-                </ViewTransition>
-                <ViewTransition name={`publication-date-${uid}`}>
-                  <p className="mb-2 text-zinc-600">
-                    {formatDate(date.replaceAll(".", "-"), lang)}
-                  </p>
-                </ViewTransition>
-                <A href={link}>{t("common.read")}</A>
-              </div>
-            ))
-          ) : (
-            <p className="text-lg text-zinc-600">{t("publications.empty")}</p>
-          )}
-        </div>
-      </section>
+      {publications.length > 0 ? (
+        years.map((year) => (
+          <section key={year} className={styles.year} aria-labelledby={`year-${year}`}>
+            <h2 id={`year-${year}`} className={styles.yearHeading}>
+              {year}
+            </h2>
+            <ul className={styles.list}>
+              {publications
+                .filter(({ date }) => date.startsWith(`${year}.`))
+                .map(({ uid, titleEn, titleKo, authorsEn, authorsKo, date, link }) => (
+                  <li key={uid} className={styles.entry}>
+                    <ViewTransition name={`publication-title-${uid}`}>
+                      <h3 className="mb-2 text-xl font-medium">
+                        {lang === "en" ? titleEn : titleKo}
+                      </h3>
+                    </ViewTransition>
+                    <ViewTransition name={`publication-authors-${uid}`}>
+                      <p className="mb-2 text-zinc-600">{lang === "en" ? authorsEn : authorsKo}</p>
+                    </ViewTransition>
+                    <ViewTransition name={`publication-date-${uid}`}>
+                      <p className="mb-2 text-zinc-600">
+                        <time dateTime={date.replaceAll(".", "-")}>
+                          {formatDate(date.replaceAll(".", "-"), lang)}
+                        </time>
+                      </p>
+                    </ViewTransition>
+                    <A href={link}>{t("common.read")}</A>
+                  </li>
+                ))}
+            </ul>
+          </section>
+        ))
+      ) : (
+        <p className="text-lg text-zinc-600">{t("publications.empty")}</p>
+      )}
     </div>
   )
 }

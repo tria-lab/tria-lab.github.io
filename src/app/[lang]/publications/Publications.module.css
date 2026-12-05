@@ -1,0 +1,51 @@
+/* Each section bounds its sticky year, which gives way to the next year. */
+.year {
+  position: relative;
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr);
+  gap: 24px;
+  padding-bottom: 40px;
+}
+
+.yearHeading {
+  position: sticky;
+  /* The fixed site header is 70px tall; leave a 16px gap on desktop. */
+  top: 86px;
+  align-self: start;
+  z-index: 10;
+  margin: 0;
+  padding-block: 8px;
+  background: white;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.3;
+  font-variant-numeric: tabular-nums;
+}
+
+.list {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.entry {
+  padding: 8px 0 24px;
+  border-bottom: 1px solid #d4d4d8;
+}
+
+.entry + .entry {
+  padding-top: 24px;
+}
+
+@media (max-width: 568px) {
+  .year {
+    display: block;
+  }
+
+  .yearHeading {
+    top: 70px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid #d4d4d8;
+  }
+}
