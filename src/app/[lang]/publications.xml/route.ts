@@ -1,9 +1,7 @@
 import { getTranslation, hasLocale, localePath, locales } from "@/i18n/config"
 import { siteConfig } from "@/lib/config"
+import { getPublications } from "@/lib/content/getPublications"
 import { Feed } from "feed"
-import fs from "fs"
-import { load } from "js-yaml"
-import { z } from "zod"
 
 export const dynamic = "force-static"
 export const revalidate = false
@@ -12,22 +10,13 @@ export function generateStaticParams() {
   return locales.map((lang) => ({ lang }))
 }
 
-const publicationSchema = z.object({
-  titleEn: z.string().min(1),
-  titleKo: z.string().min(1),
-  authorsEn: z.string(),
-  authorsKo: z.string(),
-  date: z.string(),
-  link: z.url(),
-})
+const parseDate = (date: string) => new Date(`${date.replaceAll(".", "-")}T00:00:00Z`)
 
 export async function GET(_request: Request, { params }: { params: Promise<{ lang: string }> }) {
   const { lang } = await params
   if (!hasLocale(lang)) return new Response(null, { status: 404 })
   const { t } = await getTranslation(lang)
-  const publications = z
-    .array(publicationSchema)
-    .parse(load(fs.readFileSync("src/content/publications.yaml", "utf8")))
+  const publications = getPublications()
   const siteUrl = siteConfig.url
   const feedUrl = `${siteUrl}${localePath(lang, "/publications")}`
 
@@ -38,7 +27,7 @@ export async function GET(_request: Request, { params }: { params: Promise<{ lan
     link: feedUrl,
     language: lang,
     copyright: `© ${new Date().getFullYear()} ${siteConfig.title}`,
-    updated: publications[0] ? new Date(publications[0].date) : new Date(),
+    updated: publications[0] ? parseDate(publications[0].date) : new Date(),
   })
 
   for (const pub of publications) {
@@ -48,7 +37,7 @@ export async function GET(_request: Request, { params }: { params: Promise<{ lan
       link: pub.link,
       description: `${lang === "en" ? pub.authorsEn : pub.authorsKo} - ${pub.date}`,
       author: (lang === "en" ? pub.authorsEn : pub.authorsKo).split(", ").map((a) => ({ name: a })),
-      date: new Date(pub.date.replace(/\./g, "-")),
+      date: parseDate(pub.date),
     })
   }
 
