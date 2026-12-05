@@ -15,10 +15,12 @@ export type Metadata = {
 }
 
 export function getDirMetadata(lang: Locale, dir: string): Metadata[] {
+  const suffix = `.${lang}.md`
+
   return fs
-    .readdirSync(`src/content/${lang}/${dir}/`)
-    .filter((file) => file.endsWith(".md"))
-    .map((filename) => getFileMetadata(lang, `${dir}/${filename.slice(0, -3)}`))
+    .readdirSync(`src/content/markdown/${dir}/`)
+    .filter((file) => file.endsWith(suffix))
+    .map((filename) => getFileMetadata(lang, `${dir}/${filename.slice(0, -suffix.length)}`))
     .sort((a, b) => {
       const dateDifference = new Date(b.date).getTime() - new Date(a.date).getTime()
       return dateDifference || b.slug.localeCompare(a.slug)
@@ -26,7 +28,7 @@ export function getDirMetadata(lang: Locale, dir: string): Metadata[] {
 }
 
 export function getFileMetadata(lang: Locale, filepath: string) {
-  const filePath = `src/content/${lang}/${filepath}.md`
+  const filePath = `src/content/markdown/${filepath}.${lang}.md`
   const content = fs.readFileSync(filePath, "utf8")
   const matterResult = matter(content)
 

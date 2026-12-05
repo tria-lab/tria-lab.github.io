@@ -5,7 +5,7 @@ import path from "path"
 
 export default function getMdContent(lang: Locale, filepath: string) {
   try {
-    const file = path.join("src/content", lang, `${filepath}.md`)
+    const file = path.join("src/content/markdown", `${filepath}.${lang}.md`)
     const content = fs.readFileSync(file, "utf8")
 
     return matter(content)
