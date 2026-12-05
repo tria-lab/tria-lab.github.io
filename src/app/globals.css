@@ -1,6 +1,8 @@
 @import "pretendard-gov/dist/web/variable/pretendardvariable-gov-dynamic-subset.css";
 @import "tailwindcss";
 @import "sonner/dist/styles.css";
+/* Layered so Tailwind utilities can override it (see src/components/Markdown/Image.tsx). */
+@import "react-medium-image-zoom/dist/styles.css" layer(components);
 
 @theme {
   --font-sans: "Pretendard GOV Variable";

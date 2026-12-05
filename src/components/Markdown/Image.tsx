@@ -5,6 +5,7 @@ import { cn } from "@/lib/utils"
 import Image from "next/image"
 import { useState } from "react"
 import { useTranslation } from "react-i18next"
+import Zoom from "react-medium-image-zoom"
 
 const getImageMetadata = (alt: string) => {
   const metadataPattern = /(?:^|\s)(?:width|w)=(\d+)(?=\s|$)/i
@@ -53,21 +54,45 @@ export default function ImageNode({ alt, src }: { alt: string; src: string }) {
     <span
       data-testid="image-wrapper"
       className={cn(
-        "relative mx-auto my-4 mt-4 mb-8 flex w-full max-w-full overflow-hidden rounded-md shadow-md",
+        "relative mx-auto my-4 mt-4 mb-8 flex w-full max-w-full overflow-hidden rounded-md shadow-md *:data-rmiz:w-full",
         isLoaded ? "min-h-auto" : "min-h-75",
       )}
       style={image.width && image.width > 0 ? { maxWidth: `${image.width}px` } : undefined}
     >
-      <Image
-        className="h-auto w-full object-cover brightness-90 transition-all duration-300 hover:brightness-100"
-        src={resolvedSrc}
-        alt={image.alt || t("common.image")}
-        unoptimized
-        onLoad={() => setIsLoaded(true)}
-        sizes="(max-width: 800px) 100vw, 800px"
-        width={1}
-        height={1}
-      />
+      <Zoom
+        wrapElement="span"
+        a11yNameButtonZoom={t("common.zoomImage")}
+        a11yNameButtonUnzoom={t("common.unzoomImage")}
+        classDialog={cn(
+          // Frosted white glass behind the zoomed image instead of the library's solid white.
+          // Fade the blur in and out along with the tint.
+          "*:data-rmiz-modal-overlay:transition-[background-color,backdrop-filter] *:data-rmiz-modal-overlay:duration-300",
+          "*:data-[rmiz-modal-overlay=visible]:bg-white/60",
+          "*:data-[rmiz-modal-overlay=visible]:backdrop-blur-xl *:data-[rmiz-modal-overlay=visible]:backdrop-saturate-150",
+        )}
+      >
+        <Image
+          className={cn(
+            "h-auto w-full object-cover",
+            // Same hover zoom as the /team profile photos.
+            "transition-transform duration-300 ease-out hover:scale-[1.03]",
+            // While zoomed, react-medium-image-zoom hides this image with an inline
+            // `visibility: hidden` but keeps re-measuring it, and the overlay has taken its
+            // hover. Keep it grown until the zoom closes, or the zoomed copy jumps.
+            "[@media(hover:hover)]:in-[[data-rmiz-content][style*=hidden]]:scale-[1.03]",
+            // Grow on keyboard focus of the zoom button too, so a zoom opened from the
+            // keyboard starts from the same size it is held at.
+            "[@media(hover:hover)]:in-[[data-rmiz]:has([data-rmiz-btn-zoom]:focus-visible)]:scale-[1.03]",
+          )}
+          src={resolvedSrc}
+          alt={image.alt || t("common.image")}
+          unoptimized
+          onLoad={() => setIsLoaded(true)}
+          sizes="(max-width: 800px) 100vw, 800px"
+          width={1}
+          height={1}
+        />
+      </Zoom>
     </span>
   )
 }
