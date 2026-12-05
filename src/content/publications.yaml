@@ -1,18 +1,23 @@
-- titleEn: Paper 3
+# `uid`s must be unique. They are used to link publications from research.yaml.
+
+- uid: paper-3
+  titleEn: Paper 3
   titleKo: 논문 3
   authorsEn: Author A, Author B, Author C
   authorsKo: 저자 A, 저자 B, 저자 C
   date: "2026.01.01"
   link: https://domain.example
 
-- titleEn: Paper 2
+- uid: paper-2
+  titleEn: Paper 2
   titleKo: 논문 2
   authorsEn: Author A, Author B, Author C
   authorsKo: 저자 A, 저자 B, 저자 C
   date: "2025.04.10"
   link: https://domain.example
 
-- titleEn: Paper 1
+- uid: paper-1
+  titleEn: Paper 1
   titleKo: 논문 1
   authorsEn: Author A, Author B, Author C
   authorsKo: 저자 A, 저자 B, 저자 C

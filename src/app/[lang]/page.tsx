@@ -35,9 +35,9 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
 
   return (
     <div className="overflow-x-clip">
-      <section className="mx-auto grid max-w-6xl gap-12 px-6 py-20 md:grid-cols-[minmax(0,3fr)_minmax(16rem,2fr)] md:items-end lg:py-28">
+      <section className="mx-auto grid max-w-6xl gap-12 px-6 py-20 md:grid-cols-[minmax(0,3fr)_minmax(16rem,2fr)] md:items-end md:py-28">
         <div className="min-w-0">
-          <h1 className="mb-6 text-5xl font-bold tracking-tight text-balance sm:text-6xl lg:text-7xl">
+          <h1 className="mb-6 text-5xl font-bold tracking-tight text-balance sm:text-6xl md:text-7xl">
             TRIA Lab
           </h1>
           <p className="max-w-3xl text-lg/relaxed font-semibold text-pretty text-hongik-dark-gray sm:text-xl">
@@ -66,7 +66,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
 
       {homeMd.content.trim() && (
         <section className="border-t border-hongik-light-gray">
-          <div className="mx-auto max-w-6xl px-6 py-20 lg:py-28">
+          <div className="mx-auto max-w-6xl px-6 py-20 md:py-28">
             <div className="max-w-4xl">
               <Markdown lang={lang}>{homeMd.content}</Markdown>
             </div>
@@ -76,7 +76,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
 
       {showLatest && (
         <section aria-labelledby="home-latest" className="border-t border-hongik-light-gray">
-          <div className="mx-auto max-w-6xl px-6 py-20 lg:py-28">
+          <div className="mx-auto max-w-6xl px-6 py-20 md:py-28">
             <h2 id="home-latest" className="mb-10 text-3xl font-bold tracking-tight text-balance">
               {t("home.latestFromLab")}
             </h2>
@@ -105,16 +105,16 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
                   </div>
                   {latestPublications.length > 0 ? (
                     <div className="flex flex-col gap-10">
-                      {latestPublications.map((publication, index) => (
-                        <article key={`${publication.date}-${publication.titleEn}`}>
-                          <ViewTransition name={`publication-title-${index}`}>
+                      {latestPublications.map((publication) => (
+                        <article key={publication.uid}>
+                          <ViewTransition name={`publication-title-${publication.uid}`}>
                             <h4 className="mb-3 text-2xl/snug font-semibold text-balance">
                               <A href={publication.link}>
                                 {lang === "en" ? publication.titleEn : publication.titleKo}
                               </A>
                             </h4>
                           </ViewTransition>
-                          <ViewTransition name={`publication-date-${index}`}>
+                          <ViewTransition name={`publication-date-${publication.uid}`}>
                             <time
                               dateTime={publication.date.replaceAll(".", "-")}
                               className="mb-4 block text-sm text-zinc-500"
@@ -122,7 +122,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
                               {formatDate(publication.date.replaceAll(".", "-"), lang)}
                             </time>
                           </ViewTransition>
-                          <ViewTransition name={`publication-authors-${index}`}>
+                          <ViewTransition name={`publication-authors-${publication.uid}`}>
                             <p className="leading-relaxed text-pretty text-hongik-stone-gray">
                               {lang === "en" ? publication.authorsEn : publication.authorsKo}
                             </p>
@@ -230,7 +230,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         aria-labelledby="home-contact"
         className="bg-hongik-midnight-blue text-hongik-white selection:bg-hongik-white selection:text-hongik-black!"
       >
-        <div className="mx-auto grid max-w-6xl gap-8 px-6 py-16 md:grid-cols-[minmax(0,3fr)_minmax(12rem,1fr)] md:items-end lg:py-20">
+        <div className="mx-auto grid max-w-6xl gap-8 px-6 py-16 md:grid-cols-[minmax(0,3fr)_minmax(12rem,1fr)] md:items-end md:py-20">
           <div>
             <h2
               id="home-contact"

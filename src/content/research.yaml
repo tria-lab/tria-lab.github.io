@@ -1,0 +1,30 @@
+- titleEn: Research 1
+  titleKo: 연구 1
+  # Path under `public/`. Optional.
+  # image: /research/research-1.avif
+  # imageAltEn:
+  # imageAltKo:
+  descriptionEn: | # Markdown
+    First paragraph describing **Research 1**.
+
+    Second paragraph.
+  descriptionKo: | # Markdown
+    **연구 1**을 설명하는 첫 번째 문단입니다.
+
+    두 번째 문단입니다.
+  publications: # `uid`s from publications.yaml, shown newest first
+    - paper-3
+    - paper-1
+
+- titleEn: Research 2
+  titleKo: 연구 2
+  descriptionEn: |
+    First paragraph describing **Research 2**.
+
+    Second paragraph.
+  descriptionKo: |
+    **연구 2**를 설명하는 첫 번째 문단입니다.
+
+    두 번째 문단입니다.
+  publications:
+    - paper-2

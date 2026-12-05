@@ -9,6 +9,7 @@ import { useTranslation } from "react-i18next"
 
 const navLinks = [
   { href: "/about", label: "about" },
+  { href: "/research", label: "research" },
   { href: "/contact", label: "contact" },
 ] as const satisfies { href: string; label: string }[]
 
@@ -63,7 +64,7 @@ export default function Navbar({ lang }: { lang: Locale }) {
             {/* Empty logo */}
           </Link>
 
-          <nav className="hidden lg:block">
+          <nav className="hidden md:block">
             <ul className="m-0 flex list-none items-center gap-8 p-0">
               {navLinks.map((link) => (
                 <li key={link.href}>
@@ -94,14 +95,14 @@ export default function Navbar({ lang }: { lang: Locale }) {
             hrefLang={alternateLang}
             lang={alternateLang}
             aria-label={t("nav.switchTo", { language: t(`language.${alternateLang}`) })}
-            className="hidden rounded-sm border border-hongik-light-gray px-2.5 py-1.5 text-sm font-medium no-underline transition-colors hover:border-hongik-medium-blue hover:text-hongik-medium-blue lg:block"
+            className="hidden rounded-sm border border-hongik-light-gray px-2.5 py-1.5 text-sm font-medium no-underline transition-colors hover:border-hongik-medium-blue hover:text-hongik-medium-blue md:block"
           >
             {alternateLang === "ko" ? "한국어" : "English"}
           </Link>
 
           <button
             onClick={() => setIsOpen(!isOpen)}
-            className="flex cursor-pointer flex-col gap-1.5 border-none bg-none p-2 lg:hidden"
+            className="flex cursor-pointer flex-col gap-1.5 border-none bg-none p-2 md:hidden"
             aria-label={t("nav.toggle")}
             aria-expanded={isOpen}
           >

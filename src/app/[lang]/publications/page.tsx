@@ -24,11 +24,8 @@ export default async function Publications({ params }: PageProps<"/[lang]/public
 
   return (
     <div className="mx-auto max-w-4xl px-6 py-12">
-      {publications.map((publication, index) => (
-        <JsonLd
-          key={`${publication.link}-${index}`}
-          data={publicationJsonLd({ lang, publication })}
-        />
+      {publications.map((publication) => (
+        <JsonLd key={publication.uid} data={publicationJsonLd({ lang, publication })} />
       ))}
       <h1 className="mb-8 text-4xl font-bold">
         {t("page.publications")}{" "}
@@ -40,15 +37,15 @@ export default async function Publications({ params }: PageProps<"/[lang]/public
       <section className="mb-12">
         <div className="space-y-8">
           {publications.length > 0 ? (
-            publications.map(({ titleEn, titleKo, authorsEn, authorsKo, date, link }, index) => (
-              <div key={index} className="border-b pb-6">
-                <ViewTransition name={`publication-title-${index}`}>
+            publications.map(({ uid, titleEn, titleKo, authorsEn, authorsKo, date, link }) => (
+              <div key={uid} className="border-b pb-6">
+                <ViewTransition name={`publication-title-${uid}`}>
                   <h3 className="mb-2 text-xl font-medium">{lang === "en" ? titleEn : titleKo}</h3>
                 </ViewTransition>
-                <ViewTransition name={`publication-authors-${index}`}>
+                <ViewTransition name={`publication-authors-${uid}`}>
                   <p className="mb-2 text-zinc-600">{lang === "en" ? authorsEn : authorsKo}</p>
                 </ViewTransition>
-                <ViewTransition name={`publication-date-${index}`}>
+                <ViewTransition name={`publication-date-${uid}`}>
                   <p className="mb-2 text-zinc-600">
                     {formatDate(date.replaceAll(".", "-"), lang)}
                   </p>

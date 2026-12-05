@@ -44,6 +44,7 @@ describe("publicationJsonLd", () => {
     const data = publicationJsonLd({
       lang: "ko",
       publication: {
+        uid: "trustworthy-autonomous-systems",
         titleEn: "Trustworthy Autonomous Systems",
         titleKo: "신뢰할 수 있는 자율 시스템",
         authorsEn: "Alice Kim, Bob Lee",

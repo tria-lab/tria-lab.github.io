@@ -6,6 +6,7 @@ export const resources = {
       },
       nav: {
         about: "About",
+        research: "Research",
         contact: "Contact",
         toggle: "Toggle navigation menu",
         language: "Language",
@@ -19,6 +20,7 @@ export const resources = {
         home: "Home",
         about: "About",
         team: "Team",
+        research: "Research",
         publications: "Publications",
         blog: "Blog",
         news: "News",
@@ -71,6 +73,12 @@ export const resources = {
         words_other: "{{count}} words",
       },
       publications: { empty: "No publications yet" },
+      research: {
+        vision: "Vision",
+        projects: "Projects",
+        empty: "No projects yet",
+        publications: "Related publications",
+      },
       contact: {
         address: "Address",
         email: "Email",
@@ -98,6 +106,7 @@ export const resources = {
       },
       nav: {
         about: "소개",
+        research: "연구",
         contact: "연락처",
         toggle: "탐색 메뉴 열기/닫기",
         language: "언어",
@@ -111,6 +120,7 @@ export const resources = {
         home: "홈",
         about: "소개",
         team: "구성원",
+        research: "연구",
         publications: "연구 성과",
         blog: "블로그",
         news: "소식",
@@ -162,6 +172,12 @@ export const resources = {
         words: "{{count}}단어",
       },
       publications: { empty: "아직 등록된 연구 성과가 없습니다" },
+      research: {
+        vision: "비전",
+        projects: "프로젝트",
+        empty: "아직 등록된 프로젝트가 없습니다",
+        publications: "관련 연구",
+      },
       contact: {
         address: "주소",
         email: "이메일",
