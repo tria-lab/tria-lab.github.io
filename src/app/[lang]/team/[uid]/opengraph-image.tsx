@@ -28,7 +28,7 @@ export default async function Image({
   const role = t("email" in member ? "team.professor" : "team.student")
 
   return new ImageResponse(
-    <OpenGraphImage label={t("page.team")} title={getMemberName(member, lang)} detail={role} />,
+    <OpenGraphImage label={t("page.members")} title={getMemberName(member, lang)} detail={role} />,
     size,
   )
 }

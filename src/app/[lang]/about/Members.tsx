@@ -1,8 +1,6 @@
 import { A } from "@/components/Link"
-import Markdown from "@/components/Markdown"
-import { getTranslation, hasLocale, localePath } from "@/i18n/config"
-import { localizedMetadata } from "@/i18n/metadata"
-import getContent from "@/lib/content/getContent"
+import Heading from "@/components/Markdown/Heading"
+import { getTranslation, localePath, type Locale } from "@/i18n/config"
 import {
   getMemberDepartment,
   getMemberName,
@@ -12,36 +10,19 @@ import {
 } from "@/lib/content/getTeam"
 import { SiGithub, SiGooglescholar } from "@icons-pack/react-simple-icons"
 import { ChevronRight, Mail, User } from "lucide-react"
-import type { Metadata } from "next"
 import Image from "next/image"
 import Link from "next/link"
 
-export async function generateMetadata({ params }: PageProps<"/[lang]/team">): Promise<Metadata> {
-  const { lang } = await params
-  if (!hasLocale(lang)) return {}
-  const { t } = await getTranslation(lang)
-  return localizedMetadata({ lang, title: t("page.team"), path: "/team" })
-}
-
-export default async function Team({ params }: PageProps<"/[lang]/team">) {
-  const { lang } = await params
-  if (!hasLocale(lang)) return null
+export default async function Members({ lang }: { lang: Locale }) {
   const { t } = await getTranslation(lang)
   const { professors, students } = getTeam()
-  const teamMd = getContent(lang, "team")
 
   return (
-    <div className="mx-auto max-w-4xl px-6 py-12">
-      <h1 className="mb-8 text-4xl font-bold">{t("page.ourTeam")}</h1>
-
-      {teamMd && (
-        <div className="mb-8">
-          <Markdown lang={lang}>{teamMd.content}</Markdown>
-        </div>
-      )}
-
-      <section className="mb-12">
-        <h2 className="mb-6 text-2xl font-semibold">{t("team.professors")}</h2>
+    <section className="mt-12">
+      <div className="mb-12">
+        <Heading level={2} id="professors">
+          {t("team.professors")}
+        </Heading>
         <div className="grid gap-6 md:grid-cols-2">
           {professors.map((member) => {
             const { uid, email, googleScholar } = member
@@ -92,10 +73,12 @@ export default async function Team({ params }: PageProps<"/[lang]/team">) {
             )
           })}
         </div>
-      </section>
+      </div>
 
-      <section className="mb-12">
-        <h2 className="mb-6 text-2xl font-semibold">{t("team.students")}</h2>
+      <div>
+        <Heading level={2} id="students">
+          {t("team.students")}
+        </Heading>
         <ul className="border-t border-hongik-light-gray">
           {students.map((member) => {
             const { uid, github } = member
@@ -168,7 +151,7 @@ export default async function Team({ params }: PageProps<"/[lang]/team">) {
             )
           })}
         </ul>
-      </section>
-    </div>
+      </div>
+    </section>
   )
 }

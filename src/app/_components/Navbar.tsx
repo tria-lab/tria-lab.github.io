@@ -9,7 +9,6 @@ import { useTranslation } from "react-i18next"
 
 const navLinks = [
   { href: "/about", label: "about" },
-  { href: "/team", label: "team" },
   { href: "/contact", label: "contact" },
 ] as const satisfies { href: string; label: string }[]
 

@@ -6,7 +6,6 @@ export const resources = {
       },
       nav: {
         about: "About",
-        team: "Team",
         contact: "Contact",
         toggle: "Toggle navigation menu",
         language: "Language",
@@ -19,8 +18,7 @@ export const resources = {
       page: {
         home: "Home",
         about: "About",
-        team: "Team",
-        ourTeam: "Our Team",
+        members: "Members",
         publications: "Publications",
         blog: "Blog",
         news: "News",
@@ -44,7 +42,6 @@ export const resources = {
         contactBody: "Prospective students and research collaborators are welcome to get in touch.",
       },
       common: {
-        breadcrumb: "Breadcrumb",
         read: "Read",
         copyLink: "Copy link",
         copied: "Link copied to clipboard",
@@ -62,7 +59,6 @@ export const resources = {
         profile: "{{name}} profile",
         department: "Department:",
         researchArea: "Research Area:",
-        back: "Back to Team",
         blogPosts: "Blog Posts",
       },
       blog: {
@@ -102,7 +98,6 @@ export const resources = {
       },
       nav: {
         about: "소개",
-        team: "구성원",
         contact: "연락처",
         toggle: "탐색 메뉴 열기/닫기",
         language: "언어",
@@ -115,8 +110,7 @@ export const resources = {
       page: {
         home: "홈",
         about: "소개",
-        team: "구성원",
-        ourTeam: "연구실 구성원",
+        members: "구성원",
         publications: "연구 성과",
         blog: "블로그",
         news: "소식",
@@ -140,7 +134,6 @@ export const resources = {
         contactBody: "합류를 희망하는 학생과 연구 협력에 관심 있는 분들의 연락을 기다립니다.",
       },
       common: {
-        breadcrumb: "현재 위치",
         read: "읽기",
         copyLink: "링크 복사",
         copied: "링크를 클립보드에 복사했습니다",
@@ -158,7 +151,6 @@ export const resources = {
         profile: "{{name}} 프로필",
         department: "학과:",
         researchArea: "연구 분야:",
-        back: "구성원 목록으로",
         blogPosts: "블로그 글",
       },
       blog: {

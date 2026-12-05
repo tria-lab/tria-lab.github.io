@@ -1,5 +1,4 @@
 import BlogMetadata from "@/components/BlogMetadata"
-import Breadcrumbs from "@/components/Breadcrumbs"
 import JsonLd from "@/components/JsonLd"
 import { A } from "@/components/Link"
 import { getTranslation, hasLocale, localePath, locales } from "@/i18n/config"
@@ -47,7 +46,7 @@ export async function generateMetadata({
   const name = getMemberName(member, lang)
   return localizedMetadata({
     lang,
-    title: `${name} | ${t("page.team")}`,
+    title: `${name} | ${t("page.members")}`,
     path: `/team/${member.uid}`,
     imagePath: `/team/${member.uid}/opengraph-image`,
     description: lang === "ko" ? member.nameEn : member.nameKo,
@@ -105,15 +104,6 @@ export default async function TeamMemberPage({
   return (
     <div className="mx-auto max-w-4xl px-6 py-12">
       <JsonLd data={jsonLd} />
-      <Breadcrumbs
-        lang={lang}
-        items={[
-          { name: t("page.home"), path: "/" },
-          { name: t("page.team"), path: "/team" },
-          { name, path: `/team/${member.uid}` },
-        ]}
-      />
-
       <div className="flex flex-col gap-8 md:flex-row">
         <div className="w-full max-w-75 shrink-0 rounded-sm border border-black/20">
           {imageSrc ? (

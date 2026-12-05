@@ -7,7 +7,7 @@ import type { MetadataRoute } from "next"
 
 export const dynamic = "force-static"
 
-const staticRoutes = ["/", "/about", "/blog", "/news", "/publications", "/team", "/contact"]
+const staticRoutes = ["/", "/about", "/blog", "/news", "/publications", "/contact"]
 
 function absoluteUrl(lang: Locale, path = "/") {
   return `${siteConfig.url}${localePath(lang, path)}`

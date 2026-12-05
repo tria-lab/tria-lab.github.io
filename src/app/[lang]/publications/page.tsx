@@ -1,4 +1,3 @@
-import Breadcrumbs from "@/components/Breadcrumbs"
 import JsonLd, { publicationJsonLd } from "@/components/JsonLd"
 import { A } from "@/components/Link"
 import { formatDate, getTranslation, hasLocale, localePath } from "@/i18n/config"
@@ -24,13 +23,6 @@ export default async function Publications({ params }: PageProps<"/[lang]/public
 
   return (
     <div className="mx-auto max-w-4xl px-6 py-12">
-      <Breadcrumbs
-        lang={lang}
-        items={[
-          { name: t("page.home"), path: "/" },
-          { name: t("page.publications"), path: "/publications" },
-        ]}
-      />
       {publications.map((publication, index) => (
         <JsonLd
           key={`${publication.link}-${index}`}
