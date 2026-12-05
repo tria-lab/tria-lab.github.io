@@ -72,7 +72,15 @@ export const resources = {
         words_one: "{{count}} word",
         words_other: "{{count}} words",
       },
-      publications: { empty: "No publications yet" },
+      publications: {
+        empty: "No publications yet",
+        searchLabel: "Search publications",
+        searchPlaceholder: "Title, author, or year",
+        clearSearch: "Clear search",
+        results_one: "{{count}} publication",
+        results_other: "{{count}} publications",
+        noMatches: "No matching publications. Try another search or clear the search box.",
+      },
       research: {
         vision: "Vision",
         projects: "Projects",
@@ -171,7 +179,14 @@ export const resources = {
         minRead: "약 {{count}}분",
         words: "{{count}}단어",
       },
-      publications: { empty: "아직 등록된 연구 성과가 없습니다" },
+      publications: {
+        empty: "아직 등록된 연구 성과가 없습니다",
+        searchLabel: "연구 성과 검색",
+        searchPlaceholder: "제목, 저자 또는 연도",
+        clearSearch: "검색어 지우기",
+        results: "연구 성과 {{count}}건",
+        noMatches: "검색 결과가 없습니다. 다른 검색어를 입력하거나 검색어를 지워 주세요.",
+      },
       research: {
         vision: "비전",
         projects: "프로젝트",

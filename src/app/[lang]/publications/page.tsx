@@ -1,12 +1,11 @@
-import styles from "./Publications.module.css"
+import PublicationSearch from "./PublicationSearch"
 import JsonLd, { publicationJsonLd } from "@/components/JsonLd"
 import { A } from "@/components/Link"
-import { formatDate, getTranslation, hasLocale, localePath } from "@/i18n/config"
+import { getTranslation, hasLocale, localePath } from "@/i18n/config"
 import { localizedMetadata } from "@/i18n/metadata"
 import { getPublications } from "@/lib/content/getPublications"
 import { Rss } from "lucide-react"
 import type { Metadata } from "next"
-import { ViewTransition } from "react"
 
 export async function generateMetadata({
   params,
@@ -22,7 +21,6 @@ export default async function Publications({ params }: PageProps<"/[lang]/public
   if (!hasLocale(lang)) return null
   const { t } = await getTranslation(lang)
   const publications = getPublications()
-  const years = [...new Set(publications.map(({ date }) => date.split(".")[0]))]
 
   return (
     <div className="mx-auto max-w-4xl px-6 py-12 wrap-anywhere">
@@ -40,41 +38,7 @@ export default async function Publications({ params }: PageProps<"/[lang]/public
           <Rss />
         </A>
       </h1>
-      {publications.length > 0 ? (
-        years.map((year) => (
-          <section key={year} className={styles.year} aria-labelledby={`year-${year}`}>
-            <h2 id={`year-${year}`} className={styles.yearHeading}>
-              {year}
-            </h2>
-            <ul className={styles.list}>
-              {publications
-                .filter(({ date }) => date.startsWith(`${year}.`))
-                .map(({ uid, titleEn, titleKo, authorsEn, authorsKo, date, link }) => (
-                  <li key={uid} className={styles.entry}>
-                    <ViewTransition name={`publication-title-${uid}`}>
-                      <h3 className="mb-2 text-xl font-medium">
-                        {lang === "en" ? titleEn : titleKo}
-                      </h3>
-                    </ViewTransition>
-                    <ViewTransition name={`publication-authors-${uid}`}>
-                      <p className="mb-2 text-zinc-600">{lang === "en" ? authorsEn : authorsKo}</p>
-                    </ViewTransition>
-                    <ViewTransition name={`publication-date-${uid}`}>
-                      <p className="mb-2 text-zinc-600">
-                        <time dateTime={date.replaceAll(".", "-")}>
-                          {formatDate(date.replaceAll(".", "-"), lang)}
-                        </time>
-                      </p>
-                    </ViewTransition>
-                    <A href={link}>{t("common.read")}</A>
-                  </li>
-                ))}
-            </ul>
-          </section>
-        ))
-      ) : (
-        <p className="text-lg text-zinc-600">{t("publications.empty")}</p>
-      )}
+      <PublicationSearch publications={publications} lang={lang} />
     </div>
   )
 }
