@@ -52,6 +52,11 @@ body {
   word-break: keep-all;
 }
 
+html {
+  /* Keep layout width constant whether or not the page scrolls. */
+  scrollbar-gutter: stable;
+}
+
 /* mapcn style */
 @layer base {
   .maplibregl-popup-content {
