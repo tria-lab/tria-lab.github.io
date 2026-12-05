@@ -4,6 +4,7 @@ import Markdown from "@/components/Markdown"
 import { formatDate, getTranslation, hasLocale, localePath, locales } from "@/i18n/config"
 import { localizedMetadata } from "@/i18n/metadata"
 import getContent from "@/lib/content/getContent"
+import { getHome } from "@/lib/content/getHome"
 import { getDirMetadata } from "@/lib/content/getMetadata"
 import { getPublications } from "@/lib/content/getPublications"
 import { ArrowRight, Rss } from "lucide-react"
@@ -24,11 +25,11 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
   const { lang } = await params
   if (!hasLocale(lang)) return null
   const { t } = await getTranslation(lang)
-  const latestPublications = getPublications().slice(0, 2)
-  const blogPosts = getDirMetadata(lang, "blog")
-  const newsPosts = getDirMetadata(lang, "news")
-  const latestBlogPosts = blogPosts.slice(0, 2)
-  const latestNewsPosts = newsPosts.slice(0, 2)
+  const { latest } = getHome()
+  const latestPublications = getPublications().slice(0, latest.publications)
+  const latestBlogPosts = getDirMetadata(lang, "blog").slice(0, latest.blog)
+  const latestNewsPosts = getDirMetadata(lang, "news").slice(0, latest.news)
+  const showLatest = latest.publications > 0 || latest.blog > 0 || latest.news > 0
   const homeMd = getContent(lang, "home")
 
   return (
@@ -72,132 +73,143 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         </section>
       )}
 
-      <section aria-labelledby="home-latest" className="border-t border-hongik-light-gray">
-        <div className="mx-auto max-w-6xl px-6 py-20 lg:py-28">
-          <h2 id="home-latest" className="mb-10 text-3xl font-bold tracking-tight text-balance">
-            {t("home.latestFromLab")}
-          </h2>
+      {showLatest && (
+        <section aria-labelledby="home-latest" className="border-t border-hongik-light-gray">
+          <div className="mx-auto max-w-6xl px-6 py-20 lg:py-28">
+            <h2 id="home-latest" className="mb-10 text-3xl font-bold tracking-tight text-balance">
+              {t("home.latestFromLab")}
+            </h2>
 
-          <div className="flex flex-col gap-16">
-            <div>
-              <div className="mb-6 flex flex-wrap items-center justify-between gap-4 border-t border-hongik-light-gray pt-5">
-                <h3 className="flex items-center gap-2 text-lg font-semibold">
-                  {t("home.latestPublications")}
-                  <A
-                    target="_blank"
-                    href={localePath(lang, "/publications.xml")}
-                    aria-label="RSS"
-                    className="text-zinc-500"
-                  >
-                    <Rss aria-hidden="true" size={16} />
-                  </A>
-                </h3>
-                <A href={localePath(lang, "/publications")} className="text-sm whitespace-nowrap">
-                  {t("home.viewAllPublications")}
-                </A>
-              </div>
-              {latestPublications.length > 0 ? (
-                <div className="flex flex-col gap-10">
-                  {latestPublications.map((publication) => (
-                    <article key={`${publication.date}-${publication.titleEn}`}>
-                      <h4 className="mb-3 text-2xl/snug font-semibold text-balance">
-                        <A href={publication.link}>
-                          {lang === "en" ? publication.titleEn : publication.titleKo}
-                        </A>
-                      </h4>
-                      <time
-                        dateTime={publication.date.replaceAll(".", "-")}
-                        className="mb-4 block text-sm text-zinc-500"
+            <div className="flex flex-col gap-16">
+              {latest.publications > 0 && (
+                <div>
+                  <div className="mb-6 flex flex-wrap items-center justify-between gap-4 border-t border-hongik-light-gray pt-5">
+                    <h3 className="flex items-center gap-2 text-lg font-semibold">
+                      {t("home.latestPublications")}
+                      <A
+                        target="_blank"
+                        href={localePath(lang, "/publications.xml")}
+                        aria-label="RSS"
+                        className="text-zinc-500"
                       >
-                        {formatDate(publication.date.replaceAll(".", "-"), lang)}
-                      </time>
-                      <p className="leading-relaxed text-pretty text-hongik-stone-gray">
-                        {lang === "en" ? publication.authorsEn : publication.authorsKo}
-                      </p>
-                    </article>
-                  ))}
+                        <Rss aria-hidden="true" size={16} />
+                      </A>
+                    </h3>
+                    <A
+                      href={localePath(lang, "/publications")}
+                      className="text-sm whitespace-nowrap"
+                    >
+                      {t("home.viewAllPublications")}
+                    </A>
+                  </div>
+                  {latestPublications.length > 0 ? (
+                    <div className="flex flex-col gap-10">
+                      {latestPublications.map((publication) => (
+                        <article key={`${publication.date}-${publication.titleEn}`}>
+                          <h4 className="mb-3 text-2xl/snug font-semibold text-balance">
+                            <A href={publication.link}>
+                              {lang === "en" ? publication.titleEn : publication.titleKo}
+                            </A>
+                          </h4>
+                          <time
+                            dateTime={publication.date.replaceAll(".", "-")}
+                            className="mb-4 block text-sm text-zinc-500"
+                          >
+                            {formatDate(publication.date.replaceAll(".", "-"), lang)}
+                          </time>
+                          <p className="leading-relaxed text-pretty text-hongik-stone-gray">
+                            {lang === "en" ? publication.authorsEn : publication.authorsKo}
+                          </p>
+                        </article>
+                      ))}
+                    </div>
+                  ) : (
+                    <p>{t("home.noPublication")}</p>
+                  )}
                 </div>
-              ) : (
-                <p>{t("home.noPublication")}</p>
               )}
-            </div>
 
-            <div>
-              <div className="mb-6 flex flex-wrap items-center justify-between gap-4 border-t border-hongik-light-gray pt-5">
-                <h3 className="flex items-center gap-2 text-lg font-semibold">
-                  {t("home.latestBlog")}
-                  <A
-                    target="_blank"
-                    href={localePath(lang, "/blog.xml")}
-                    aria-label="RSS"
-                    className="text-zinc-500"
-                  >
-                    <Rss aria-hidden="true" size={16} />
-                  </A>
-                </h3>
-                <A href={localePath(lang, "/blog")} className="text-sm whitespace-nowrap">
-                  {t("home.viewAllBlog")}
-                </A>
-              </div>
-              {latestBlogPosts.length > 0 ? (
-                <div className="flex flex-col gap-10">
-                  {latestBlogPosts.map((post) => (
-                    <article key={post.slug}>
-                      <h4 className="mb-3 text-2xl/snug font-semibold text-balance">
-                        <A href={localePath(lang, `/blog/${post.slug}`)}>{post.title}</A>
-                      </h4>
-                      <BlogMetadata metadata={post} lang={lang} className="mb-4 flex-wrap" />
-                      <p className="leading-relaxed text-pretty text-hongik-stone-gray">
-                        {post.excerpt}
-                      </p>
-                    </article>
-                  ))}
+              {latest.blog > 0 && (
+                <div>
+                  <div className="mb-6 flex flex-wrap items-center justify-between gap-4 border-t border-hongik-light-gray pt-5">
+                    <h3 className="flex items-center gap-2 text-lg font-semibold">
+                      {t("home.latestBlog")}
+                      <A
+                        target="_blank"
+                        href={localePath(lang, "/blog.xml")}
+                        aria-label="RSS"
+                        className="text-zinc-500"
+                      >
+                        <Rss aria-hidden="true" size={16} />
+                      </A>
+                    </h3>
+                    <A href={localePath(lang, "/blog")} className="text-sm whitespace-nowrap">
+                      {t("home.viewAllBlog")}
+                    </A>
+                  </div>
+                  {latestBlogPosts.length > 0 ? (
+                    <div className="flex flex-col gap-10">
+                      {latestBlogPosts.map((post) => (
+                        <article key={post.slug}>
+                          <h4 className="mb-3 text-2xl/snug font-semibold text-balance">
+                            <A href={localePath(lang, `/blog/${post.slug}`)}>{post.title}</A>
+                          </h4>
+                          <BlogMetadata metadata={post} lang={lang} className="mb-4 flex-wrap" />
+                          <p className="leading-relaxed text-pretty text-hongik-stone-gray">
+                            {post.excerpt}
+                          </p>
+                        </article>
+                      ))}
+                    </div>
+                  ) : (
+                    <p>{t("home.noBlog")}</p>
+                  )}
                 </div>
-              ) : (
-                <p>{t("home.noBlog")}</p>
               )}
-            </div>
 
-            <div>
-              <div className="mb-6 flex flex-wrap items-center justify-between gap-4 border-t border-hongik-light-gray pt-5">
-                <h3 className="flex items-center gap-2 text-lg font-semibold">
-                  {t("home.latestNews")}
-                  <A
-                    target="_blank"
-                    href={localePath(lang, "/news.xml")}
-                    aria-label="RSS"
-                    className="text-zinc-500"
-                  >
-                    <Rss aria-hidden="true" size={16} />
-                  </A>
-                </h3>
-                <A href={localePath(lang, "/news")} className="text-sm whitespace-nowrap">
-                  {t("home.viewAllNews")}
-                </A>
-              </div>
-              {latestNewsPosts.length > 0 ? (
-                <div className="flex flex-col gap-10">
-                  {latestNewsPosts.map((post) => (
-                    <article key={post.slug}>
-                      <h4 className="mb-3 text-2xl/snug font-semibold text-balance">
-                        <A href={localePath(lang, `/news/${post.slug}`)}>{post.title}</A>
-                      </h4>
-                      <time dateTime={post.date} className="mb-4 block text-sm text-zinc-500">
-                        {formatDate(post.date, lang)}
-                      </time>
-                      <p className="leading-relaxed text-pretty text-hongik-stone-gray">
-                        {post.excerpt}
-                      </p>
-                    </article>
-                  ))}
+              {latest.news > 0 && (
+                <div>
+                  <div className="mb-6 flex flex-wrap items-center justify-between gap-4 border-t border-hongik-light-gray pt-5">
+                    <h3 className="flex items-center gap-2 text-lg font-semibold">
+                      {t("home.latestNews")}
+                      <A
+                        target="_blank"
+                        href={localePath(lang, "/news.xml")}
+                        aria-label="RSS"
+                        className="text-zinc-500"
+                      >
+                        <Rss aria-hidden="true" size={16} />
+                      </A>
+                    </h3>
+                    <A href={localePath(lang, "/news")} className="text-sm whitespace-nowrap">
+                      {t("home.viewAllNews")}
+                    </A>
+                  </div>
+                  {latestNewsPosts.length > 0 ? (
+                    <div className="flex flex-col gap-10">
+                      {latestNewsPosts.map((post) => (
+                        <article key={post.slug}>
+                          <h4 className="mb-3 text-2xl/snug font-semibold text-balance">
+                            <A href={localePath(lang, `/news/${post.slug}`)}>{post.title}</A>
+                          </h4>
+                          <time dateTime={post.date} className="mb-4 block text-sm text-zinc-500">
+                            {formatDate(post.date, lang)}
+                          </time>
+                          <p className="leading-relaxed text-pretty text-hongik-stone-gray">
+                            {post.excerpt}
+                          </p>
+                        </article>
+                      ))}
+                    </div>
+                  ) : (
+                    <p>{t("home.noNews")}</p>
+                  )}
                 </div>
-              ) : (
-                <p>{t("home.noNews")}</p>
               )}
             </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       <section
         aria-labelledby="home-contact"

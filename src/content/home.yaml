@@ -1,0 +1,5 @@
+# Number of latest items to show in each homepage section. 0 hides the section.
+latest:
+  publications: 2
+  blog: 2
+  news: 2
