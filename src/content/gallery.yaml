@@ -1,5 +1,15 @@
-# Photos on /gallery, newest first. Put image files under `public/gallery/` and give each
-# new photo a new file name (browsers cache images for up to 30 days).
-- src: /team/group-2026.avif
-  captionEn: TRIA Lab members
-  captionKo: TRIA 연구실 구성원
+# /gallery: a photo reel at the top, then photos grouped by event (newest event first).
+# Put image files under `public/gallery/` and give every new photo a new file name
+# (browsers cache images for up to 30 days). Photos marked `reel: true` also appear in the reel.
+events:
+  - id: lab-members # used in the page address, e.g. /gallery#lab-members
+    titleEn: Lab members
+    titleKo: 연구실 구성원
+    # date: "2026.09" # "YYYY", "YYYY.MM" or "YYYY.MM.DD"; optional
+    # descriptionEn:
+    # descriptionKo:
+    photos:
+      - src: /team/group-2026.avif
+        captionEn: TRIA Lab members
+        captionKo: TRIA 연구실 구성원
+        reel: true

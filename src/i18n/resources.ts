@@ -32,6 +32,9 @@ export const resources = {
       },
       gallery: {
         empty: "Photos coming soon.",
+        reel: "Photo highlights",
+        previous: "Previous photos",
+        next: "Next photos",
       },
       home: {
         mission:
@@ -151,6 +154,9 @@ export const resources = {
       },
       gallery: {
         empty: "사진을 준비 중입니다.",
+        reel: "주요 사진",
+        previous: "이전 사진",
+        next: "다음 사진",
       },
       home: {
         mission:
