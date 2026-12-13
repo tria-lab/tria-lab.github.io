@@ -7,6 +7,7 @@ import getContent from "@/lib/content/getContent"
 import { getHome } from "@/lib/content/getHome"
 import { getDirMetadata } from "@/lib/content/getMetadata"
 import { getPublications } from "@/lib/content/getPublications"
+import { formatPublicationDate, publicationIsoDate } from "@/lib/publicationDate"
 import { ArrowRight, Rss } from "lucide-react"
 import type { Metadata } from "next"
 import { ViewTransition } from "react"
@@ -26,10 +27,10 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
   const { lang } = await params
   if (!hasLocale(lang)) return null
   const { t } = await getTranslation(lang)
-  const { latest } = getHome()
+  const { latest, comingSoon } = getHome()
   const latestPublications = getPublications().slice(0, latest.publications)
-  const latestBlogPosts = getDirMetadata(lang, "blog").slice(0, latest.blog)
-  const latestNewsPosts = getDirMetadata(lang, "news").slice(0, latest.news)
+  const latestBlogPosts = comingSoon.blog ? [] : getDirMetadata(lang, "blog").slice(0, latest.blog)
+  const latestNewsPosts = comingSoon.news ? [] : getDirMetadata(lang, "news").slice(0, latest.news)
   const showLatest = latest.publications > 0 || latest.blog > 0 || latest.news > 0
   const homeMd = getContent(lang, "home")
 
@@ -82,6 +83,104 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
             </h2>
 
             <div className="flex flex-col gap-16">
+              {latest.news > 0 && (
+                <div>
+                  <div className="mb-6 flex flex-wrap items-center justify-between gap-4 border-t border-hongik-light-gray pt-5">
+                    <h3 className="flex items-center gap-2 text-lg font-semibold">
+                      {t("home.latestNews")}
+                      {!comingSoon.news && (
+                        <A
+                          target="_blank"
+                          href={localePath(lang, "/news.xml")}
+                          aria-label="RSS"
+                          className="text-zinc-500"
+                        >
+                          <Rss aria-hidden="true" size={16} />
+                        </A>
+                      )}
+                    </h3>
+                    {!comingSoon.news && (
+                      <A href={localePath(lang, "/news")} className="text-sm whitespace-nowrap">
+                        {t("home.viewAllNews")}
+                      </A>
+                    )}
+                  </div>
+                  {latestNewsPosts.length > 0 ? (
+                    <div className="flex flex-col gap-10">
+                      {latestNewsPosts.map((post) => (
+                        <article key={post.slug}>
+                          <ViewTransition name={`news-title-${post.slug}`}>
+                            <h4 className="mb-3 text-2xl/snug font-semibold text-balance">
+                              <A href={localePath(lang, `/news/${post.slug}`)}>{post.title}</A>
+                            </h4>
+                          </ViewTransition>
+                          <ViewTransition name={`news-meta-${post.slug}`}>
+                            <time dateTime={post.date} className="mb-4 block text-sm text-zinc-500">
+                              {formatDate(post.date, lang)}
+                            </time>
+                          </ViewTransition>
+                          <p className="leading-relaxed text-pretty text-hongik-stone-gray">
+                            {post.excerpt}
+                          </p>
+                        </article>
+                      ))}
+                    </div>
+                  ) : (
+                    <p className="text-zinc-600">
+                      {t(comingSoon.news ? "home.comingSoon" : "home.noNews")}
+                    </p>
+                  )}
+                </div>
+              )}
+
+              {latest.blog > 0 && (
+                <div>
+                  <div className="mb-6 flex flex-wrap items-center justify-between gap-4 border-t border-hongik-light-gray pt-5">
+                    <h3 className="flex items-center gap-2 text-lg font-semibold">
+                      {t("home.latestBlog")}
+                      {!comingSoon.blog && (
+                        <A
+                          target="_blank"
+                          href={localePath(lang, "/blog.xml")}
+                          aria-label="RSS"
+                          className="text-zinc-500"
+                        >
+                          <Rss aria-hidden="true" size={16} />
+                        </A>
+                      )}
+                    </h3>
+                    {!comingSoon.blog && (
+                      <A href={localePath(lang, "/blog")} className="text-sm whitespace-nowrap">
+                        {t("home.viewAllBlog")}
+                      </A>
+                    )}
+                  </div>
+                  {latestBlogPosts.length > 0 ? (
+                    <div className="flex flex-col gap-10">
+                      {latestBlogPosts.map((post) => (
+                        <article key={post.slug}>
+                          <ViewTransition name={`blog-title-${post.slug}`}>
+                            <h4 className="mb-3 text-2xl/snug font-semibold text-balance">
+                              <A href={localePath(lang, `/blog/${post.slug}`)}>{post.title}</A>
+                            </h4>
+                          </ViewTransition>
+                          <ViewTransition name={`blog-meta-${post.slug}`}>
+                            <BlogMetadata metadata={post} lang={lang} className="mb-4 flex-wrap" />
+                          </ViewTransition>
+                          <p className="leading-relaxed text-pretty text-hongik-stone-gray">
+                            {post.excerpt}
+                          </p>
+                        </article>
+                      ))}
+                    </div>
+                  ) : (
+                    <p className="text-zinc-600">
+                      {t(comingSoon.blog ? "home.comingSoon" : "home.noBlog")}
+                    </p>
+                  )}
+                </div>
+              )}
+
               {latest.publications > 0 && (
                 <div>
                   <div className="mb-6 flex flex-wrap items-center justify-between gap-4 border-t border-hongik-light-gray pt-5">
@@ -109,17 +208,23 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
                         <article key={publication.uid}>
                           <ViewTransition name={`publication-title-${publication.uid}`}>
                             <h4 className="mb-3 text-2xl/snug font-semibold text-balance">
-                              <A href={publication.link}>
-                                {lang === "en" ? publication.titleEn : publication.titleKo}
-                              </A>
+                              {publication.link ? (
+                                <A href={publication.link}>
+                                  {lang === "en" ? publication.titleEn : publication.titleKo}
+                                </A>
+                              ) : lang === "en" ? (
+                                publication.titleEn
+                              ) : (
+                                publication.titleKo
+                              )}
                             </h4>
                           </ViewTransition>
                           <ViewTransition name={`publication-date-${publication.uid}`}>
                             <time
-                              dateTime={publication.date.replaceAll(".", "-")}
+                              dateTime={publicationIsoDate(publication.date)}
                               className="mb-4 block text-sm text-zinc-500"
                             >
-                              {formatDate(publication.date.replaceAll(".", "-"), lang)}
+                              {formatPublicationDate(publication.date, lang)}
                             </time>
                           </ViewTransition>
                           <ViewTransition name={`publication-authors-${publication.uid}`}>
@@ -132,92 +237,6 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
                     </div>
                   ) : (
                     <p>{t("home.noPublication")}</p>
-                  )}
-                </div>
-              )}
-
-              {latest.blog > 0 && (
-                <div>
-                  <div className="mb-6 flex flex-wrap items-center justify-between gap-4 border-t border-hongik-light-gray pt-5">
-                    <h3 className="flex items-center gap-2 text-lg font-semibold">
-                      {t("home.latestBlog")}
-                      <A
-                        target="_blank"
-                        href={localePath(lang, "/blog.xml")}
-                        aria-label="RSS"
-                        className="text-zinc-500"
-                      >
-                        <Rss aria-hidden="true" size={16} />
-                      </A>
-                    </h3>
-                    <A href={localePath(lang, "/blog")} className="text-sm whitespace-nowrap">
-                      {t("home.viewAllBlog")}
-                    </A>
-                  </div>
-                  {latestBlogPosts.length > 0 ? (
-                    <div className="flex flex-col gap-10">
-                      {latestBlogPosts.map((post) => (
-                        <article key={post.slug}>
-                          <ViewTransition name={`blog-title-${post.slug}`}>
-                            <h4 className="mb-3 text-2xl/snug font-semibold text-balance">
-                              <A href={localePath(lang, `/blog/${post.slug}`)}>{post.title}</A>
-                            </h4>
-                          </ViewTransition>
-                          <ViewTransition name={`blog-meta-${post.slug}`}>
-                            <BlogMetadata metadata={post} lang={lang} className="mb-4 flex-wrap" />
-                          </ViewTransition>
-                          <p className="leading-relaxed text-pretty text-hongik-stone-gray">
-                            {post.excerpt}
-                          </p>
-                        </article>
-                      ))}
-                    </div>
-                  ) : (
-                    <p>{t("home.noBlog")}</p>
-                  )}
-                </div>
-              )}
-
-              {latest.news > 0 && (
-                <div>
-                  <div className="mb-6 flex flex-wrap items-center justify-between gap-4 border-t border-hongik-light-gray pt-5">
-                    <h3 className="flex items-center gap-2 text-lg font-semibold">
-                      {t("home.latestNews")}
-                      <A
-                        target="_blank"
-                        href={localePath(lang, "/news.xml")}
-                        aria-label="RSS"
-                        className="text-zinc-500"
-                      >
-                        <Rss aria-hidden="true" size={16} />
-                      </A>
-                    </h3>
-                    <A href={localePath(lang, "/news")} className="text-sm whitespace-nowrap">
-                      {t("home.viewAllNews")}
-                    </A>
-                  </div>
-                  {latestNewsPosts.length > 0 ? (
-                    <div className="flex flex-col gap-10">
-                      {latestNewsPosts.map((post) => (
-                        <article key={post.slug}>
-                          <ViewTransition name={`news-title-${post.slug}`}>
-                            <h4 className="mb-3 text-2xl/snug font-semibold text-balance">
-                              <A href={localePath(lang, `/news/${post.slug}`)}>{post.title}</A>
-                            </h4>
-                          </ViewTransition>
-                          <ViewTransition name={`news-meta-${post.slug}`}>
-                            <time dateTime={post.date} className="mb-4 block text-sm text-zinc-500">
-                              {formatDate(post.date, lang)}
-                            </time>
-                          </ViewTransition>
-                          <p className="leading-relaxed text-pretty text-hongik-stone-gray">
-                            {post.excerpt}
-                          </p>
-                        </article>
-                      ))}
-                    </div>
-                  ) : (
-                    <p>{t("home.noNews")}</p>
                   )}
                 </div>
               )}

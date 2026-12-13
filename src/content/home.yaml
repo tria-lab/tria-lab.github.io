@@ -3,3 +3,8 @@ latest:
   publications: 2
   blog: 2
   news: 2
+
+# Shows "Coming soon" instead of the latest posts. Set to false once real posts exist.
+comingSoon:
+  news: false
+  blog: true

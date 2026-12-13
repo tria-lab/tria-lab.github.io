@@ -3,6 +3,7 @@ import { siteConfig } from "@/lib/config"
 import type { Metadata as PostMetadata } from "@/lib/content/getMetadata"
 import type { Publication } from "@/lib/content/getPublications"
 import { getMemberName, getTeamMemberByUid } from "@/lib/content/getTeam"
+import { publicationIsoDate } from "@/lib/publicationDate"
 import type { Article, BlogPosting, Graph, ScholarlyArticle, Thing, WithContext } from "schema-dts"
 
 export function postJsonLd({
@@ -63,9 +64,12 @@ export function publicationJsonLd({
     "@type": "ScholarlyArticle",
     headline: lang === "en" ? publication.titleEn : publication.titleKo,
     author: authors.map((name) => ({ "@type": "Person" as const, name })),
-    datePublished: publication.date.replaceAll(".", "-"),
+    datePublished: publicationIsoDate(publication.date),
     inLanguage: lang,
-    mainEntityOfPage: publication.link,
+    ...(publication.link && { mainEntityOfPage: publication.link }),
+    ...(publication.venue && {
+      isPartOf: { "@type": "Periodical" as const, name: publication.venue },
+    }),
     publisher: { "@id": `${siteConfig.url}/#organization` },
   } as const satisfies WithContext<ScholarlyArticle>
 }

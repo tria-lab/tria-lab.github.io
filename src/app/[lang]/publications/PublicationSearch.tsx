@@ -4,8 +4,9 @@ import HighlightedText from "./HighlightedText"
 import styles from "./Publications.module.css"
 import { createSearchPattern, matchesSearch } from "./search"
 import { A } from "@/components/Link"
-import { type Locale, formatDate } from "@/i18n/config"
+import { type Locale } from "@/i18n/config"
 import type { Publication } from "@/lib/content/getPublications"
+import { formatPublicationDate, publicationIsoDate } from "@/lib/publicationDate"
 import { Search, X } from "lucide-react"
 import { useId, useRef, useState, ViewTransition } from "react"
 import { useTranslation } from "react-i18next"
@@ -27,11 +28,12 @@ export default function PublicationSearch({
       ...publication,
       title: lang === "en" ? publication.titleEn : publication.titleKo,
       authors: lang === "en" ? publication.authorsEn : publication.authorsKo,
-      formattedDate: formatDate(publication.date.replaceAll(".", "-"), lang),
+      venue: publication.venue ?? "",
+      formattedDate: formatPublicationDate(publication.date, lang),
       year: publication.date.split(".")[0],
     }))
-    .filter(({ title, authors, formattedDate, year }) =>
-      matchesSearch([title, authors, formattedDate, year], pattern),
+    .filter(({ title, authors, venue, formattedDate, year }) =>
+      matchesSearch([title, authors, venue, formattedDate, year], pattern),
     )
   const years = [...new Set(filtered.map(({ year }) => year))]
 
@@ -95,7 +97,7 @@ export default function PublicationSearch({
               <ul className={styles.list}>
                 {filtered
                   .filter((publication) => publication.year === year)
-                  .map(({ uid, title, authors, formattedDate, date, link }) => (
+                  .map(({ uid, title, authors, venue, formattedDate, date, link }) => (
                     <li key={uid} className={styles.entry}>
                       <ViewTransition name={`publication-title-${uid}`}>
                         <h3 className="mb-2 text-xl font-medium">
@@ -107,14 +109,22 @@ export default function PublicationSearch({
                           <HighlightedText text={authors} query={query} />
                         </p>
                       </ViewTransition>
-                      <ViewTransition name={`publication-date-${uid}`}>
-                        <p className="mb-2 text-zinc-600">
-                          <time dateTime={date.replaceAll(".", "-")}>
-                            <HighlightedText text={formattedDate} query={query} />
-                          </time>
+                      {venue && (
+                        <p className="mb-2 text-zinc-600 italic">
+                          <HighlightedText text={venue} query={query} />
                         </p>
-                      </ViewTransition>
-                      <A href={link}>{t("common.read")}</A>
+                      )}
+                      {/* A year-only date would repeat the year heading. */}
+                      {date.includes(".") && (
+                        <ViewTransition name={`publication-date-${uid}`}>
+                          <p className="mb-2 text-zinc-600">
+                            <time dateTime={publicationIsoDate(date)}>
+                              <HighlightedText text={formattedDate} query={query} />
+                            </time>
+                          </p>
+                        </ViewTransition>
+                      )}
+                      {link && <A href={link}>{t("common.read")}</A>}
                     </li>
                   ))}
               </ul>

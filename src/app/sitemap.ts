@@ -3,6 +3,7 @@ import { siteConfig } from "@/lib/config"
 import { getDirMetadata } from "@/lib/content/getMetadata"
 import { getPublications } from "@/lib/content/getPublications"
 import { getTeam } from "@/lib/content/getTeam"
+import { publicationDateValue } from "@/lib/publicationDate"
 import type { MetadataRoute } from "next"
 
 export const dynamic = "force-static"
@@ -25,7 +26,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       if (path === "/publications") {
         const [latest] = getPublications()
         if (latest) {
-          entry.lastModified = new Date(latest.date.replaceAll(".", "-"))
+          entry.lastModified = publicationDateValue(latest.date)
         }
       }
 

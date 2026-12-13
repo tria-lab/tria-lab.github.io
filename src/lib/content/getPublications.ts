@@ -1,3 +1,4 @@
+import { publicationDateValue } from "@/lib/publicationDate"
 import fs from "fs"
 import { load } from "js-yaml"
 import { z } from "zod"
@@ -8,8 +9,11 @@ const publicationSchema = z.object({
   titleKo: z.string().min(1),
   authorsEn: z.string(),
   authorsKo: z.string(),
-  date: z.string(),
-  link: z.url(),
+  /** "YYYY", "YYYY.MM" or "YYYY.MM.DD" */
+  date: z.string().regex(/^\d{4}(\.\d{2}){0,2}$/),
+  /** Journal, conference or workshop name. */
+  venue: z.string().optional(),
+  link: z.url().optional(),
 })
 
 export type Publication = z.infer<typeof publicationSchema>
@@ -28,8 +32,6 @@ export function getPublications(): Publication[] {
   }
 
   return publications.sort(
-    (a, b) =>
-      new Date(b.date.replaceAll(".", "-")).getTime() -
-      new Date(a.date.replaceAll(".", "-")).getTime(),
+    (a, b) => publicationDateValue(b.date).getTime() - publicationDateValue(a.date).getTime(),
   )
 }

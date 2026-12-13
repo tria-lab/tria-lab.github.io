@@ -10,6 +10,10 @@ const homeSchema = z.object({
     blog: count,
     news: count,
   }),
+  /** Show "Coming soon" in place of the latest posts, and hide the RSS and "View all" links. */
+  comingSoon: z
+    .object({ blog: z.boolean().default(false), news: z.boolean().default(false) })
+    .default({ blog: false, news: false }),
 })
 
 export function getHome() {

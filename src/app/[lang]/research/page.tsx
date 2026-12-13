@@ -1,10 +1,11 @@
 import { A } from "@/components/Link"
 import Markdown from "@/components/Markdown"
 import Heading from "@/components/Markdown/Heading"
-import { formatDate, getTranslation, hasLocale } from "@/i18n/config"
+import { getTranslation, hasLocale } from "@/i18n/config"
 import { localizedMetadata } from "@/i18n/metadata"
 import getContent from "@/lib/content/getContent"
 import { getResearch } from "@/lib/content/getResearch"
+import { formatPublicationDate, publicationIsoDate } from "@/lib/publicationDate"
 import { Microscope } from "lucide-react"
 import type { Metadata } from "next"
 import Image from "next/image"
@@ -90,16 +91,22 @@ export default async function Research({ params }: PageProps<"/[lang]/research">
                         {publications.map((publication) => (
                           <li key={publication.uid}>
                             <h5 className="mb-1 text-lg/snug font-semibold text-balance">
-                              <A href={publication.link}>
-                                {lang === "en" ? publication.titleEn : publication.titleKo}
-                              </A>
+                              {publication.link ? (
+                                <A href={publication.link}>
+                                  {lang === "en" ? publication.titleEn : publication.titleKo}
+                                </A>
+                              ) : lang === "en" ? (
+                                publication.titleEn
+                              ) : (
+                                publication.titleKo
+                              )}
                             </h5>
                             <p className="mb-2 text-zinc-600">
                               {lang === "en" ? publication.authorsEn : publication.authorsKo}
                             </p>
                             <p className="text-zinc-600">
-                              <time dateTime={publication.date.replaceAll(".", "-")}>
-                                {formatDate(publication.date.replaceAll(".", "-"), lang)}
+                              <time dateTime={publicationIsoDate(publication.date)}>
+                                {formatPublicationDate(publication.date, lang)}
                               </time>
                             </p>
                           </li>

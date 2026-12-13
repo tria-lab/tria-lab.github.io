@@ -7,6 +7,7 @@ export const resources = {
       nav: {
         about: "About",
         research: "Research",
+        publications: "Publications",
         contact: "Contact",
         toggle: "Toggle navigation menu",
         language: "Language",
@@ -41,6 +42,7 @@ export const resources = {
         noPublication: "No publications yet.",
         noBlog: "No blog posts yet.",
         noNews: "No news yet.",
+        comingSoon: "Coming soon.",
         contactTitle: "Interested in joining TRIA Lab or discussing our research?",
         contactBody: "Prospective students and research collaborators are welcome to get in touch.",
       },
@@ -116,6 +118,7 @@ export const resources = {
       nav: {
         about: "소개",
         research: "연구",
+        publications: "연구 성과",
         contact: "연락처",
         toggle: "탐색 메뉴 열기/닫기",
         language: "언어",
@@ -150,6 +153,7 @@ export const resources = {
         noPublication: "아직 등록된 연구 성과가 없습니다.",
         noBlog: "아직 등록된 블로그 글이 없습니다.",
         noNews: "아직 등록된 소식이 없습니다.",
+        comingSoon: "준비 중입니다.",
         contactTitle: "TRIA Lab에 합류하거나 연구에 관해 이야기하고 싶으신가요?",
         contactBody: "합류를 희망하는 학생과 연구 협력에 관심 있는 분들의 연락을 기다립니다.",
       },
