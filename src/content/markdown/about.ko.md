@@ -2,4 +2,4 @@ TRIA(Trustworthy Intelligence for Autonomous Systems) 연구실은 홍익대학�
 
 신뢰 가능한 AI, 멀티모달 학습, 불확실성과 검증, 효율적이고 적응적인 AI 시스템에 관심 있는 대학원생과 학부생을 모집합니다. 연구실에 합류하고 싶다면 [연락처](/contact)를 통해 문의해 주세요.
 
-![TRIA 연구실 구성원](/team/group.avif)
+![TRIA 연구실 구성원](/team/group-2026.avif)

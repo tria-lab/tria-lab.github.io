@@ -2,4 +2,4 @@ TRIA (Trustworthy Intelligence for Autonomous Systems) is a research group in th
 
 We are looking for graduate and undergraduate students interested in trustworthy AI, multimodal learning, uncertainty and verification, and efficient, adaptive AI systems. [Contact](/contact) us to join the team.
 
-![TRIA Lab members](/team/group.avif)
+![TRIA Lab members](/team/group-2026.avif)
