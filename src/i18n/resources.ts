@@ -8,6 +8,7 @@ export const resources = {
         about: "About",
         research: "Research",
         publications: "Publications",
+        gallery: "Gallery",
         contact: "Contact",
         toggle: "Toggle navigation menu",
         language: "Language",
@@ -25,8 +26,12 @@ export const resources = {
         publications: "Publications",
         blog: "Blog",
         news: "News",
+        gallery: "Gallery",
         contact: "Contact",
         test: "Test",
+      },
+      gallery: {
+        empty: "Photos coming soon.",
       },
       home: {
         mission:
@@ -58,6 +63,9 @@ export const resources = {
       },
       team: {
         professors: "Professors",
+        education: "Education",
+        appointments: "Appointments",
+        homepage: "Personal homepage",
         students: "Students",
         professor: "Professor",
         student: "Student",
@@ -119,6 +127,7 @@ export const resources = {
         about: "소개",
         research: "연구",
         publications: "연구 성과",
+        gallery: "갤러리",
         contact: "연락처",
         toggle: "탐색 메뉴 열기/닫기",
         language: "언어",
@@ -136,8 +145,12 @@ export const resources = {
         publications: "연구 성과",
         blog: "블로그",
         news: "소식",
+        gallery: "갤러리",
         contact: "연락처",
         test: "테스트",
+      },
+      gallery: {
+        empty: "사진을 준비 중입니다.",
       },
       home: {
         mission:
@@ -169,6 +182,9 @@ export const resources = {
       },
       team: {
         professors: "교수",
+        education: "학력",
+        appointments: "경력",
+        homepage: "개인 홈페이지",
         students: "학생",
         professor: "교수",
         student: "학생",

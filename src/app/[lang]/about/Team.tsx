@@ -9,7 +9,7 @@ import {
   getTeamMemberImage,
 } from "@/lib/content/getTeam"
 import { SiGithub, SiGooglescholar } from "@icons-pack/react-simple-icons"
-import { ChevronRight, Mail, User } from "lucide-react"
+import { ChevronRight, Globe, Mail, User } from "lucide-react"
 import Image from "next/image"
 import Link from "next/link"
 import { ViewTransition } from "react"
@@ -24,16 +24,21 @@ export default async function Team({ lang }: { lang: Locale }) {
         <Heading level={2} id="professors">
           {t("team.professors")}
         </Heading>
-        <div className="grid gap-6 md:grid-cols-2">
+        <div className="flex flex-col gap-6">
           {professors.map((member) => {
-            const { uid, email, googleScholar } = member
+            const { uid, email, googleScholar, homepage } = member
             const name = getMemberName(member, lang)
             const imageSrc = getTeamMemberImage(uid)
+            const en = lang === "en"
+            const title = en ? member.titleEn : member.titleKo
+            const bio = en ? member.bioEn : member.bioKo
+            const education = en ? member.educationEn : member.educationKo
+            const appointments = en ? member.appointmentsEn : member.appointmentsKo
 
             return (
               <div
                 key={uid}
-                className="group relative rounded-lg border p-6 transition-colors hover:border-hongik-medium-blue"
+                className="group relative grid gap-6 rounded-lg border p-6 transition-colors hover:border-hongik-medium-blue sm:grid-cols-[10rem_minmax(0,1fr)]"
               >
                 <Link
                   href={localePath(lang, `/team/${uid}`)}
@@ -41,13 +46,13 @@ export default async function Team({ lang }: { lang: Locale }) {
                   aria-label={t("team.profile", { name })}
                 />
                 <ViewTransition name={`team-pfp-${uid}`}>
-                  <div className="mb-4 flex aspect-3/4 overflow-hidden">
+                  <div className="flex aspect-3/4 w-40 overflow-hidden rounded-md">
                     {imageSrc ? (
                       <Image
                         src={imageSrc}
                         alt={name}
-                        width={1000}
-                        height={750}
+                        width={320}
+                        height={427}
                         className="size-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03]"
                       />
                     ) : (
@@ -58,20 +63,52 @@ export default async function Team({ lang }: { lang: Locale }) {
                     )}
                   </div>
                 </ViewTransition>
-                <h3 className="inline text-xl font-semibold">{name}</h3>{" "}
-                {googleScholar && (
-                  <A href={googleScholar} title="Google Scholar" noIcon className="relative z-20">
-                    <SiGooglescholar />
-                  </A>
-                )}
-                <ul>
-                  <li className="flex gap-2">
-                    <Mail />{" "}
-                    <A href={`mailto:${email}`} className="relative z-20">
-                      {email}
+                <div className="min-w-0">
+                  <h3 className="inline text-xl font-semibold">{name}</h3>{" "}
+                  {googleScholar && (
+                    <A href={googleScholar} title="Google Scholar" noIcon className="relative z-20">
+                      <SiGooglescholar />
                     </A>
-                  </li>
-                </ul>
+                  )}
+                  {title && <p className="mt-1 text-zinc-600">{title}</p>}
+                  {bio && <p className="mt-3 leading-relaxed">{bio}</p>}
+                  {education.length > 0 && (
+                    <>
+                      <h4 className="mt-4 mb-1 font-semibold">{t("team.education")}</h4>
+                      <ul className="list-disc pl-5 text-zinc-700">
+                        {education.map((item) => (
+                          <li key={item}>{item}</li>
+                        ))}
+                      </ul>
+                    </>
+                  )}
+                  {appointments.length > 0 && (
+                    <>
+                      <h4 className="mt-4 mb-1 font-semibold">{t("team.appointments")}</h4>
+                      <ul className="list-disc pl-5 text-zinc-700">
+                        {appointments.map((item) => (
+                          <li key={item}>{item}</li>
+                        ))}
+                      </ul>
+                    </>
+                  )}
+                  <ul className="mt-4 flex flex-col gap-1">
+                    <li className="flex gap-2">
+                      <Mail />{" "}
+                      <A href={`mailto:${email}`} className="relative z-20">
+                        {email}
+                      </A>
+                    </li>
+                    {homepage && (
+                      <li className="flex gap-2">
+                        <Globe />{" "}
+                        <A href={homepage} className="relative z-20">
+                          {t("team.homepage")}
+                        </A>
+                      </li>
+                    )}
+                  </ul>
+                </div>
               </div>
             )
           })}

@@ -21,6 +21,15 @@ const studentSchema = baseMemberSchema.extend({
 const professorSchema = baseMemberSchema.extend({
   email: z.email(),
   googleScholar: z.url().optional(),
+  homepage: z.url().optional(),
+  titleEn: z.string().optional(),
+  titleKo: z.string().optional(),
+  bioEn: z.string().optional(),
+  bioKo: z.string().optional(),
+  educationEn: z.array(z.string()).default([]),
+  educationKo: z.array(z.string()).default([]),
+  appointmentsEn: z.array(z.string()).default([]),
+  appointmentsKo: z.array(z.string()).default([]),
 })
 
 const teamSchema = z.object({

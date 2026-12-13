@@ -1,0 +1,5 @@
+# Photos on /gallery, newest first. Put image files under `public/gallery/` and give each
+# new photo a new file name (browsers cache images for up to 30 days).
+- src: /team/group-2026.avif
+  captionEn: TRIA Lab members
+  captionKo: TRIA 연구실 구성원

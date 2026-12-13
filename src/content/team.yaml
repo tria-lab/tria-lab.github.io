@@ -6,6 +6,38 @@ professors:
     nameEn: Kuk Jin Jang # cSpell: disable-line
     email: jangkj@hongik.ac.kr
     googleScholar: https://scholar.google.com/citations?user=HFajZtgAAAAJ
+    homepage: https://kukjinjang.com
+    titleEn: Assistant Professor, Department of Computer Engineering
+    titleKo: 컴퓨터공학과 조교수
+    bioEn: >-
+      Prof. Jang leads the TRIA Lab. Before joining Hongik University, Prof. Jang was a
+      postdoctoral fellow at the University of Pennsylvania, working on uncertainty
+      quantification, AI for ophthalmology, multimodal AI for clinical conversations, and
+      motion prediction for autonomous racing. Prof. Jang's PhD research at Penn covered
+      medical cyber-physical systems and reinforcement learning for drone collision avoidance.
+    bioKo: >-
+      TRIA 연구실을 이끌고 있습니다. 홍익대학교 부임 전에는 미국 펜실베이니아대학교에서
+      박사후연구원으로 불확실성 정량화, 안과 AI, 임상 대화를 위한 멀티모달 AI, 자율주행 레이싱의
+      움직임 예측을 연구했습니다. 박사 과정에서는 의료 사이버물리시스템과 강화학습 기반 드론 충돌
+      회피를 연구했습니다.
+    educationEn:
+      - Ph.D., Electrical and Systems Engineering, University of Pennsylvania
+      - A.M., Statistics, The Wharton School, University of Pennsylvania
+      - M.Eng., Electrical Engineering, Princeton University
+      - Sc.B., Computer Engineering, Brown University
+    educationKo:
+      - 펜실베이니아대학교 전기·시스템공학 박사
+      - 펜실베이니아대학교 와튼스쿨 통계학 석사(A.M.)
+      - 프린스턴대학교 전기공학 석사(M.Eng.)
+      - 브라운대학교 컴퓨터공학 학사
+    appointmentsEn:
+      - Assistant Professor, Department of Computer Engineering, Hongik University (2025–present)
+      - Postdoctoral Fellow, Department of Computer and Information Science, University of Pennsylvania (2022–2025)
+      - Researcher, Korea Electronics Technology Institute (KETI) (2011–2014)
+    appointmentsKo:
+      - 홍익대학교 컴퓨터공학과 조교수 (2025–현재)
+      - 펜실베이니아대학교 컴퓨터정보과학과 박사후연구원 (2022–2025)
+      - 전자부품연구원(KETI) 연구원 (2011–2014)
 students: # 한글 이름 가나다순
   - uid: 김범수
     nameKo: 김범수

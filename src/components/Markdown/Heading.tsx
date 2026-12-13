@@ -24,7 +24,9 @@ export default function Heading({
   const anchor = id ? (
     <a
       aria-label={t("common.headingLink", { heading: id })}
-      className="mr-2 text-black/30 no-underline transition-colors hover:text-black"
+      // After the text and only on hover or keyboard focus, so it doesn't clutter headings
+      // (touch screens never show it).
+      className="ml-2 text-black/30 no-underline opacity-0 transition group-hover:opacity-100 hover:text-black focus-visible:opacity-100"
       href={`#${id}`}
     >
       #
@@ -32,7 +34,7 @@ export default function Heading({
   ) : null
 
   const headingProps = {
-    className: cn("scroll-mt-24", styles[level as keyof typeof styles], className),
+    className: cn("group scroll-mt-24", styles[level as keyof typeof styles], className),
     id,
     ...props,
   }
@@ -41,50 +43,50 @@ export default function Heading({
     case 1:
       return (
         <h1 {...headingProps}>
-          {anchor}
           {children}
+          {anchor}
         </h1>
       )
     case 2:
       return (
         <h2 {...headingProps}>
-          {anchor}
           {children}
+          {anchor}
         </h2>
       )
     case 3:
       return (
         <h3 {...headingProps}>
-          {anchor}
           {children}
+          {anchor}
         </h3>
       )
     case 4:
       return (
         <h4 {...headingProps}>
-          {anchor}
           {children}
+          {anchor}
         </h4>
       )
     case 5:
       return (
         <h5 {...headingProps}>
-          {anchor}
           {children}
+          {anchor}
         </h5>
       )
     case 6:
       return (
         <h6 {...headingProps}>
-          {anchor}
           {children}
+          {anchor}
         </h6>
       )
     default:
       return (
         <h1 {...headingProps}>
-          {anchor}
           {children}
+          {anchor}
         </h1>
       )
   }
