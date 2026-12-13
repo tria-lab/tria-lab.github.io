@@ -1,0 +1,3 @@
+# GitHub logins (one per line) limited to gallery changes: public/gallery/ and
+# src/content/gallery.yaml. The "photo uploader scope" check blocks their pull requests
+# if they change anything else. Everyone else with write access is an editor.

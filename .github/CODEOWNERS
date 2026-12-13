@@ -1,0 +1,5 @@
+# Every change to main needs the PI's approval (enforced by the "main" ruleset).
+# To let a trusted student approve gallery-only changes, add a line such as:
+#   /public/gallery/ @jangkj09 @their-login
+#   /src/content/gallery.yaml @jangkj09 @their-login
+* @jangkj09

@@ -1,0 +1,35 @@
+name: Photo uploader scope
+on:
+  pull_request:
+    branches:
+      - main
+permissions:
+  contents: read
+jobs:
+  photo-scope:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - name: Photo uploaders may only change the gallery
+        env:
+          AUTHOR: ${{ github.event.pull_request.user.login }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          # Read the list from main, so a pull request can't remove its own author from it.
+          git show "$BASE:.github/photo-uploaders.txt" 2>/dev/null \
+            | sed 's/#.*//' | tr -d ' \r' | grep -v '^$' > uploaders || true
+          if ! grep -qixF "$AUTHOR" uploaders; then
+            echo "$AUTHOR is not a photo uploader; no path limits."
+            exit 0
+          fi
+          outside=$(git diff --name-only "$BASE...$HEAD" \
+            | grep -vE '^(public/gallery/|src/content/gallery\.yaml$)' || true)
+          if [ -n "$outside" ]; then
+            echo "::error::$AUTHOR can only change public/gallery/ and src/content/gallery.yaml. Other files in this pull request:"
+            echo "$outside"
+            exit 1
+          fi
+          echo "Gallery-only change by photo uploader $AUTHOR."
