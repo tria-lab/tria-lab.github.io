@@ -1,5 +1,5 @@
 # `uid`s must be unique. They are used to link publications from research.yaml.
-# Dates are "YYYY", "YYYY.MM" or "YYYY.MM.DD". Generated from the PI's papers.bib (2022 onward).
+# Dates are "YYYY", "YYYY.MM" or "YYYY.MM.DD". Generated from the PI's papers.bib (2024 onward).
 
 - uid: lee2027diytfo
   titleEn: "DIY-TFO: Do It Yourself Thoughtful Orchestra"
@@ -190,27 +190,3 @@
   date: "2024"
   venue: "REDCapCon 2024 (Poster)"
   link: https://doi.org/10.13140/RG.2.2.10338.54723
-
-- uid: jang2023memory
-  titleEn: "Memory Classifiers for Robust ECG Classification against Physiological Noise"
-  titleKo: "Memory Classifiers for Robust ECG Classification against Physiological Noise"
-  authorsEn: "Kuk Jin Jang, Souradeep Dutta, Jean Park, James Weimer, Insup Lee"
-  authorsKo: "Kuk Jin Jang, Souradeep Dutta, Jean Park, James Weimer, Insup Lee"
-  date: "2023"
-  venue: "2023 45th Annual International Conference of the IEEE Engineering in Medicine & Biology Society (EMBC)"
-
-- uid: yang2023incremental
-  titleEn: "Incremental Learning with Memory Regressors for Motion Prediction in Autonomous Racing"
-  titleKo: "Incremental Learning with Memory Regressors for Motion Prediction in Autonomous Racing"
-  authorsEn: "Yahan Yang, Souradeep Dutta, Kuk Jin Jang, Oleg Sokolsky, Insup Lee"
-  authorsKo: "Yahan Yang, Souradeep Dutta, Kuk Jin Jang, Oleg Sokolsky, Insup Lee"
-  date: "2023"
-  venue: "Proceedings of the ACM/IEEE 14th International Conference on Cyber-Physical Systems (with CPS-IoT Week 2023)"
-
-- uid: park2023robust
-  titleEn: "Robust ECG Classification with Hierarchical Domain Knowledge"
-  titleKo: "Robust ECG Classification with Hierarchical Domain Knowledge"
-  authorsEn: "Jean Park, Kuk Jin Jang, Souradeep Dutta, James Weimer, Insup Lee"
-  authorsKo: "Jean Park, Kuk Jin Jang, Souradeep Dutta, James Weimer, Insup Lee"
-  date: "2023"
-  venue: "45th Annual International Conference of the IEEE Engineering in Medicine and Biology Society (EMBC) (Poster)"
