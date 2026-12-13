@@ -38,7 +38,7 @@ export const resources = {
       },
       home: {
         mission:
-          "We build AI that understands its environment, recognizes its own limitations, and adapts to overcome them.",
+          "Toward intelligence that understands its world, knows its own limits, and evolves to overcome them.",
         contactLab: "Contact us",
         latestPublications: "Latest publications",
         latestFromLab: "Latest from the lab",
@@ -163,7 +163,7 @@ export const resources = {
       },
       home: {
         mission:
-          "환경을 이해하고, 스스로의 한계를 인식하며, 이를 극복하도록 적응하는 AI를 연구합니다.",
+          "세상을 이해하고, 스스로의 한계를 알며, 이를 극복하도록 진화하는 지능을 추구합니다.",
         contactLab: "연락하기",
         latestPublications: "최근 연구 성과",
         latestFromLab: "연구실 최신 이야기",
