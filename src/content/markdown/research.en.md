@@ -4,14 +4,7 @@ Most AI systems solve problems that people have already defined. We aim for inte
 
 Uncertainty is central to this. We treat it not just as a measure of confidence but as a **control signal**: for what to perceive next, how to reason, how much computation to spend, when to adapt, and when and how to act.
 
-### One loop, two timescales
-
-Our three research areas form a single loop rather than three separate topics. The system perceives what needs attention (I), works out what it can reliably understand and do (II), and overcomes its limitations (III) before it acts.
-
-- **Operational loop (real time).** Address the problem at hand: perceive, reason, verify, orchestrate resources and act. For example, seek additional evidence or call on another agent.
-- **Developmental loop (long term).** Improve future capabilities: identify limitations, learn, develop new tools or models, and validate them.
-
-Self-improvement is a means, not the goal. The system improves itself so that it can better address the problems that emerge in the world.
+Our three research areas work as one loop: the system notices what needs attention, judges what it can reliably do, and overcomes its limits before acting. In real time, this means seeking evidence or calling on other tools; over the long term, it means learning and building new capabilities.
 
 ### Questions we ask
 
