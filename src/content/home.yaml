@@ -1,10 +1,31 @@
-# Number of latest items to show in each homepage section. 0 hides the section.
+# Number of latest items to show on the home page. 0 hides that list.
 latest:
-  publications: 2
-  blog: 2
-  news: 2
+  publications: 0
+  blog: 0
+  news: 3
 
 # Shows "Coming soon" instead of the latest posts. Set to false once real posts exist.
 comingSoon:
   news: false
   blog: true
+
+# The three research pillars, shown as cards under the mission. Keep each line short.
+pillars:
+  - titleEn: Active Multimodal Intelligence
+    titleKo: 능동형 멀티모달 지능
+    taglineEn: Understanding the environment
+    taglineKo: 환경을 이해하다
+    lineEn: Perceive and interact with the world, and notice what needs attention.
+    lineKo: 환경을 인지하고 상호작용하며, 주의가 필요한 상황을 알아챕니다.
+  - titleEn: Self-Aware Intelligence
+    titleKo: 자기 인식 지능
+    taglineEn: Understanding its own limitations
+    taglineKo: 자신의 한계를 이해하다
+    lineEn: Know how reliable its knowledge, reasoning and capabilities are.
+    lineKo: 자신의 지식, 추론, 역량이 얼마나 신뢰할 만한지 압니다.
+  - titleEn: Self-Adaptive and Evolving Intelligence
+    titleKo: 자기 적응 및 진화 지능
+    taglineEn: Overcoming those limitations
+    taglineKo: 한계를 극복하다
+    lineEn: Adapt, orchestrate resources and build new capabilities, while staying trustworthy.
+    lineKo: 신뢰성을 유지하면서 자원을 조율하고, 적응하며, 새로운 역량을 키웁니다.

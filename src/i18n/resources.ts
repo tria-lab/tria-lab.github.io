@@ -44,6 +44,8 @@ export const resources = {
         latestFromLab: "Latest from the lab",
         latestBlog: "Latest blog posts",
         latestNews: "Latest news",
+        researchTitle: "Our research",
+        researchMore: "More about our research",
         viewAllBlog: "View all blog posts",
         viewAllNews: "View all news",
         viewAllPublications: "View all publications",
@@ -52,7 +54,8 @@ export const resources = {
         noNews: "No news yet.",
         comingSoon: "Coming soon.",
         contactTitle: "Interested in joining TRIA Lab or discussing our research?",
-        contactBody: "Prospective students and research collaborators are welcome to get in touch.",
+        contactBody:
+          "We are a respectful, open-minded community that grows like the systems we build. Prospective students and collaborators are welcome.",
       },
       common: {
         read: "Read",
@@ -166,6 +169,8 @@ export const resources = {
         latestFromLab: "연구실 최신 이야기",
         latestBlog: "최근 블로그",
         latestNews: "최근 소식",
+        researchTitle: "연구 분야",
+        researchMore: "연구 자세히 보기",
         viewAllBlog: "모든 블로그 글 보기",
         viewAllNews: "모든 소식 보기",
         viewAllPublications: "모든 연구 성과 보기",
@@ -174,7 +179,8 @@ export const resources = {
         noNews: "아직 등록된 소식이 없습니다.",
         comingSoon: "준비 중입니다.",
         contactTitle: "TRIA Lab에 합류하거나 연구에 관해 이야기하고 싶으신가요?",
-        contactBody: "합류를 희망하는 학생과 연구 협력에 관심 있는 분들의 연락을 기다립니다.",
+        contactBody:
+          "서로 존중하고 열린 마음으로, 저희가 만드는 시스템처럼 함께 성장하는 공동체입니다. 합류를 희망하는 학생과 협력 연구자를 환영합니다.",
       },
       common: {
         read: "읽기",

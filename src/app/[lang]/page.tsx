@@ -1,9 +1,7 @@
 import BlogMetadata from "@/components/BlogMetadata"
 import { A } from "@/components/Link"
-import Markdown from "@/components/Markdown"
 import { formatDate, getTranslation, hasLocale, localePath, locales } from "@/i18n/config"
 import { localizedMetadata } from "@/i18n/metadata"
-import getContent from "@/lib/content/getContent"
 import { getHome } from "@/lib/content/getHome"
 import { getDirMetadata } from "@/lib/content/getMetadata"
 import { getPublications } from "@/lib/content/getPublications"
@@ -27,12 +25,12 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
   const { lang } = await params
   if (!hasLocale(lang)) return null
   const { t } = await getTranslation(lang)
-  const { latest, comingSoon } = getHome()
+  const { latest, comingSoon, pillars } = getHome()
   const latestPublications = getPublications().slice(0, latest.publications)
   const latestBlogPosts = comingSoon.blog ? [] : getDirMetadata(lang, "blog").slice(0, latest.blog)
   const latestNewsPosts = comingSoon.news ? [] : getDirMetadata(lang, "news").slice(0, latest.news)
   const showLatest = latest.publications > 0 || latest.blog > 0 || latest.news > 0
-  const homeMd = getContent(lang, "home")
+  const en = lang === "en"
 
   return (
     <div className="overflow-x-clip">
@@ -52,41 +50,47 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         </div>
 
         <div className="border-t border-hongik-light-gray pt-6 md:border-t-0 md:border-l md:pt-0 md:pl-8">
-          <p className="mb-7 text-xl/relaxed font-medium text-pretty">{t("home.mission")}</p>
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
-            <A
-              href={localePath(lang, "/contact")}
-              className="min-h-11 bg-hongik-medium-blue px-5 py-3 text-hongik-white no-underline hover:bg-hongik-midnight-blue hover:text-hongik-white hover:no-underline"
-            >
-              {t("home.contactLab")}
-              <ArrowRight aria-hidden="true" size={18} />
-            </A>
-          </div>
+          <p className="text-xl/relaxed font-medium text-pretty">{t("home.mission")}</p>
         </div>
       </section>
 
-      {homeMd.content.trim() && (
-        <section className="border-t border-hongik-light-gray">
-          <div className="mx-auto max-w-6xl px-6 py-20 md:py-28">
-            <div className="max-w-4xl">
-              <Markdown lang={lang}>{homeMd.content}</Markdown>
-            </div>
+      {pillars.length > 0 && (
+        <section aria-labelledby="home-research" className="border-t border-hongik-light-gray">
+          <div className="mx-auto max-w-6xl px-6 py-16 md:py-20">
+            <h2 id="home-research" className="mb-8 text-3xl font-bold tracking-tight text-balance">
+              {t("home.researchTitle")}
+            </h2>
+            <ol className="m-0 grid list-none gap-6 p-0 md:grid-cols-3">
+              {pillars.map((pillar, i) => (
+                <li key={pillar.titleEn} className="rounded-lg border border-hongik-light-gray p-6">
+                  <p className="mb-2 text-sm font-semibold text-hongik-medium-blue">
+                    {["I", "II", "III", "IV", "V"][i]} · {en ? pillar.taglineEn : pillar.taglineKo}
+                  </p>
+                  <h3 className="mb-3 text-xl/snug font-semibold text-balance">
+                    {en ? pillar.titleEn : pillar.titleKo}
+                  </h3>
+                  <p className="leading-relaxed text-pretty text-hongik-stone-gray">
+                    {en ? pillar.lineEn : pillar.lineKo}
+                  </p>
+                </li>
+              ))}
+            </ol>
+            <A href={localePath(lang, "/research")} className="mt-8 inline-flex items-center gap-1">
+              {t("home.researchMore")}
+              <ArrowRight aria-hidden="true" size={16} />
+            </A>
           </div>
         </section>
       )}
 
       {showLatest && (
-        <section aria-labelledby="home-latest" className="border-t border-hongik-light-gray">
-          <div className="mx-auto max-w-6xl px-6 py-20 md:py-28">
-            <h2 id="home-latest" className="mb-10 text-3xl font-bold tracking-tight text-balance">
-              {t("home.latestFromLab")}
-            </h2>
-
+        <section aria-label={t("home.latestFromLab")} className="border-t border-hongik-light-gray">
+          <div className="mx-auto max-w-6xl px-6 py-16 md:py-20">
             <div className="flex flex-col gap-16">
               {latest.news > 0 && (
                 <div>
-                  <div className="mb-6 flex flex-wrap items-center justify-between gap-4 border-t border-hongik-light-gray pt-5">
-                    <h3 className="flex items-center gap-2 text-lg font-semibold">
+                  <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
+                    <h2 className="flex items-center gap-2 text-3xl font-bold tracking-tight">
                       {t("home.latestNews")}
                       {!comingSoon.news && (
                         <A
@@ -98,7 +102,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
                           <Rss aria-hidden="true" size={16} />
                         </A>
                       )}
-                    </h3>
+                    </h2>
                     {!comingSoon.news && (
                       <A href={localePath(lang, "/news")} className="text-sm whitespace-nowrap">
                         {t("home.viewAllNews")}
@@ -106,22 +110,19 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
                     )}
                   </div>
                   {latestNewsPosts.length > 0 ? (
-                    <div className="flex flex-col gap-10">
+                    <div className="flex flex-col divide-y divide-hongik-light-gray border-y border-hongik-light-gray *:py-4">
                       {latestNewsPosts.map((post) => (
                         <article key={post.slug}>
                           <ViewTransition name={`news-title-${post.slug}`}>
-                            <h4 className="mb-3 text-2xl/snug font-semibold text-balance">
+                            <h3 className="mb-1 text-lg/snug font-semibold text-balance">
                               <A href={localePath(lang, `/news/${post.slug}`)}>{post.title}</A>
-                            </h4>
+                            </h3>
                           </ViewTransition>
                           <ViewTransition name={`news-meta-${post.slug}`}>
-                            <time dateTime={post.date} className="mb-4 block text-sm text-zinc-500">
+                            <time dateTime={post.date} className="block text-sm text-zinc-500">
                               {formatDate(post.date, lang)}
                             </time>
                           </ViewTransition>
-                          <p className="leading-relaxed text-pretty text-hongik-stone-gray">
-                            {post.excerpt}
-                          </p>
                         </article>
                       ))}
                     </div>
@@ -135,8 +136,8 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
 
               {latest.blog > 0 && (
                 <div>
-                  <div className="mb-6 flex flex-wrap items-center justify-between gap-4 border-t border-hongik-light-gray pt-5">
-                    <h3 className="flex items-center gap-2 text-lg font-semibold">
+                  <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
+                    <h2 className="flex items-center gap-2 text-3xl font-bold tracking-tight">
                       {t("home.latestBlog")}
                       {!comingSoon.blog && (
                         <A
@@ -148,7 +149,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
                           <Rss aria-hidden="true" size={16} />
                         </A>
                       )}
-                    </h3>
+                    </h2>
                     {!comingSoon.blog && (
                       <A href={localePath(lang, "/blog")} className="text-sm whitespace-nowrap">
                         {t("home.viewAllBlog")}
@@ -160,9 +161,9 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
                       {latestBlogPosts.map((post) => (
                         <article key={post.slug}>
                           <ViewTransition name={`blog-title-${post.slug}`}>
-                            <h4 className="mb-3 text-2xl/snug font-semibold text-balance">
+                            <h3 className="mb-3 text-2xl/snug font-semibold text-balance">
                               <A href={localePath(lang, `/blog/${post.slug}`)}>{post.title}</A>
-                            </h4>
+                            </h3>
                           </ViewTransition>
                           <ViewTransition name={`blog-meta-${post.slug}`}>
                             <BlogMetadata metadata={post} lang={lang} className="mb-4 flex-wrap" />
@@ -183,8 +184,8 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
 
               {latest.publications > 0 && (
                 <div>
-                  <div className="mb-6 flex flex-wrap items-center justify-between gap-4 border-t border-hongik-light-gray pt-5">
-                    <h3 className="flex items-center gap-2 text-lg font-semibold">
+                  <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
+                    <h2 className="flex items-center gap-2 text-3xl font-bold tracking-tight">
                       {t("home.latestPublications")}
                       <A
                         target="_blank"
@@ -194,7 +195,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
                       >
                         <Rss aria-hidden="true" size={16} />
                       </A>
-                    </h3>
+                    </h2>
                     <A
                       href={localePath(lang, "/publications")}
                       className="text-sm whitespace-nowrap"
@@ -207,7 +208,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
                       {latestPublications.map((publication) => (
                         <article key={publication.uid}>
                           <ViewTransition name={`publication-title-${publication.uid}`}>
-                            <h4 className="mb-3 text-2xl/snug font-semibold text-balance">
+                            <h3 className="mb-3 text-2xl/snug font-semibold text-balance">
                               {publication.link ? (
                                 <A href={publication.link}>
                                   {lang === "en" ? publication.titleEn : publication.titleKo}
@@ -217,7 +218,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
                               ) : (
                                 publication.titleKo
                               )}
-                            </h4>
+                            </h3>
                           </ViewTransition>
                           <ViewTransition name={`publication-date-${publication.uid}`}>
                             <time

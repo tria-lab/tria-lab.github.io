@@ -14,6 +14,19 @@ const homeSchema = z.object({
   comingSoon: z
     .object({ blog: z.boolean().default(false), news: z.boolean().default(false) })
     .default({ blog: false, news: false }),
+  /** Research pillars shown as cards on the home page. */
+  pillars: z
+    .array(
+      z.object({
+        titleEn: z.string().min(1),
+        titleKo: z.string().min(1),
+        taglineEn: z.string().min(1),
+        taglineKo: z.string().min(1),
+        lineEn: z.string().min(1),
+        lineKo: z.string().min(1),
+      }),
+    )
+    .default([]),
 })
 
 export function getHome() {
