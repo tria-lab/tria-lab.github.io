@@ -1,5 +1,5 @@
 export const siteConfig = {
   title: "TRIA Lab",
   description: "TRustworthy Intelligence for Autonomous systems Laboratory",
-  url: "https://trialab.org",
+  url: "https://tria-lab.org",
 } as const

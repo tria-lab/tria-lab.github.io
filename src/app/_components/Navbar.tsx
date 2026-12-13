@@ -1,8 +1,10 @@
 "use client"
 
+import tria_logo from "./tria_logo.svg"
 import { type Locale, localePath } from "@/i18n/config"
 import { cn } from "@/lib/utils"
 import { Globe } from "lucide-react"
+import Image from "next/image"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { useState, useEffect } from "react"
@@ -57,12 +59,8 @@ export default function Navbar({ lang }: { lang: Locale }) {
         )}
       >
         <div className="mx-auto flex h-full max-w-350 items-center justify-between px-6">
-          <Link
-            href={localePath(lang)}
-            className="text-xl font-bold text-hongik-black hover:text-hongik-medium-blue"
-          >
-            [LOGO] TRIA LAB
-            {/* Empty logo */}
+          <Link href={localePath(lang)} className="flex items-center" aria-label="TRIA Lab">
+            <Image src={tria_logo} alt="TRIA Lab" priority className="h-11 w-auto" />
           </Link>
 
           <nav className="hidden md:block">

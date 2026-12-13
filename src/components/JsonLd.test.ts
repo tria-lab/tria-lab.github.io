@@ -21,8 +21,8 @@ describe("postJsonLd", () => {
     })
 
     expect(data["@type"]).toBe("BlogPosting")
-    expect(data.mainEntityOfPage).toBe("https://trialab.org/en/blog/2026-01-02-example/")
-    expect(data.image).toBe("https://trialab.org/en/blog/2026-01-02-example/opengraph-image")
+    expect(data.mainEntityOfPage).toBe("https://tria-lab.org/en/blog/2026-01-02-example/")
+    expect(data.image).toBe("https://tria-lab.org/en/blog/2026-01-02-example/opengraph-image")
   })
 
   test("builds Article URLs from the canonical page and generated OG image", () => {
@@ -34,8 +34,8 @@ describe("postJsonLd", () => {
     })
 
     expect(data["@type"]).toBe("Article")
-    expect(data.mainEntityOfPage).toBe("https://trialab.org/ko/news/2026-01-02-example/")
-    expect(data.image).toBe("https://trialab.org/ko/news/2026-01-02-example/opengraph-image")
+    expect(data.mainEntityOfPage).toBe("https://tria-lab.org/ko/news/2026-01-02-example/")
+    expect(data.image).toBe("https://tria-lab.org/ko/news/2026-01-02-example/opengraph-image")
   })
 })
 
@@ -65,7 +65,7 @@ describe("publicationJsonLd", () => {
       datePublished: "2026-01-02",
       inLanguage: "ko",
       mainEntityOfPage: "https://doi.org/10.1234/example",
-      publisher: { "@id": "https://trialab.org/#organization" },
+      publisher: { "@id": "https://tria-lab.org/#organization" },
     })
   })
 })

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://trialab.org/sitemap.xml
+Sitemap: https://tria-lab.org/sitemap.xml

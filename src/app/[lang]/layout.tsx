@@ -34,7 +34,7 @@ function OrganizationJsonLd({
         alternateName: siteConfig.description,
         description,
         url: siteConfig.url,
-        logo: `${siteConfig.url}/favicon.svg`,
+        logo: `${siteConfig.url}/tria-logo.svg`,
         email,
         parentOrganization: {
           "@type": "CollegeOrUniversity",
@@ -64,10 +64,10 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
 
   const { t } = await getTranslation(lang)
   return {
-    metadataBase: new URL("https://trialab.org"),
+    metadataBase: new URL("https://tria-lab.org"),
     title: "TRIA Lab",
     description: t("site.description"),
-    icons: { icon: "/favicon.svg" },
+    icons: { icon: "/favicon.svg", apple: "/apple-touch-icon.png" },
   }
 }
 
