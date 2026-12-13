@@ -28,7 +28,8 @@ export const resources = {
         test: "Test",
       },
       home: {
-        mission: "We research trustworthy intelligence for autonomous systems.",
+        mission:
+          "We build AI that understands its environment, recognizes its own limitations, and adapts to overcome them.",
         contactLab: "Contact us",
         latestPublications: "Latest publications",
         latestFromLab: "Latest from the lab",
@@ -83,7 +84,7 @@ export const resources = {
       },
       research: {
         vision: "Vision",
-        projects: "Projects",
+        projects: "Research areas",
         empty: "No projects yet",
         publications: "Related publications",
       },
@@ -136,7 +137,8 @@ export const resources = {
         test: "테스트",
       },
       home: {
-        mission: "자율 시스템을 위한 신뢰할 수 있는 지능을 연구합니다.",
+        mission:
+          "환경을 이해하고, 스스로의 한계를 인식하며, 이를 극복하도록 적응하는 AI를 연구합니다.",
         contactLab: "연락하기",
         latestPublications: "최근 연구 성과",
         latestFromLab: "연구실 최신 이야기",
@@ -189,7 +191,7 @@ export const resources = {
       },
       research: {
         vision: "비전",
-        projects: "프로젝트",
+        projects: "연구 분야",
         empty: "아직 등록된 프로젝트가 없습니다",
         publications: "관련 연구",
       },

@@ -3,7 +3,7 @@
 professors:
   - uid: 장국진
     nameKo: 장국진
-    nameEn: Kukjin Jang # cSpell: disable-line
+    nameEn: Kuk Jin Jang # cSpell: disable-line
     email: jangkj@hongik.ac.kr
     googleScholar: https://scholar.google.com/citations?user=HFajZtgAAAAJ
 students: # 한글 이름 가나다순
