@@ -21,7 +21,7 @@ export default async function Team({ lang }: { lang: Locale }) {
   return (
     <section className="mt-12">
       <div className="mb-12">
-        <Heading level={2} id="professors">
+        <Heading level={2} id="pi">
           {t("team.professors")}
         </Heading>
         <div className="flex flex-col gap-6">

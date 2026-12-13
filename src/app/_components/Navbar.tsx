@@ -15,6 +15,7 @@ const navLinks = [
   { href: "/research", label: "research" },
   { href: "/publications", label: "publications" },
   { href: "/gallery", label: "gallery" },
+  { href: "/blog", label: "blog" },
   { href: "/contact", label: "contact" },
 ] as const satisfies { href: string; label: string }[]
 

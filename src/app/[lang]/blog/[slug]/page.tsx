@@ -7,6 +7,7 @@ import { localizedMetadata } from "@/i18n/metadata"
 import getMdContent from "@/lib/content/getContent"
 import { getDirMetadata, getFileMetadata } from "@/lib/content/getMetadata"
 import type { Metadata } from "next"
+import { notFound } from "next/navigation"
 import { basename } from "path"
 import { ViewTransition } from "react"
 
@@ -16,7 +17,7 @@ export async function generateMetadata({
   params: Promise<{ lang: string; slug: string }>
 }): Promise<Metadata> {
   const { lang, slug } = await params
-  if (!hasLocale(lang)) return {}
+  if (!hasLocale(lang) || slug === NO_POSTS_SLUG) return {}
 
   const post = getMdContent(lang, `blog/${slug}`)
 
@@ -35,9 +36,16 @@ export async function generateMetadata({
   })
 }
 
+/**
+ * A static export needs at least one page per dynamic route. While the blog has no posts,
+ * build a single placeholder that renders the 404 page and is not linked from anywhere.
+ */
+export const NO_POSTS_SLUG = "_none"
+
 export async function generateStaticParams({ params }: { params: { lang: string } }) {
   if (!hasLocale(params.lang)) return []
-  return getDirMetadata(params.lang, "blog").map((post) => ({ slug: basename(post.slug) }))
+  const slugs = getDirMetadata(params.lang, "blog").map((post) => ({ slug: basename(post.slug) }))
+  return slugs.length > 0 ? slugs : [{ slug: NO_POSTS_SLUG }]
 }
 
 export default async function BlogPost({
@@ -47,6 +55,7 @@ export default async function BlogPost({
 }) {
   const { lang, slug } = await params
   if (!hasLocale(lang)) return null
+  if (slug === NO_POSTS_SLUG) notFound()
   const post = getMdContent(lang, `blog/${slug}`)
   const metadata = getFileMetadata(lang, `blog/${slug}`)
   const jsonLd = postJsonLd({

@@ -23,11 +23,18 @@ export default async function Blog({ params }: PageProps<"/[lang]/blog">) {
   return (
     <div className="mx-auto max-w-4xl px-6 py-12">
       <h1 className="mb-8 text-4xl font-bold">
-        {t("page.blog")}{" "}
-        <A target="_blank" href={localePath(lang, "/blog.xml")} className="text-zinc-500">
-          <Rss />
-        </A>
+        {t("page.blog")}
+        {posts.length > 0 && (
+          <>
+            {" "}
+            <A target="_blank" href={localePath(lang, "/blog.xml")} className="text-zinc-500">
+              <Rss />
+            </A>
+          </>
+        )}
       </h1>
+
+      {posts.length === 0 && <p className="text-lg text-zinc-600">{t("home.comingSoon")}</p>}
 
       <section className="mb-12">
         <div className="space-y-8">
