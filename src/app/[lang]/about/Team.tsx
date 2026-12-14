@@ -8,8 +8,8 @@ import {
   getTeam,
   getTeamMemberImage,
 } from "@/lib/content/getTeam"
-import { SiGithub, SiGooglescholar } from "@icons-pack/react-simple-icons"
-import { ChevronRight, Globe, Mail, User } from "lucide-react"
+import { SiGithub } from "@icons-pack/react-simple-icons"
+import { ChevronRight, Globe, Link as LinkIcon, Mail, User } from "lucide-react"
 import Image from "next/image"
 import Link from "next/link"
 import { ViewTransition } from "react"
@@ -26,7 +26,11 @@ export default async function Team({ lang }: { lang: Locale }) {
         </Heading>
         <div className="flex flex-col gap-6">
           {professors.map((member) => {
-            const { uid, email, googleScholar, homepage } = member
+            const { uid, email, googleScholar, homepage, profiles } = member
+            const profileLinks = [
+              ...(googleScholar ? [{ label: "Google Scholar", url: googleScholar }] : []),
+              ...profiles,
+            ]
             const name = getMemberName(member, lang)
             const imageSrc = getTeamMemberImage(uid)
             const en = lang === "en"
@@ -64,12 +68,7 @@ export default async function Team({ lang }: { lang: Locale }) {
                   </div>
                 </ViewTransition>
                 <div className="min-w-0">
-                  <h3 className="inline text-xl font-semibold">{name}</h3>{" "}
-                  {googleScholar && (
-                    <A href={googleScholar} title="Google Scholar" noIcon className="relative z-20">
-                      <SiGooglescholar />
-                    </A>
-                  )}
+                  <h3 className="inline text-xl font-semibold">{name}</h3>
                   {title && <p className="mt-1 text-zinc-600">{title}</p>}
                   {bio && <p className="mt-3 leading-relaxed">{bio}</p>}
                   {education.length > 0 && (
@@ -105,6 +104,18 @@ export default async function Team({ lang }: { lang: Locale }) {
                         <A href={homepage} className="relative z-20">
                           {t("team.homepage")}
                         </A>
+                      </li>
+                    )}
+                    {profileLinks.length > 0 && (
+                      <li className="flex gap-2">
+                        <LinkIcon className="shrink-0" />
+                        <span className="flex flex-wrap gap-x-4">
+                          {profileLinks.map(({ label, url }) => (
+                            <A key={url} href={url} className="relative z-20">
+                              {label}
+                            </A>
+                          ))}
+                        </span>
                       </li>
                     )}
                   </ul>

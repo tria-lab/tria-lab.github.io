@@ -7,6 +7,11 @@ professors:
     email: jangkj@hongik.ac.kr
     googleScholar: https://scholar.google.com/citations?user=HFajZtgAAAAJ
     homepage: https://kukjinjang.com
+    profiles: # shown after Google Scholar
+      - label: LinkedIn
+        url: https://www.linkedin.com/in/kuk-jin-jang-9a971014
+      - label: ResearchGate
+        url: https://www.researchgate.net/profile/Kuk-Jang/
     titleEn: Assistant Professor, Department of Computer Engineering
     titleKo: 컴퓨터공학과 조교수
     bioEn: >-

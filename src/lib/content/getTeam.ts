@@ -22,6 +22,8 @@ const professorSchema = baseMemberSchema.extend({
   email: z.email(),
   googleScholar: z.url().optional(),
   homepage: z.url().optional(),
+  /** Other scholarly or professional profiles, shown after Google Scholar. */
+  profiles: z.array(z.object({ label: z.string().min(1), url: z.url() })).default([]),
   titleEn: z.string().optional(),
   titleKo: z.string().optional(),
   bioEn: z.string().optional(),
