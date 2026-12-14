@@ -5,7 +5,7 @@ events:
   - id: namsan-outing # used in the page address, e.g. /gallery#namsan-outing
     titleEn: Autumn walk on Namsan
     titleKo: 남산 가을 나들이
-    # date: "2026.11" # "YYYY", "YYYY.MM" or "YYYY.MM.DD"; optional
+    date: "2026.11.15" # "YYYY", "YYYY.MM" or "YYYY.MM.DD"; optional
     # descriptionEn:
     # descriptionKo:
     photos:
@@ -24,15 +24,17 @@ events:
   - id: lab-dinner
     titleEn: Lab dinner
     titleKo: 연구실 회식
+    date: "2026.10.30"
     photos:
       - src: /gallery/lab-dinner-sashimi.avif
         captionEn: Dinner together
         captionKo: 함께한 저녁 식사
         reel: true
 
-  - id: summer-gathering
-    titleEn: Summer get-together
-    titleKo: 여름 모임
+  - id: summer-dinner
+    titleEn: Summer dinner
+    titleKo: 여름 회식
+    date: "2026.08.14"
     photos:
       - src: /gallery/summer-dinner-group.avif
         captionEn: Dinner together
@@ -45,6 +47,12 @@ events:
         captionEn: Continuing the evening
         captionKo: 이어진 2차 모임
         reel: true
+
+  - id: summer-cafe
+    titleEn: Coffee together
+    titleKo: 카페 모임
+    date: "2026.07.25"
+    photos:
       - src: /gallery/summer-cafe.avif
         captionEn: Coffee break
         captionKo: 카페에서
