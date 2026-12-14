@@ -22,9 +22,9 @@ events:
         captionKo: 정상에서 나눠 먹은 귤
         reel: true
 
-  - id: meals
-    titleEn: Meals and coffee
-    titleKo: 함께한 식사와 커피
+  - id: gatherings
+    titleEn: Gatherings
+    titleKo: 모임
     photos: # no captions; each photo shows its date
       - src: /gallery/lab-dinner-sashimi.avif
         date: "2026.10.30"
