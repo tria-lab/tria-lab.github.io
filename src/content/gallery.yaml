@@ -2,7 +2,55 @@
 # Put image files under `public/gallery/` and give every new photo a new file name
 # (browsers cache images for up to 30 days). Photos marked `reel: true` also appear in the reel.
 events:
-  - id: lab-members # used in the page address, e.g. /gallery#lab-members
+  - id: namsan-outing # used in the page address, e.g. /gallery#namsan-outing
+    titleEn: Autumn walk on Namsan
+    titleKo: 남산 가을 나들이
+    # date: "2026.11" # "YYYY", "YYYY.MM" or "YYYY.MM.DD"; optional
+    # descriptionEn:
+    # descriptionKo:
+    photos:
+      - src: /gallery/namsan-group.avif
+        captionEn: In front of N Seoul Tower
+        captionKo: N서울타워 앞에서
+        reel: true
+      - src: /gallery/namsan-selfie.avif
+        captionEn: A selfie on the way up
+        captionKo: 올라가는 길에 찍은 셀카
+      - src: /gallery/namsan-tangerines.avif
+        captionEn: Sharing tangerines at the top
+        captionKo: 정상에서 나눠 먹은 귤
+        reel: true
+
+  - id: lab-dinner
+    titleEn: Lab dinner
+    titleKo: 연구실 회식
+    photos:
+      - src: /gallery/lab-dinner-sashimi.avif
+        captionEn: Dinner together
+        captionKo: 함께한 저녁 식사
+        reel: true
+
+  - id: summer-gathering
+    titleEn: Summer get-together
+    titleKo: 여름 모임
+    photos:
+      - src: /gallery/summer-dinner-group.avif
+        captionEn: Dinner together
+        captionKo: 함께한 저녁 식사
+        reel: true
+      - src: /gallery/summer-dinner-toast.avif
+        captionEn: A toast
+        captionKo: 건배
+      - src: /gallery/summer-dinner-pub.avif
+        captionEn: Continuing the evening
+        captionKo: 이어진 2차 모임
+        reel: true
+      - src: /gallery/summer-cafe.avif
+        captionEn: Coffee break
+        captionKo: 카페에서
+        reel: true
+
+  - id: lab-members
     titleEn: Lab members
     titleKo: 연구실 구성원
     # date: "2026.09" # "YYYY", "YYYY.MM" or "YYYY.MM.DD"; optional
