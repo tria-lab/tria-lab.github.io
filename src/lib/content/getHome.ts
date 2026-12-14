@@ -22,8 +22,8 @@ const homeSchema = z.object({
         titleKo: z.string().min(1),
         taglineEn: z.string().min(1),
         taglineKo: z.string().min(1),
-        lineEn: z.string().min(1),
-        lineKo: z.string().min(1),
+        keywordsEn: z.string().min(1),
+        keywordsKo: z.string().min(1),
       }),
     )
     .default([]),

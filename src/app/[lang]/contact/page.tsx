@@ -1,4 +1,4 @@
-import ContactMap from "./ContactMap"
+import SafeContactMap from "./SafeContactMap"
 import { A } from "@/components/Link"
 import Markdown from "@/components/Markdown"
 import { getTranslation, hasLocale } from "@/i18n/config"
@@ -46,7 +46,7 @@ export default async function Contact({ params }: PageProps<"/[lang]/contact">) 
           </div>
         </div>
 
-        <ContactMap />
+        <SafeContactMap />
       </section>
     </div>
   )

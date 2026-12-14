@@ -1,4 +1,10 @@
 # The lab's three research pillars, shown under "Research areas" on /research.
+# A short description each, then the topics our publications support (see notes).
+# I: Observer, modality bias (AAAI 2025), speaker roles (PSB 2026), ATLAS.
+# II: credal Bayesian DL (TMLR), conformal risk control (MICCAI 2025), PAC guarantees (ML4H),
+#     statistical verification (HSCC 2025), RLVR for evidence-grounded reasoning (under review;
+#     do not list the paper or results until it is published).
+# III: DIY-TFO, ATLAS, Ophtimus-V2-Tx, DC4L (L4DC 2024).
 - titleEn: "I. Active Multimodal Intelligence"
   titleKo: "I. 능동형 멀티모달 지능"
   # Path under `public/`. Optional.
@@ -6,63 +12,45 @@
   # imageAltEn:
   # imageAltKo:
   descriptionEn: | # Markdown
-    *Understanding the environment.* Intelligence that actively perceives, understands and interacts with dynamic environments, and identifies situations that need attention.
+    Actively perceive and understand dynamic environments, discover problems, and seek relevant information. Rather than waiting for a fully specified task, the system notices situations that need attention and gathers the evidence it needs.
 
-    - Continuous multimodal perception
-    - Adaptive multimodal fusion
-    - Contextual and situational understanding
-    - Active information seeking
-    - Problem identification and formulation
+    - Multimodal learning and fusion
+    - Context and situation understanding
   descriptionKo: | # Markdown
-    *환경을 이해하다.* 변화하는 환경을 능동적으로 인지하고 이해하며 상호작용하고, 주의가 필요한 상황을 찾아내는 지능입니다.
+    변화하는 환경을 능동적으로 인지·이해하고, 문제를 발견하며, 필요한 정보를 탐색하는 지능입니다. 완전히 정의된 과제를 기다리기보다, 주의가 필요한 상황을 스스로 알아차리고 필요한 근거를 수집합니다.
 
-    - 지속적 멀티모달 인지
-    - 적응형 멀티모달 융합
+    - 멀티모달 학습 및 융합
     - 맥락 및 상황 이해
-    - 능동적 정보 탐색
-    - 문제 발견 및 정의
   publications: [] # `uid`s from publications.yaml, shown newest first
 
 - titleEn: "II. Self-Aware Intelligence"
   titleKo: "II. 자기 인식 지능"
   descriptionEn: |
-    *Understanding its own limitations.* Intelligence that recognizes the reliability, uncertainty, validity and limits of its own knowledge, reasoning and capabilities.
+    Assess the reliability and limitations of knowledge, reasoning, and capabilities. The system can tell when its evidence is insufficient or its inputs have shifted, and decides whether to act, seek more information, or abstain.
 
     - Uncertainty quantification and calibration
-    - Evidence-grounded reasoning
-    - Formal and statistical verification
-    - Knowledge and reasoning insufficiency
-    - Prospective capability awareness
-    - Reliability under distribution shift
+    - Evidence-grounded and verifiable reasoning
+    - Statistical verification and guarantees
   descriptionKo: |
-    *자신의 한계를 이해하다.* 자신의 지식, 추론, 역량이 얼마나 신뢰할 만하고 불확실하며 타당한지, 그리고 어디까지인지를 인식하는 지능입니다.
+    자신의 지식, 추론 및 역량의 신뢰성과 한계를 평가하는 지능입니다. 근거가 충분하지 않거나 입력 데이터의 분포가 달라졌을 때 이를 알아차리고, 행동할지, 정보를 더 찾을지, 판단을 보류할지 결정합니다.
 
     - 불확실성 정량화 및 보정
-    - 근거 기반 추론
-    - 형식적·통계적 검증
-    - 지식 및 추론 부족 판별
-    - 사전적 역량 인식
-    - 분포 변화에서의 신뢰성
+    - 근거 기반의 검증 가능한 추론
+    - 통계적 검증 및 성능 보장
   publications: []
 
 - titleEn: "III. Self-Adaptive and Evolving Intelligence"
   titleKo: "III. 자기 적응 및 진화 지능"
   descriptionEn: |
-    *Actively overcoming its limitations.* Intelligence that adapts its behavior, orchestrates the resources available to it, and develops new capabilities while preserving trustworthiness.
+    Adapt behavior, orchestrate resources and agents, and develop new capabilities while maintaining trustworthiness. In the moment, this means allocating computation and choosing the right models and tools; over time, it means learning new capabilities without losing what has already been verified.
 
-    - Resource and computational orchestration
-    - Agent, model and tool orchestration
-    - Efficient adaptation and deployment
-    - Test-time and continual learning
-    - Autonomous capability and tool development
-    - Verified self-improvement
+    - Agent and tool orchestration
+    - Efficient inference under resource constraints
+    - Adaptation under distribution shift
   descriptionKo: |
-    *한계를 능동적으로 극복하다.* 신뢰성을 유지하면서 행동을 적응시키고, 가용 자원을 조율하며, 새로운 역량을 개발하는 지능입니다.
+    신뢰성을 유지하면서 행동을 조정하고, 자원과 에이전트를 효율적으로 활용하며, 새로운 역량을 개발하는 지능입니다. 당면한 상황에서는 연산 자원을 할당하고 적절한 모델과 도구를 선택하며, 장기적으로는 이미 검증된 신뢰성을 잃지 않으면서 새로운 역량을 학습합니다.
 
-    - 자원 및 연산 조율
-    - 에이전트, 모델, 도구 조율
-    - 효율적인 적응 및 배포
-    - 테스트 시점 학습 및 지속 학습
-    - 자율적 역량 및 도구 개발
-    - 검증된 자기 개선
+    - 에이전트·도구의 선택 및 연계
+    - 자원 제약 하의 효율적 추론
+    - 데이터 분포 변화에 대한 적응
   publications: []

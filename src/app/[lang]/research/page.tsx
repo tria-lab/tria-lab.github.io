@@ -1,12 +1,14 @@
 import { A } from "@/components/Link"
 import Markdown from "@/components/Markdown"
 import Heading from "@/components/Markdown/Heading"
+import ProjectCard from "@/components/ProjectCard"
 import { getTranslation, hasLocale } from "@/i18n/config"
 import { localizedMetadata } from "@/i18n/metadata"
 import getContent from "@/lib/content/getContent"
+import { getProjects } from "@/lib/content/getProjects"
 import { getResearch } from "@/lib/content/getResearch"
 import { formatPublicationDate, publicationIsoDate } from "@/lib/publicationDate"
-import { Microscope } from "lucide-react"
+import { cn } from "@/lib/utils"
 import type { Metadata } from "next"
 import Image from "next/image"
 
@@ -25,6 +27,8 @@ export default async function Research({ params }: PageProps<"/[lang]/research">
   const { t } = await getTranslation(lang)
   const research = getResearch()
   const vision = getContent(lang, "research")
+  const applications = getContent(lang, "research-applications")
+  const projects = getProjects()
 
   return (
     <div className="mx-auto max-w-4xl px-6 py-12">
@@ -61,9 +65,12 @@ export default async function Research({ params }: PageProps<"/[lang]/research">
             ) => (
               <section
                 key={index}
-                className="grid gap-6 border-t py-10 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:gap-8"
+                className={cn(
+                  "grid gap-6 border-t py-10",
+                  image && "md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:gap-8",
+                )}
               >
-                {image ? (
+                {image && (
                   <Image
                     src={image}
                     alt={(lang === "en" ? imageAltEn : imageAltKo) ?? ""}
@@ -71,10 +78,6 @@ export default async function Research({ params }: PageProps<"/[lang]/research">
                     height={900}
                     className="h-auto w-full rounded-md"
                   />
-                ) : (
-                  <div className="flex aspect-video overflow-hidden">
-                    <Microscope className="size-full text-gray-200" strokeWidth={0.5} />
-                  </div>
                 )}
 
                 <div>
@@ -122,6 +125,33 @@ export default async function Research({ params }: PageProps<"/[lang]/research">
           <p className="text-lg text-zinc-600">{t("research.empty")}</p>
         )}
       </section>
+
+      {projects.length > 0 && (
+        <section className="mt-12">
+          <Heading level={2} id="selected-projects">
+            {t("research.selectedProjects")}
+          </Heading>
+          <div className="flex flex-col gap-6">
+            {projects.map((project) => (
+              <ProjectCard
+                key={project.id}
+                project={project}
+                lang={lang}
+                linkLabel={t("research.projectLink")}
+              />
+            ))}
+          </div>
+        </section>
+      )}
+
+      {applications.content.trim() && (
+        <section className="mt-12">
+          <Heading level={2} id="applications">
+            {t("research.applications")}
+          </Heading>
+          <Markdown lang={lang}>{applications.content}</Markdown>
+        </section>
+      )}
     </div>
   )
 }

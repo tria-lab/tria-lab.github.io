@@ -29,11 +29,12 @@ export default function PublicationSearch({
       title: lang === "en" ? publication.titleEn : publication.titleKo,
       authors: lang === "en" ? publication.authorsEn : publication.authorsKo,
       venue: publication.venue ?? "",
+      typeLabel: t(`publications.type.${publication.type}`),
       formattedDate: formatPublicationDate(publication.date, lang),
       year: publication.date.split(".")[0],
     }))
-    .filter(({ title, authors, venue, formattedDate, year }) =>
-      matchesSearch([title, authors, venue, formattedDate, year], pattern),
+    .filter(({ title, authors, venue, typeLabel, formattedDate, year }) =>
+      matchesSearch([title, authors, venue, typeLabel, formattedDate, year], pattern),
     )
   const years = [...new Set(filtered.map(({ year }) => year))]
 
@@ -97,8 +98,11 @@ export default function PublicationSearch({
               <ul className={styles.list}>
                 {filtered
                   .filter((publication) => publication.year === year)
-                  .map(({ uid, title, authors, venue, formattedDate, date, link }) => (
+                  .map(({ uid, title, authors, venue, typeLabel, formattedDate, date, link }) => (
                     <li key={uid} className={styles.entry}>
+                      <p className="mb-1 text-xs font-semibold tracking-wide text-hongik-medium-blue uppercase">
+                        <HighlightedText text={typeLabel} query={query} />
+                      </p>
                       <ViewTransition name={`publication-title-${uid}`}>
                         <h3 className="mb-2 text-xl font-medium">
                           <HighlightedText text={title} query={query} />

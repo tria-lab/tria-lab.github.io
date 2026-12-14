@@ -10,16 +10,15 @@ professors:
     titleEn: Assistant Professor, Department of Computer Engineering
     titleKo: 컴퓨터공학과 조교수
     bioEn: >-
-      Prof. Jang leads the TRIA Lab. Before joining Hongik University, Prof. Jang was a
-      postdoctoral fellow at the University of Pennsylvania, working on uncertainty
-      quantification, AI for ophthalmology, multimodal AI for clinical conversations, and
-      motion prediction for autonomous racing. Prof. Jang's PhD research at Penn covered
-      medical cyber-physical systems and reinforcement learning for drone collision avoidance.
+      Kuk Jin Jang is an Assistant Professor in the Department of Computer Engineering at
+      Hongik University and directs TRIA Lab. His research focuses on trustworthy intelligent
+      systems that actively understand their environments, recognize their limitations, and
+      adapt to changing conditions. Before joining Hongik University, he was a postdoctoral
+      fellow at the University of Pennsylvania.
     bioKo: >-
-      TRIA 연구실을 이끌고 있습니다. 홍익대학교 부임 전에는 미국 펜실베이니아대학교에서
-      박사후연구원으로 불확실성 정량화, 안과 AI, 임상 대화를 위한 멀티모달 AI, 자율주행 레이싱의
-      움직임 예측을 연구했습니다. 박사 과정에서는 의료 사이버물리시스템과 강화학습 기반 드론 충돌
-      회피를 연구했습니다.
+      장국진 교수는 홍익대학교 컴퓨터공학과 조교수로 TRIA 연구실을 이끌고 있습니다. 환경을 능동적으로
+      이해하고, 자신의 한계를 인식하며, 변화하는 상황에 적응할 수 있는 신뢰 가능한 지능형 시스템을
+      연구합니다. 홍익대학교 부임 전에는 미국 펜실베이니아대학교에서 박사후연구원으로 재직했습니다.
     educationEn:
       - Ph.D., Electrical and Systems Engineering, University of Pennsylvania
       - A.M., Statistics, The Wharton School, University of Pennsylvania
@@ -44,8 +43,8 @@ students: # 한글 이름 가나다순
     # nameEn:
     # departmentEn:
     # departmentKo:
-    researchAreaEn: Data mining / Machine Learning
-    researchAreaKo: 데이터 마이닝 / 머신러닝
+    researchAreaEn: Data Mining, Machine Learning
+    researchAreaKo: 데이터 마이닝, 머신러닝
     github: https://github.com/Bum-niverse
 
   - uid: 김예송
@@ -61,8 +60,8 @@ students: # 한글 이름 가나다순
     nameEn: Jaewoo Kim # cSpell: disable-line
     # departmentEn:
     # departmentKo:
-    researchAreaEn: LLM Inference optimization / TinyML / EfficientML
-    researchAreaKo: LLM 추론 최적화 / TinyML / EfficientML
+    researchAreaEn: LLM Inference Optimization, TinyML, Efficient Machine Learning
+    researchAreaKo: LLM 추론 최적화, TinyML, 효율적 머신러닝
     github: https://github.com/Bias92
 
   - uid: 김형준
@@ -78,16 +77,16 @@ students: # 한글 이름 가나다순
     nameEn: Hwisu Kim # cSpell: disable-line
     departmentEn: Industrial & Data Engineering / Computer Engineering
     departmentKo: 산업·데이터공학 / 컴퓨터공학
-    researchAreaEn: Spatiotemporal GNN-based Urban Flooding Detection
-    researchAreaKo: 시공간 GNN 기반 도시 침수 탐지
+    researchAreaEn: Spatiotemporal Graph Learning for Urban Flood Detection
+    researchAreaKo: 시공간 그래프 신경망 기반 도시 침수 감지
 
   - uid: 박주민
     nameKo: 박주민
     nameEn: Joomin Park # cSpell: disable-line
     departmentEn: Computer Engineering
     departmentKo: 컴퓨터공학
-    researchAreaEn: ECG Signal Analysis / Machine Learning / Biomedical Signal Processing
-    researchAreaKo: 심전도 신호 분석 / 머신러닝 / 생체 신호 처리
+    researchAreaEn: ECG Analysis, Machine Learning, Biomedical Signal Processing
+    researchAreaKo: 심전도 분석, 머신러닝, 생체 신호 처리
 
   - uid: 배나영
     nameKo: 배나영
@@ -150,8 +149,8 @@ students: # 한글 이름 가나다순
     nameEn: Moonkyoung Jang # cSpell: disable-line
     departmentEn: Computer Engineering
     departmentKo: 컴퓨터공학
-    researchAreaEn: Diffusion Models / Controllable Image Generation
-    researchAreaKo: 확산 모델 / 제어 가능한 이미지 생성
+    researchAreaEn: Diffusion Models, Controllable Image Generation
+    researchAreaKo: 확산 모델, 제어 가능한 이미지 생성
 
   - uid: 홍진우
     nameKo: 홍진우

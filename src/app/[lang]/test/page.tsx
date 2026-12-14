@@ -18,6 +18,8 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/test">): P
 export default async function Test({ params }: PageProps<"/[lang]/test">) {
   const { lang } = await params
   if (!hasLocale(lang)) notFound()
+  // Markdown style test page for development only; the public site shows the 404 page.
+  if (process.env.NODE_ENV === "production") notFound()
   const { t } = await getTranslation(lang)
   const test = getContent(lang, "test")
 

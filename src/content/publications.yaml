@@ -1,7 +1,9 @@
 # `uid`s must be unique. They are used to link publications from research.yaml.
-# Dates are "YYYY", "YYYY.MM" or "YYYY.MM.DD". Generated from the PI's papers.bib (2024 onward).
+# Dates are "YYYY", "YYYY.MM" or "YYYY.MM.DD" (online publication date when known).
+# type: journal, conference, workshop, abstract, poster or preprint. Generated from the PI's papers.bib (2024 onward).
 
 - uid: lee2027diytfo
+  type: conference
   titleEn: "DIY-TFO: Do It Yourself Thoughtful Orchestra"
   titleKo: "DIY-TFO: Do It Yourself Thoughtful Orchestra"
   authorsEn: "Jung-In Lee, O-Jin Kwon, Su-Nyeong Park, Hyun-Woo Kim, Kuk Jin Jang"
@@ -10,6 +12,7 @@
   venue: "International Conference on Next-generation Convergence Technology (ICNCT 2027), to appear"
 
 - uid: jang2026atlas
+  type: workshop
   titleEn: "ATLAS: Agenda Tracking and Linking through Adaptive Selection for Streaming Clinical Dialogues under Bounded Context"
   titleKo: "ATLAS: Agenda Tracking and Linking through Adaptive Selection for Streaming Clinical Dialogues under Bounded Context"
   authorsEn: "Kuk Jin Jang, Jaewoo Kim, Hyoungjun Kim, Kwangho Lee, Gibae Son, Hyun woo Kim"
@@ -19,15 +22,17 @@
   link: https://tria-lab.github.io/atlas-site/
 
 - uid: park2026deep
+  type: journal
   titleEn: "Deep learning denoising enables rapid SEM imaging under charging conditions for FE SEM, CD SEM, and review SEM"
   titleKo: "Deep learning denoising enables rapid SEM imaging under charging conditions for FE SEM, CD SEM, and review SEM"
   authorsEn: "Hyungjoo Park, Beom-Seok Oh, Kuk Jin Jang"
   authorsKo: "Hyungjoo Park, Beom-Seok Oh, Kuk Jin Jang"
-  date: "2026"
+  date: "2025.12.29"
   venue: "Scientific Reports"
   link: https://doi.org/10.1038/s41598-025-33273-3
 
 - uid: zolensky2026speaker
+  type: conference
   titleEn: "Speaker Role Identification in Clinical Conversations"
   titleKo: "Speaker Role Identification in Clinical Conversations"
   authorsEn: "Andrew Zolensky, Kuk Jin Jang, Janice Sabin, Andrea Hartzler, Basam Alasaly, Sriharsha Mopidevi, Mark Liberman, Kevin Johnson"
@@ -37,6 +42,7 @@
   link: https://doi.org/10.1142/9789819824755_0011
 
 - uid: pugh2026watchss
+  type: conference
   titleEn: "WATCH-SS: Developing a Trustworthy and Explainable Modular Framework for Detecting Cognitive Impairment from Spontaneous Speech"
   titleKo: "WATCH-SS: Developing a Trustworthy and Explainable Modular Framework for Detecting Cognitive Impairment from Spontaneous Speech"
   authorsEn: "Sydney Pugh, Matthew Hill, Sy Hwang, Rachel Wu, Kuk Jin Jang, Stacy Iannone, Karen O’Connor, Kyra O’Brien, Eric Eaton, Kevin Johnson"
@@ -46,15 +52,17 @@
   link: https://doi.org/10.1142/9789819824755_0024
 
 - uid: johnson2026observer
+  type: journal
   titleEn: "Observer: creation of a novel multimodal dataset for outpatient care research"
   titleKo: "Observer: creation of a novel multimodal dataset for outpatient care research"
   authorsEn: "Kevin B Johnson, Basam Alasaly, Kuk Jin Jang, Eric Eaton, Sriharsha Mopidevi, Ross Koppel"
   authorsKo: "Kevin B Johnson, Basam Alasaly, Kuk Jin Jang, Eric Eaton, Sriharsha Mopidevi, Ross Koppel"
-  date: "2026"
+  date: "2025.10.27"
   venue: "Journal of the American Medical Informatics Association"
   link: https://doi.org/10.1093/jamia/ocaf182
 
 - uid: dutta2023distributionally
+  type: conference
   titleEn: "Distributionally Robust Statistical Verification with Imprecise Neural Networks"
   titleKo: "Distributionally Robust Statistical Verification with Imprecise Neural Networks"
   authorsEn: "Souradeep Dutta, Michele Caprio, Vivian Lin, Matthew Cleaveland, Kuk Jin Jang, Ivan Ruchkin, Oleg Sokolsky, Insup Lee"
@@ -64,6 +72,7 @@
   link: https://arxiv.org/abs/2308.14815
 
 - uid: park2024assessing
+  type: conference
   titleEn: "Assessing Modality Bias in Video Question Answering Benchmarks with Multimodal Large Language Models"
   titleKo: "Assessing Modality Bias in Video Question Answering Benchmarks with Multimodal Large Language Models"
   authorsEn: "Jean Park, Kuk Jin Jang, Basam Alasaly, Sriharsha Mopidevi, Andrew Zolensky, Eric Eaton, Insup Lee, Kevin Johnson"
@@ -73,6 +82,7 @@
   link: https://doi.org/10.1609/aaai.v39i19.34183
 
 - uid: baek2025lowcost
+  type: journal
   titleEn: "Low-Cost and Fast Epiretinal Membrane Detection and Quantification Based on SD-OCT"
   titleKo: "Low-Cost and Fast Epiretinal Membrane Detection and Quantification Based on SD-OCT"
   authorsEn: "Seungju Baek, Insup Lee, Kuk Jin Jang, Yongseop Han, Jin Hyun Kim"
@@ -82,6 +92,7 @@
   link: https://doi.org/10.1109/ACCESS.2025.3629332
 
 - uid: si2025reliable
+  type: conference
   titleEn: "Reliable and Interpretable Visual Field Progression Prediction with Diffusion Models and Conformal Risk Control"
   titleKo: "Reliable and Interpretable Visual Field Progression Prediction with Diffusion Models and Conformal Risk Control"
   authorsEn: "Wenwen Si, Vivian Lin, Bo Sun, Kuk Jin Jang, Rubo Xing, Almiqdad Saeed, Rina Nagatani, Oleg Sokolsky, Insup Lee, Lama Al-Aswad"
@@ -91,6 +102,7 @@
   link: https://doi.org/10.1007/978-3-032-05182-0_53
 
 - uid: kwon2025ophtimus
+  type: journal
   titleEn: "Ophtimus-V2-Tx: a compact domain-specific LLM for ophthalmic diagnosis and treatment planning"
   titleKo: "Ophtimus-V2-Tx: a compact domain-specific LLM for ophthalmic diagnosis and treatment planning"
   authorsEn: "Minwook Kwon, Kuk Jin Jang, Seung Ju Baek, Yong Seop Han, Hyonyoung Choi, Insup Lee, Jin Hyun Kim"
@@ -100,6 +112,7 @@
   link: https://doi.org/10.1038/s41598-025-27410-1
 
 - uid: mopidevi2025medviddeid
+  type: journal
   titleEn: "MedVidDeID: Protecting privacy in clinical encounter video recordings"
   titleKo: "MedVidDeID: Protecting privacy in clinical encounter video recordings"
   authorsEn: "Sriharsha Mopidevi, Kuk Jin Jang, Basam Alasaly, Sydney Pugh, Jean Park, Ashley Batugo, Sy Hwang, Eric Eaton, Danielle Lee Mowery, Kevin B. Johnson"
@@ -109,6 +122,7 @@
   link: https://doi.org/10.1016/j.jbi.2025.104901
 
 - uid: jang2025towards
+  type: workshop
   titleEn: "Towards a Real-time Clinical Agenda Setting System for Enhancing Clinical Interactions in Primary Care Visits"
   titleKo: "Towards a Real-time Clinical Agenda Setting System for Enhancing Clinical Interactions in Primary Care Visits"
   authorsEn: "Kuk Jin Jang, Sameer Bhatti, Sydney Pugh, Chimezie Maduno, Sarang Sridhar, Sriharsha Mopidevi, Eric Eaton, Kevin B. Johnson"
@@ -117,6 +131,7 @@
   venue: "AAAI 2025 Workshop on Large Language Models and Generative AI for Health (GenAI4Health)"
 
 - uid: baek2025ophtimusllm
+  type: workshop
   titleEn: "Ophtimus-LLM: Development of a Specialized Large Language Model for Ophthalmology"
   titleKo: "Ophtimus-LLM: Development of a Specialized Large Language Model for Ophthalmology"
   authorsEn: "Seung Ju Baek, Kuk Jin Jang, Sooyong Jang, Hyonyoung Choi, Minwook Kwon, Yong Seop Han, Seongjin Lee, Jin Hyun Kim, Insup Lee"
@@ -125,30 +140,34 @@
   venue: "AAAI 2025 Workshop on Large Language Models and Generative AI for Health (GenAI4Health)"
 
 - uid: mopidevi2025medviddeidamia
+  type: abstract
   titleEn: "MedVidDeID: Protecting Privacy in Clinical Encounter Video Recordings"
   titleKo: "MedVidDeID: Protecting Privacy in Clinical Encounter Video Recordings"
   authorsEn: "Sriharsha Mopidevi, Kuk Jin Jang, Basam Alasaly, Lauren Malloy, Eric Eaton, Kevin B. Johnson"
   authorsKo: "Sriharsha Mopidevi, Kuk Jin Jang, Basam Alasaly, Lauren Malloy, Eric Eaton, Kevin B. Johnson"
   date: "2025"
-  venue: "AMIA 2025 Informatics Summit (Abstract)"
+  venue: "AMIA 2025 Informatics Summit"
 
 - uid: xing2025reevaluating
+  type: abstract
   titleEn: "Reevaluating Glaucoma Severity: Limitations of Mean Deviation and Insights from Archetype Analysis"
   titleKo: "Reevaluating Glaucoma Severity: Limitations of Mean Deviation and Insights from Archetype Analysis"
   authorsEn: "Rubo Xing, Vivian Lin, Kuk Jin Jang, Wenwen Si, Bo Sun, Almiqdad Saeed, Rina Nagatani, Insup Lee, Lama Al-Aswad"
   authorsKo: "Rubo Xing, Vivian Lin, Kuk Jin Jang, Wenwen Si, Bo Sun, Almiqdad Saeed, Rina Nagatani, Insup Lee, Lama Al-Aswad"
   date: "2025"
-  venue: "ARVO 2025 Annual Meeting (Abstract)"
+  venue: "ARVO 2025 Annual Meeting"
 
 - uid: si2025reliablearvo
+  type: abstract
   titleEn: "Reliable and Interpretable Visual Field Progression Prediction with Diffusion Models and Conformal Prediction"
   titleKo: "Reliable and Interpretable Visual Field Progression Prediction with Diffusion Models and Conformal Prediction"
   authorsEn: "Wenwen Si, Vivian Lin, Bo Sun, Kuk Jin Jang, Rubo Xing, Almiqdad Saeed, Rina Nagatani, Insup Lee, Lama Al-Aswad"
   authorsKo: "Wenwen Si, Vivian Lin, Bo Sun, Kuk Jin Jang, Rubo Xing, Almiqdad Saeed, Rina Nagatani, Insup Lee, Lama Al-Aswad"
   date: "2025"
-  venue: "ARVO 2025 Annual Meeting (Abstract)"
+  venue: "ARVO 2025 Annual Meeting"
 
 - uid: lin2024dc4l
+  type: conference
   titleEn: "DC4L: Distribution shift recovery via data-driven control for deep learning models"
   titleKo: "DC4L: Distribution shift recovery via data-driven control for deep learning models"
   authorsEn: "Vivian Lin, Kuk Jin Jang, Souradeep Dutta, Michele Caprio, Oleg Sokolsky, Insup Lee"
@@ -157,6 +176,7 @@
   venue: "6th Annual Learning for Dynamics & Control Conference"
 
 - uid: ong2024development
+  type: journal
   titleEn: "Development of Oculomics Artificial Intelligence for Cardiovascular Risk Factors: A Case Study in Fundus Oculomics for HbA1c Assessment and Clinically Relevant Considerations for Clinicians"
   titleKo: "Development of Oculomics Artificial Intelligence for Cardiovascular Risk Factors: A Case Study in Fundus Oculomics for HbA1c Assessment and Clinically Relevant Considerations for Clinicians"
   authorsEn: "Joshua Ong, Kuk Jin Jang, Seung Ju Baek, Dongyin Hu, Vivian Lin, Sooyong Jang, Alexandra Thaler, Nouran Sabbagh, Almiqdad Saeed, Minwook Kwon et al."
@@ -165,6 +185,7 @@
   venue: "Asia-Pacific Journal of Ophthalmology"
 
 - uid: caprio2023credal
+  type: journal
   titleEn: "Credal Bayesian Deep Learning"
   titleKo: "Credal Bayesian Deep Learning"
   authorsEn: "Michele Caprio, Souradeep Dutta, Kuk Jin Jang, Vivian Lin, Radoslav Ivanov, Oleg Sokolsky, Insup Lee"
@@ -174,6 +195,7 @@
   link: https://openreview.net/pdf?id=4NHF9AC5ui
 
 - uid: jang2024fundusimagebasedvisualacuity
+  type: conference
   titleEn: "Fundus Image-based Visual Acuity Assessment with PAC-Guarantees"
   titleKo: "Fundus Image-based Visual Acuity Assessment with PAC-Guarantees"
   authorsEn: "Sooyong Jang, Kuk Jin Jang, Hyonyoung Choi, Yong-Seop Han, Seongjin Lee, Jin-hyun Kim, Insup Lee"
@@ -183,10 +205,11 @@
   link: https://arxiv.org/abs/2412.06624
 
 - uid: alasaly2024enabling
+  type: poster
   titleEn: "Enabling REDCap as a Tool for Multimodal Video-Labeling Research"
   titleKo: "Enabling REDCap as a Tool for Multimodal Video-Labeling Research"
   authorsEn: "Basam Alasaly, Kuk Jin Jang, Sriharsha Mopidevi, Kevin B. Johnson"
   authorsKo: "Basam Alasaly, Kuk Jin Jang, Sriharsha Mopidevi, Kevin B. Johnson"
   date: "2024"
-  venue: "REDCapCon 2024 (Poster)"
+  venue: "REDCapCon 2024"
   link: https://doi.org/10.13140/RG.2.2.10338.54723

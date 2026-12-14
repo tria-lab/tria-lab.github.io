@@ -1,0 +1,31 @@
+# Selected projects, shown on /research and (when `featured: true`) on the home page.
+# Use real project figures or photos (several are shown side by side at one height; give
+# each image's pixel width and height), a short description, and links. Image paths are under
+# `public/`; give replaced images a new file name (browsers cache images for 30 days).
+- id: atlas
+  titleEn: ATLAS
+  titleKo: ATLAS
+  subtitleEn: Agenda Tracking and Linking through Adaptive Selection for Streaming Clinical Dialogues under Bounded Context
+  subtitleKo: Agenda Tracking and Linking through Adaptive Selection for Streaming Clinical Dialogues under Bounded Context
+  descriptionEn: >-
+    ATLAS tracks the agenda of a clinical visit as it happens: which concerns were raised,
+    which questions are still open, and when to ask for verification. It combines
+    evidence-grounded reasoning with efficient inference so that it runs in real time on an
+    edge device. Presented at the GenAI for Health workshop at NeurIPS 2026.
+  descriptionKo: >-
+    ATLAS는 진료 중 대화를 실시간으로 따라가며 어떤 관심사가 언급되었는지, 어떤 질문이 아직
+    해결되지 않았는지, 언제 검증이 필요한지를 추적합니다. 근거 기반 추론과 효율적 연산을 결합해
+    엣지 디바이스에서 실시간으로 동작합니다. NeurIPS 2026 GenAI for Health 워크숍에서 발표합니다.
+  images:
+    - src: /research/atlas-clinic-2026.avif
+      width: 1600
+      height: 900
+      altEn: Illustration of a clinic room where a microphone, a camera and an edge device give the clinician live feedback on a tablet.
+      altKo: 마이크, 카메라, 엣지 디바이스가 태블릿으로 의료진에게 실시간 피드백을 제공하는 진료실 일러스트.
+    - src: /research/atlas-hardware-2026.avif
+      width: 900
+      height: 1055
+      altEn: ATLAS Live running on an edge device with a USB microphone and a monitor showing the agenda, open questions and context buffer.
+      altKo: USB 마이크와 모니터가 연결된 엣지 디바이스에서 진료 의제, 질문, 컨텍스트 버퍼를 보여 주며 동작하는 ATLAS Live.
+  link: https://tria-lab.github.io/atlas-site/
+  featured: true

@@ -1,9 +1,11 @@
 import BlogMetadata from "@/components/BlogMetadata"
 import { A } from "@/components/Link"
+import ProjectCard from "@/components/ProjectCard"
 import { formatDate, getTranslation, hasLocale, localePath, locales } from "@/i18n/config"
 import { localizedMetadata } from "@/i18n/metadata"
 import { getHome } from "@/lib/content/getHome"
 import { getDirMetadata } from "@/lib/content/getMetadata"
+import { getProjects } from "@/lib/content/getProjects"
 import { getPublications } from "@/lib/content/getPublications"
 import { formatPublicationDate, publicationIsoDate } from "@/lib/publicationDate"
 import { ArrowRight, Rss } from "lucide-react"
@@ -31,6 +33,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
   const latestNewsPosts = comingSoon.news ? [] : getDirMetadata(lang, "news").slice(0, latest.news)
   const showLatest = latest.publications > 0 || latest.blog > 0 || latest.news > 0
   const en = lang === "en"
+  const featured = getProjects().filter((project) => project.featured)
 
   return (
     <div className="overflow-x-clip">
@@ -50,6 +53,9 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         </div>
 
         <div className="border-t border-hongik-light-gray pt-6 md:border-t-0 md:border-l md:pt-0 md:pl-8">
+          <p className="mb-3 text-sm font-semibold tracking-wide text-hongik-medium-blue uppercase">
+            {t("home.vision")}
+          </p>
           <p className="text-xl/relaxed font-medium text-pretty">{t("home.mission")}</p>
         </div>
       </section>
@@ -69,8 +75,8 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
                   <h3 className="mb-3 text-xl/snug font-semibold text-balance">
                     {en ? pillar.titleEn : pillar.titleKo}
                   </h3>
-                  <p className="leading-relaxed text-pretty text-hongik-stone-gray">
-                    {en ? pillar.lineEn : pillar.lineKo}
+                  <p className="text-pretty text-hongik-stone-gray">
+                    {en ? pillar.keywordsEn : pillar.keywordsKo}
                   </p>
                 </li>
               ))}
@@ -79,6 +85,26 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
               {t("home.researchMore")}
               <ArrowRight aria-hidden="true" size={16} />
             </A>
+          </div>
+        </section>
+      )}
+
+      {featured.length > 0 && (
+        <section aria-labelledby="home-featured" className="border-t border-hongik-light-gray">
+          <div className="mx-auto max-w-6xl px-6 py-16 md:py-20">
+            <h2 id="home-featured" className="mb-8 text-3xl font-bold tracking-tight text-balance">
+              {t("home.featuredTitle")}
+            </h2>
+            <div className="flex flex-col gap-6">
+              {featured.map((project) => (
+                <ProjectCard
+                  key={project.id}
+                  project={project}
+                  lang={lang}
+                  linkLabel={t("research.projectLink")}
+                />
+              ))}
+            </div>
           </div>
         </section>
       )}

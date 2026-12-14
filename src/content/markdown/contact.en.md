@@ -1,1 +1,1 @@
-Prospective students and research collaborators are welcome to get in touch.
+We welcome students interested in fundamental AI research and intelligent systems. Please contact Professor Kuk Jin Jang with a brief introduction, your research interests, and a CV or relevant project portfolio. Research collaborators are also welcome to get in touch.

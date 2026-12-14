@@ -11,6 +11,8 @@ const publicationSchema = z.object({
   authorsKo: z.string(),
   /** "YYYY", "YYYY.MM" or "YYYY.MM.DD" */
   date: z.string().regex(/^\d{4}(\.\d{2}){0,2}$/),
+  /** Kind of publication, shown as a label. */
+  type: z.enum(["journal", "conference", "workshop", "abstract", "poster", "preprint"]),
   /** Journal, conference or workshop name. */
   venue: z.string().optional(),
   link: z.url().optional(),

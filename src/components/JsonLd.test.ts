@@ -50,6 +50,7 @@ describe("publicationJsonLd", () => {
         authorsEn: "Alice Kim, Bob Lee",
         authorsKo: "김앨리스, 이밥",
         date: "2026.01.02",
+        type: "journal",
         link: "https://doi.org/10.1234/example",
       },
     })
