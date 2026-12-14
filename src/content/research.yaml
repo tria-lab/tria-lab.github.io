@@ -7,10 +7,10 @@
 # III: DIY-TFO, ATLAS, Ophtimus-V2-Tx, DC4L (L4DC 2024).
 - titleEn: "I. Active Multimodal Intelligence"
   titleKo: "I. 능동형 멀티모달 지능"
-  # Path under `public/`. Optional.
-  # image: /research/research-1.avif
-  # imageAltEn:
-  # imageAltKo:
+  # Path under `public/`, 4:3. Optional.
+  image: /research/pillar-1-understand-2026.avif
+  imageAltEn: "Illustration: a figure in a field gathers sound, text, video and heart signals around it."
+  imageAltKo: "삽화: 들판에 선 인물이 소리, 텍스트, 영상, 심장 신호를 주변에서 모아들이는 모습."
   descriptionEn: | # Markdown
     Actively perceive and understand dynamic environments, discover problems, and seek relevant information. Rather than waiting for a fully specified task, the system notices situations that need attention and gathers the evidence it needs.
 
@@ -25,6 +25,9 @@
 
 - titleEn: "II. Self-Aware Intelligence"
   titleKo: "II. 자기 인식 지능"
+  image: /research/pillar-2-limits-2026.avif
+  imageAltEn: "Illustration: a thoughtful figure beside a question mark and a chart with a shaded confidence band."
+  imageAltKo: "삽화: 물음표와 신뢰 구간이 표시된 그래프 옆에서 생각에 잠긴 인물."
   descriptionEn: |
     Assess the reliability and limitations of knowledge, reasoning, and capabilities. The system can tell when its evidence is insufficient or its inputs have shifted, and decides whether to act, seek more information, or abstain.
 
@@ -41,6 +44,9 @@
 
 - titleEn: "III. Self-Adaptive and Evolving Intelligence"
   titleKo: "III. 자기 적응 및 진화 지능"
+  image: /research/pillar-3-evolve-2026.avif
+  imageAltEn: "Illustration: a figure at a lab bench combines tools such as a robot arm, a drone and a microscope to improve its work."
+  imageAltKo: "삽화: 실험대에서 로봇 팔, 드론, 현미경 등 여러 도구를 조합해 작업을 개선하는 인물."
   descriptionEn: |
     Adapt behavior, orchestrate resources and agents, and develop new capabilities while maintaining trustworthiness. In the moment, this means allocating computation and choosing the right models and tools; over time, it means learning new capabilities without losing what has already been verified.
 

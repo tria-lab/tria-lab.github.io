@@ -74,7 +74,7 @@ export default async function Research({ params }: PageProps<"/[lang]/research">
                   <Image
                     src={image}
                     alt={(lang === "en" ? imageAltEn : imageAltKo) ?? ""}
-                    width={1600}
+                    width={1200}
                     height={900}
                     className="h-auto w-full rounded-md"
                   />
