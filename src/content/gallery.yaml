@@ -1,6 +1,7 @@
 # /gallery: a photo reel at the top, then photos grouped by event (newest event first).
 # Put image files under `public/gallery/` and give every new photo a new file name
 # (browsers cache images for up to 30 days). Photos marked `reel: true` also appear in the reel.
+# A photo may have a caption, a date (shown when there is no caption), both, or neither.
 events:
   - id: namsan-outing # used in the page address, e.g. /gallery#namsan-outing
     titleEn: Autumn walk on Namsan
@@ -21,41 +22,23 @@ events:
         captionKo: 정상에서 나눠 먹은 귤
         reel: true
 
-  - id: lab-dinner
-    titleEn: Lab dinner
-    titleKo: 연구실 회식
-    date: "2026.10.30"
-    photos:
+  - id: meals
+    titleEn: Meals and coffee
+    titleKo: 함께한 식사와 커피
+    photos: # no captions; each photo shows its date
       - src: /gallery/lab-dinner-sashimi.avif
-        captionEn: Dinner together
-        captionKo: 함께한 저녁 식사
+        date: "2026.10.30"
         reel: true
-
-  - id: summer-dinner
-    titleEn: Summer dinner
-    titleKo: 여름 회식
-    date: "2026.08.14"
-    photos:
       - src: /gallery/summer-dinner-group.avif
-        captionEn: Dinner together
-        captionKo: 함께한 저녁 식사
+        date: "2026.08.14"
         reel: true
       - src: /gallery/summer-dinner-toast.avif
-        captionEn: A toast
-        captionKo: 건배
+        date: "2026.08.14"
       - src: /gallery/summer-dinner-pub.avif
-        captionEn: Continuing the evening
-        captionKo: 이어진 2차 모임
+        date: "2026.08.14"
         reel: true
-
-  - id: summer-cafe
-    titleEn: Coffee together
-    titleKo: 카페 모임
-    date: "2026.07.25"
-    photos:
       - src: /gallery/summer-cafe.avif
-        captionEn: Coffee break
-        captionKo: 카페에서
+        date: "2026.07.25"
         reel: true
 
   - id: lab-members

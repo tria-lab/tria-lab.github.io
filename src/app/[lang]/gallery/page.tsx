@@ -3,7 +3,7 @@ import Heading from "@/components/Markdown/Heading"
 import ImageNode from "@/components/Markdown/Image"
 import { getTranslation, hasLocale } from "@/i18n/config"
 import { localizedMetadata } from "@/i18n/metadata"
-import { getGallery } from "@/lib/content/getGallery"
+import { getGallery, type GalleryPhoto } from "@/lib/content/getGallery"
 import { formatPublicationDate, publicationIsoDate } from "@/lib/publicationDate"
 import type { Metadata } from "next"
 
@@ -22,12 +22,19 @@ export default async function Gallery({ params }: PageProps<"/[lang]/gallery">) 
   const { t } = await getTranslation(lang)
   const en = lang === "en"
   const events = getGallery()
-  const reel = events.flatMap(({ id, photos }) =>
+  // Text under a photo: its caption, else its date. Alt text falls back to the event title.
+  const label = (photo: GalleryPhoto) =>
+    (en ? photo.captionEn : photo.captionKo) ??
+    (photo.date ? formatPublicationDate(photo.date, lang) : undefined)
+  const altText = (photo: GalleryPhoto, title: string) =>
+    [en ? photo.captionEn : photo.captionKo, title].find(Boolean) +
+    (photo.date ? `, ${formatPublicationDate(photo.date, lang)}` : "")
+  const reel = events.flatMap(({ id, titleEn, titleKo, photos }) =>
     photos
       .filter((photo) => photo.reel)
       .map((photo) => ({
         src: photo.src,
-        caption: en ? photo.captionEn : photo.captionKo,
+        caption: label(photo) ?? (en ? titleEn : titleKo),
         href: `#${id}`,
       })),
   )
@@ -54,16 +61,23 @@ export default async function Gallery({ params }: PageProps<"/[lang]/gallery">) 
             )}
             {description && <p className="mb-4 max-w-3xl">{description}</p>}
             <ul className="m-0 grid list-none gap-x-6 gap-y-2 p-0 sm:grid-cols-2 lg:grid-cols-3">
-              {photos.map(({ src, captionEn, captionKo }) => {
-                const caption = en ? captionEn : captionKo
+              {photos.map((photo) => {
+                const { src } = photo
+                const caption = label(photo)
                 return (
                   <li key={src}>
                     {/* Same-shape thumbnails; the zoomed view still shows the whole photo. */}
                     <figure className="m-0 **:data-[testid=image-wrapper]:min-h-0! [&_[data-testid=image-wrapper]_img]:aspect-4/3 [&_[data-testid=image-wrapper]_img]:object-cover">
-                      <ImageNode src={src} alt={caption} />
-                      <figcaption className="-mt-5 mb-4 text-sm text-zinc-600">
-                        {caption}
-                      </figcaption>
+                      <ImageNode src={src} alt={altText(photo, en ? titleEn : titleKo)} />
+                      {caption && (
+                        <figcaption className="-mt-5 mb-4 text-sm text-zinc-600">
+                          {photo.date && !(en ? photo.captionEn : photo.captionKo) ? (
+                            <time dateTime={publicationIsoDate(photo.date)}>{caption}</time>
+                          ) : (
+                            caption
+                          )}
+                        </figcaption>
+                      )}
                     </figure>
                   </li>
                 )

@@ -10,8 +10,11 @@ const date = z
 const photoSchema = z.object({
   /** Path under `public/`, e.g. /gallery/2026-workshop-1.avif */
   src: z.string().startsWith("/"),
-  captionEn: z.string().min(1),
-  captionKo: z.string().min(1),
+  /** Optional; without a caption the photo shows its date (or nothing). */
+  captionEn: z.string().min(1).optional(),
+  captionKo: z.string().min(1).optional(),
+  /** "YYYY", "YYYY.MM" or "YYYY.MM.DD"; shown under the photo when there is no caption. */
+  date,
   /** Also show this photo in the reel at the top of the page. */
   reel: z.boolean().default(false),
 })
