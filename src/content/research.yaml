@@ -4,7 +4,7 @@
 # II: credal Bayesian DL (TMLR), conformal risk control (MICCAI 2025), PAC guarantees (ML4H),
 #     statistical verification (HSCC 2025), RLVR for evidence-grounded reasoning (under review;
 #     do not list the paper or results until it is published).
-# III: DIY-TFO, ATLAS, Ophtimus-V2-Tx, DC4L (L4DC 2024).
+# III: DIY-TFO, ATLAS, Ophtimus-V2-Tx (also the compact domain foundation model topic), DC4L (L4DC 2024).
 - titleEn: "I. Active Multimodal Intelligence"
   titleKo: "I. 능동형 멀티모달 지능"
   # Path under `public/`, 4:3. Optional.
@@ -29,13 +29,13 @@
   imageAltEn: "Illustration: a thoughtful figure beside a question mark and a chart with a shaded confidence band."
   imageAltKo: "삽화: 물음표와 신뢰 구간이 표시된 그래프 옆에서 생각에 잠긴 인물."
   descriptionEn: |
-    Assess the reliability and limitations of knowledge, reasoning, and capabilities. The system can tell when its evidence is insufficient or its inputs have shifted, and decides whether to act, seek more information, or abstain.
+    Assess the reliability and limitations of knowledge, reasoning, and capabilities. The system can tell when its evidence is insufficient or its inputs have shifted, and decides whether to act, seek more information, or abstain. This includes post-training foundation models so that their reasoning can be checked against evidence.
 
     - Uncertainty quantification and calibration
     - Evidence-grounded and verifiable reasoning
     - Statistical verification and guarantees
   descriptionKo: |
-    자신의 지식, 추론 및 역량의 신뢰성과 한계를 평가하는 지능입니다. 근거가 충분하지 않거나 입력 데이터의 분포가 달라졌을 때 이를 알아차리고, 행동할지, 정보를 더 찾을지, 판단을 보류할지 결정합니다.
+    자신의 지식, 추론 및 역량의 신뢰성과 한계를 평가하는 지능입니다. 근거가 충분하지 않거나 입력 데이터의 분포가 달라졌을 때 이를 알아차리고, 행동할지, 정보를 더 찾을지, 판단을 보류할지 결정합니다. 여기에는 파운데이션 모델이 근거로 검증 가능한 방식으로 추론하도록 사후 학습(post-training)하는 연구가 포함됩니다.
 
     - 불확실성 정량화 및 보정
     - 근거 기반의 검증 가능한 추론
@@ -53,10 +53,12 @@
     - Agent and tool orchestration
     - Efficient inference under resource constraints
     - Adaptation under distribution shift
+    - Compact domain-specific foundation models
   descriptionKo: |
     신뢰성을 유지하면서 행동을 조정하고, 자원과 에이전트를 효율적으로 활용하며, 새로운 역량을 개발하는 지능입니다. 당면한 상황에서는 연산 자원을 할당하고 적절한 모델과 도구를 선택하며, 장기적으로는 이미 검증된 신뢰성을 잃지 않으면서 새로운 역량을 학습합니다.
 
     - 에이전트·도구의 선택 및 연계
     - 자원 제약 하의 효율적 추론
     - 데이터 분포 변화에 대한 적응
+    - 경량 도메인 특화 파운데이션 모델
   publications: []

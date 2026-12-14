@@ -6,6 +6,8 @@ Uncertainty plays a key role in this. We treat it not just as a measure of confi
 
 Our three research areas work as one loop: the system notices what needs attention, judges what it can reliably do, and overcomes its limits before acting. In real time, this means seeking evidence or calling on other tools; over the long term, it means learning and building new capabilities.
 
+Foundation models are central to how we build these systems. We build and adapt foundation models that perceive real-world environments, know when they are uncertain, and run efficiently where they are needed.
+
 ### Questions we ask
 
 - **Problem discovery.** How can AI reliably identify problems that no one has explicitly specified?
