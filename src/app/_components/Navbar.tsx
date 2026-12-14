@@ -14,6 +14,7 @@ const navLinks = [
   { href: "/about", label: "about" },
   { href: "/research", label: "research" },
   { href: "/publications", label: "publications" },
+  { href: "/news", label: "news" },
   { href: "/gallery", label: "gallery" },
   { href: "/blog", label: "blog" },
   { href: "/contact", label: "contact" },
