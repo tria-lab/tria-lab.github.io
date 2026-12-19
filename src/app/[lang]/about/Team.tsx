@@ -12,11 +12,12 @@ export default async function Team({ lang }: { lang: Locale }) {
   const { t } = await getTranslation(lang)
   const team = getTeam()
   const { professors, students } = team
-  const degreeOrder = { phd: 0, ms: 1, undergrad: 2 } as const
+  const degreeOrder = { phd: 0, ms: 1, undergrad: 2, intern: 3 } as const
   const graduates = students
-    .filter((member) => member.degree !== "undergrad")
+    .filter((member) => member.degree === "phd" || member.degree === "ms")
     .sort((a, b) => degreeOrder[a.degree] - degreeOrder[b.degree])
   const undergraduates = students.filter((member) => member.degree === "undergrad")
+  const interns = students.filter((member) => member.degree === "intern")
 
   return (
     <section className="mt-12">
@@ -154,6 +155,22 @@ export default async function Team({ lang }: { lang: Locale }) {
             </Heading>
             <ul className="grid grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-3">
               {undergraduates.map((member) => (
+                <StudentCard key={member.uid} member={member} team={team} lang={lang} t={t} />
+              ))}
+            </ul>
+          </div>
+        )}
+
+        {interns.length > 0 && (
+          <div className="mt-10">
+            <Heading level={3} id="research-interns">
+              {t("team.interns")}{" "}
+              <span className="text-base font-normal text-hongik-dark-gray">
+                ({interns.length})
+              </span>
+            </Heading>
+            <ul className="grid grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-3">
+              {interns.map((member) => (
                 <StudentCard key={member.uid} member={member} team={team} lang={lang} t={t} />
               ))}
             </ul>

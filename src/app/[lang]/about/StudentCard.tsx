@@ -39,6 +39,7 @@ export default function StudentCard({
   const researchArea = getMemberResearchArea(member, lang)
   const imageSrc = getTeamMemberImage(uid)
   const otherName = lang === "ko" ? member.nameEn : undefined
+  const role = lang === "en" ? member.roleEn : member.roleKo
   const hasDetails = Boolean(researchArea || department || github || otherName)
 
   const header = (
@@ -69,11 +70,12 @@ export default function StudentCard({
       </ViewTransition>
       <span className="min-w-0 flex-1">
         <span className={cn("block font-semibold", wide && "text-lg")}>{name}</span>
-        {member.degree !== "undergrad" && (
+        {(member.degree === "phd" || member.degree === "ms") && (
           <span className="block text-sm font-medium text-hongik-medium-blue">
             {t(`team.${member.degree}`)}
           </span>
         )}
+        {role && <span className="block text-xs font-medium text-hongik-medium-blue">{role}</span>}
         {member.projects.length > 0 && (
           <span className="mt-1 flex flex-wrap gap-1">
             <span className="sr-only">{t("team.projects")}: </span>

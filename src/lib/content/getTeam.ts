@@ -11,8 +11,11 @@ const baseMemberSchema = z.object({
 })
 
 const studentSchema = baseMemberSchema.extend({
-  /** Graduate students (phd, ms) are listed first with full rows; undergrads in a compact grid. */
-  degree: z.enum(["phd", "ms", "undergrad"]).default("undergrad"),
+  /** Graduate students (phd, ms) get full rows; undergrads and interns get compact grids. */
+  degree: z.enum(["phd", "ms", "undergrad", "intern"]).default("undergrad"),
+  /** Optional lab role shown under the name, e.g. Webmaster. */
+  roleEn: z.string().optional(),
+  roleKo: z.string().optional(),
   /** Project ids from the top-level `projects` map. */
   projects: z.array(z.string()).default([]),
   departmentEn: z.string().optional(),
