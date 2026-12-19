@@ -152,7 +152,7 @@ export default async function Team({ lang }: { lang: Locale }) {
                 ({undergraduates.length})
               </span>
             </Heading>
-            <ul className="grid grid-cols-2 items-start gap-2 sm:gap-3 lg:grid-cols-3">
+            <ul className="grid grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-3">
               {undergraduates.map((member) => (
                 <StudentCard key={member.uid} member={member} team={team} lang={lang} t={t} />
               ))}

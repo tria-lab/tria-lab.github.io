@@ -96,17 +96,18 @@ export default function StudentCard({
 
   if (!hasDetails) {
     return (
-      <li className={box}>
+      <li className={cn(box, "h-full")}>
         <div className={headerRow}>{header}</div>
       </li>
     )
   }
 
   return (
-    <li>
+    <li className="h-full">
       <details
         className={cn(
           box,
+          "h-full",
           "group transition-colors open:border-hongik-medium-blue hover:border-hongik-medium-blue",
         )}
       >
