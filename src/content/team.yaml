@@ -42,7 +42,7 @@ professors:
       - 홍익대학교 컴퓨터공학과 조교수 (2025–현재)
       - 펜실베이니아대학교 컴퓨터정보과학과 박사후연구원 (2022–2025)
       - 전자부품연구원(KETI) 연구원 (2011–2014)
-students: # 한글 이름 가나다순
+students: # 한글 이름 가나다순. degree: phd | ms | undergrad (default undergrad)
   - uid: 김범수
     nameKo: 김범수
     # nameEn:
@@ -85,6 +85,14 @@ students: # 한글 이름 가나다순
     researchAreaEn: Spatiotemporal Graph Learning for Urban Flood Detection
     researchAreaKo: 시공간 그래프 신경망 기반 도시 침수 감지
 
+  - uid: 문현율
+    nameKo: 문현율
+    nameEn: Hyunyul Moon # cSpell: disable-line
+    degree: ms
+    # departmentEn:
+    # departmentKo:
+    # researchAreaEn:
+    # researchAreaKo:
   - uid: 박주민
     nameKo: 박주민
     nameEn: Joomin Park # cSpell: disable-line
