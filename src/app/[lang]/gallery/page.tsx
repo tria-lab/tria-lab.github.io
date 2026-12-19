@@ -40,7 +40,7 @@ export default async function Gallery({ params }: PageProps<"/[lang]/gallery">) 
   )
 
   return (
-    <div className="mx-auto max-w-5xl px-6 py-12">
+    <div className="mx-auto max-w-6xl px-6 py-12">
       <h1 className="mb-8 text-4xl font-bold">{t("page.gallery")}</h1>
 
       {events.length === 0 && <p className="text-lg text-zinc-600">{t("gallery.empty")}</p>}

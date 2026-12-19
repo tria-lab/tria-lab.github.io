@@ -23,7 +23,7 @@ export default async function Publications({ params }: PageProps<"/[lang]/public
   const publications = getPublications()
 
   return (
-    <div className="mx-auto max-w-4xl px-6 py-12 wrap-anywhere">
+    <div className="mx-auto max-w-6xl px-6 py-12 wrap-anywhere">
       {publications.map((publication) => (
         <JsonLd key={publication.uid} data={publicationJsonLd({ lang, publication })} />
       ))}

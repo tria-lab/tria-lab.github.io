@@ -22,10 +22,10 @@ export default async function About({ params }: PageProps<"/[lang]/about">) {
   if (!about) return notFound()
 
   return (
-    <div className="mx-auto max-w-4xl px-6 py-12">
+    <div className="mx-auto max-w-6xl px-6 py-12">
       <h1 className="mb-8 text-4xl font-bold">{t("page.about")}</h1>
 
-      <article>
+      <article className="max-w-4xl">
         <Markdown lang={lang}>{about.content}</Markdown>
       </article>
 
