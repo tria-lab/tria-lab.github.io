@@ -47,7 +47,7 @@ projects: # ids used in each student's `projects` list
   rofa: { labelEn: RoFA (ECG), labelKo: RoFA (심전도) }
   implantid: { labelEn: ImplantID, labelKo: ImplantID }
   flood: { labelEn: Urban Flood Detection, labelKo: 도시 침수 감지 }
-  logistics: { labelEn: Smart Resource Logistics, labelKo: 스마트 자원 물류 } # name to confirm
+  logistics: { labelEn: Intelligent Logistics Optimization, labelKo: 지능형 물류 최적화 }
   ophthalmology: { labelEn: AI4Opth, labelKo: AI4Opth } # AI for Ophthalmology and Oculomics
 
 students: # 한글 이름 가나다순. degree: phd | ms | undergrad (default undergrad)
