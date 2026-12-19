@@ -37,26 +37,28 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
 
   return (
     <div className="overflow-x-clip">
-      <section className="mx-auto grid max-w-6xl gap-12 px-6 py-20 md:grid-cols-[minmax(0,3fr)_minmax(16rem,2fr)] md:items-end md:py-28">
-        <div className="min-w-0">
-          <h1 className="mb-6 text-5xl font-bold tracking-tight text-balance sm:text-6xl md:text-7xl">
-            TRIA Lab
-          </h1>
-          <p className="max-w-3xl text-lg/relaxed font-semibold text-pretty text-hongik-dark-gray sm:text-xl">
-            {/* cSpell: disable-next-line */}
-            <span className="font-bold text-hongik-black">TR</span>ustworthy
-            {" " /* cSpell: disable-next-line */}
-            <span className="font-bold text-hongik-black">I</span>ntelligence for
-            {" " /* cSpell: disable-next-line */}
-            <span className="font-bold text-hongik-black">A</span>utonomous systems Laboratory
-          </p>
-        </div>
+      <section className="bg-hongik-midnight-blue text-hongik-white selection:bg-hongik-white selection:text-hongik-black!">
+        <div className="mx-auto grid max-w-6xl gap-12 px-6 py-20 md:grid-cols-[minmax(0,3fr)_minmax(16rem,2fr)] md:items-end md:py-28">
+          <div className="min-w-0">
+            <h1 className="mb-6 text-5xl font-bold tracking-tight text-balance sm:text-6xl md:text-7xl">
+              TRIA Lab
+            </h1>
+            <p className="max-w-3xl text-lg/relaxed font-semibold text-pretty text-hongik-light-gray sm:text-xl">
+              {/* cSpell: disable-next-line */}
+              <span className="font-bold text-hongik-white">TR</span>ustworthy
+              {" " /* cSpell: disable-next-line */}
+              <span className="font-bold text-hongik-white">I</span>ntelligence for
+              {" " /* cSpell: disable-next-line */}
+              <span className="font-bold text-hongik-white">A</span>utonomous systems Laboratory
+            </p>
+          </div>
 
-        <div className="border-t border-hongik-light-gray pt-6 md:border-t-0 md:border-l md:pt-0 md:pl-8">
-          <p className="mb-3 text-sm font-semibold tracking-wide text-hongik-medium-blue uppercase">
-            {t("home.vision")}
-          </p>
-          <p className="text-xl/relaxed font-medium text-pretty">{t("home.mission")}</p>
+          <div className="border-t border-hongik-white/30 pt-6 md:border-t-0 md:border-l md:pt-0 md:pl-8">
+            <p className="mb-3 text-sm font-semibold tracking-wide text-hongik-mint uppercase">
+              {t("home.vision")}
+            </p>
+            <p className="text-xl/relaxed font-medium text-pretty">{t("home.mission")}</p>
+          </div>
         </div>
       </section>
 
