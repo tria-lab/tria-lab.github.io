@@ -42,6 +42,14 @@ professors:
       - 홍익대학교 컴퓨터공학과 조교수 (2025–현재)
       - 펜실베이니아대학교 컴퓨터정보과학과 박사후연구원 (2022–2025)
       - 전자부품연구원(KETI) 연구원 (2011–2014)
+projects: # ids used in each student's `projects` list
+  atlas: { labelEn: ATLAS, labelKo: ATLAS }
+  rofa: { labelEn: RoFA (ECG), labelKo: RoFA (심전도) }
+  implantid: { labelEn: ImplantID, labelKo: ImplantID }
+  flood: { labelEn: Urban Flood Detection, labelKo: 도시 침수 감지 }
+  logistics: { labelEn: Smart Resource Logistics, labelKo: 스마트 자원 물류 } # name to confirm
+  ophthalmology: { labelEn: AI4Opth, labelKo: AI4Opth } # AI for Ophthalmology and Oculomics
+
 students: # 한글 이름 가나다순. degree: phd | ms | undergrad (default undergrad)
   - uid: 김범수
     nameKo: 김범수
@@ -51,7 +59,7 @@ students: # 한글 이름 가나다순. degree: phd | ms | undergrad (default un
     researchAreaEn: Data Mining, Machine Learning
     researchAreaKo: 데이터 마이닝, 머신러닝
     github: https://github.com/Bum-niverse
-
+    projects: [logistics]
   - uid: 김예송
     nameKo: 김예송
     # nameEn: # cSpell: disable-line
@@ -59,7 +67,7 @@ students: # 한글 이름 가나다순. degree: phd | ms | undergrad (default un
     # departmentKo:
     # researchAreaEn:
     # researchAreaKo:
-
+    projects: [implantid]
   - uid: 김재우
     nameKo: 김재우
     nameEn: Jaewoo Kim # cSpell: disable-line
@@ -68,7 +76,7 @@ students: # 한글 이름 가나다순. degree: phd | ms | undergrad (default un
     researchAreaEn: LLM Inference Optimization, TinyML, Efficient Machine Learning
     researchAreaKo: LLM 추론 최적화, TinyML, 효율적 머신러닝
     github: https://github.com/Bias92
-
+    projects: [atlas]
   - uid: 김형준
     nameKo: 김형준
     # nameEn:
@@ -76,7 +84,7 @@ students: # 한글 이름 가나다순. degree: phd | ms | undergrad (default un
     # departmentKo:
     # researchAreaEn:
     # researchAreaKo:
-
+    projects: [atlas]
   - uid: 김휘수
     nameKo: 김휘수
     nameEn: Hwisu Kim # cSpell: disable-line
@@ -84,7 +92,7 @@ students: # 한글 이름 가나다순. degree: phd | ms | undergrad (default un
     departmentKo: 산업·데이터공학 / 컴퓨터공학
     researchAreaEn: Spatiotemporal Graph Learning for Urban Flood Detection
     researchAreaKo: 시공간 그래프 신경망 기반 도시 침수 감지
-
+    projects: [flood]
   - uid: 문현율
     nameKo: 문현율
     nameEn: Hyunyul Moon # cSpell: disable-line
@@ -93,6 +101,15 @@ students: # 한글 이름 가나다순. degree: phd | ms | undergrad (default un
     # departmentKo:
     # researchAreaEn:
     # researchAreaKo:
+    projects: [flood]
+  - uid: 박소정
+    nameKo: 박소정
+    # nameEn: # cSpell: disable-line
+    # departmentEn:
+    # departmentKo:
+    # researchAreaEn:
+    # researchAreaKo:
+    projects: [flood]
   - uid: 박주민
     nameKo: 박주민
     nameEn: Joomin Park # cSpell: disable-line
@@ -100,7 +117,7 @@ students: # 한글 이름 가나다순. degree: phd | ms | undergrad (default un
     departmentKo: 컴퓨터공학
     researchAreaEn: ECG Analysis, Machine Learning, Biomedical Signal Processing
     researchAreaKo: 심전도 분석, 머신러닝, 생체 신호 처리
-
+    projects: [rofa, flood]
   - uid: 배나영
     nameKo: 배나영
     # nameEn: # cSpell: disable-line
@@ -108,7 +125,15 @@ students: # 한글 이름 가나다순. degree: phd | ms | undergrad (default un
     # departmentKo:
     # researchAreaEn:
     # researchAreaKo:
-
+    projects: [implantid]
+  - uid: 서채윤
+    nameKo: 서채윤
+    # nameEn: # cSpell: disable-line
+    # departmentEn:
+    # departmentKo:
+    # researchAreaEn:
+    # researchAreaKo:
+    projects: [implantid]
   - uid: 소정호
     nameKo: 소정호
     # nameEn: # cSpell: disable-line
@@ -116,7 +141,7 @@ students: # 한글 이름 가나다순. degree: phd | ms | undergrad (default un
     departmentKo: 컴퓨터공학
     # researchAreaEn:
     # researchAreaKo:
-
+    projects: [rofa, flood]
   - uid: 손기배
     nameKo: 손기배
     # nameEn: # cSpell: disable-line
@@ -124,7 +149,15 @@ students: # 한글 이름 가나다순. degree: phd | ms | undergrad (default un
     # departmentKo:
     # researchAreaEn:
     # researchAreaKo:
-
+    projects: [atlas]
+  - uid: 염지인
+    nameKo: 염지인
+    nameEn: Jiin Yum # cSpell: disable-line
+    # departmentEn:
+    # departmentKo:
+    # researchAreaEn:
+    # researchAreaKo:
+    projects: [flood]
   - uid: 윤서준
     nameKo: 윤서준
     # nameEn: # cSpell: disable-line
@@ -132,7 +165,7 @@ students: # 한글 이름 가나다순. degree: phd | ms | undergrad (default un
     # departmentKo:
     # researchAreaEn:
     # researchAreaKo:
-
+    projects: [implantid]
   - uid: 이광호
     nameKo: 이광호
     # nameEn: # cSpell: disable-line
@@ -140,7 +173,7 @@ students: # 한글 이름 가나다순. degree: phd | ms | undergrad (default un
     # departmentKo:
     # researchAreaEn:
     # researchAreaKo:
-
+    projects: [atlas]
   - uid: 이도현
     nameKo: 이도현
     # nameEn: # cSpell: disable-line
@@ -148,7 +181,7 @@ students: # 한글 이름 가나다순. degree: phd | ms | undergrad (default un
     # departmentKo:
     # researchAreaEn:
     # researchAreaKo:
-
+    projects: [flood]
   - uid: 이태훈
     nameKo: 이태훈
     # nameEn: # cSpell: disable-line
@@ -156,7 +189,7 @@ students: # 한글 이름 가나다순. degree: phd | ms | undergrad (default un
     # departmentKo:
     # researchAreaEn:
     # researchAreaKo:
-
+    projects: [ophthalmology, flood]
   - uid: 장문경
     nameKo: 장문경
     nameEn: Moonkyoung Jang # cSpell: disable-line
@@ -164,7 +197,7 @@ students: # 한글 이름 가나다순. degree: phd | ms | undergrad (default un
     departmentKo: 컴퓨터공학
     researchAreaEn: Diffusion Models, Controllable Image Generation
     researchAreaKo: 확산 모델, 제어 가능한 이미지 생성
-
+    projects: [flood]
   - uid: 홍진우
     nameKo: 홍진우
     # nameEn: # cSpell: disable-line
@@ -172,3 +205,4 @@ students: # 한글 이름 가나다순. degree: phd | ms | undergrad (default un
     # departmentKo:
     # researchAreaEn:
     # researchAreaKo:
+    projects: [rofa]

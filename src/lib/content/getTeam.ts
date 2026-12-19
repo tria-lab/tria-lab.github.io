@@ -13,6 +13,8 @@ const baseMemberSchema = z.object({
 const studentSchema = baseMemberSchema.extend({
   /** Graduate students (phd, ms) are listed first with full rows; undergrads in a compact grid. */
   degree: z.enum(["phd", "ms", "undergrad"]).default("undergrad"),
+  /** Project ids from the top-level `projects` map. */
+  projects: z.array(z.string()).default([]),
   departmentEn: z.string().optional(),
   departmentKo: z.string().optional(),
   researchAreaEn: z.string().optional(),
@@ -36,7 +38,10 @@ const professorSchema = baseMemberSchema.extend({
   appointmentsKo: z.array(z.string()).default([]),
 })
 
+const projectSchema = z.object({ labelEn: z.string().min(1), labelKo: z.string().min(1) })
+
 const teamSchema = z.object({
+  projects: z.record(z.string(), projectSchema).default({}),
   professors: z.array(professorSchema),
   students: z.array(studentSchema),
 })
@@ -60,6 +65,14 @@ export function getMemberResearchArea(member: TeamMember, lang: Locale) {
 
 export function getTeam(): TeamData {
   const data = teamSchema.parse(load(fs.readFileSync("src/content/team.yaml", "utf8")))
+
+  for (const student of data.students) {
+    for (const project of student.projects) {
+      if (!(project in data.projects)) {
+        throw new Error(`Unknown project "${project}" for team member ${student.uid}`)
+      }
+    }
+  }
 
   const ids = new Set<string>()
   for (const member of [...data.professors, ...data.students]) {
@@ -103,4 +116,9 @@ export function getTeamMemberImage(uid: string): string | undefined {
  */
 export function staticUidParam(uid: string) {
   return process.env.NODE_ENV === "development" ? encodeURIComponent(uid) : uid
+}
+
+export function getProjectLabel(team: TeamData, id: string, lang: Locale) {
+  const project = team.projects[id]
+  return lang === "en" ? project.labelEn : project.labelKo
 }
