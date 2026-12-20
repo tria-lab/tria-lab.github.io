@@ -241,7 +241,7 @@ students: # 한글 이름 가나다순. degree: phd | ms | undergrad | intern (d
     # departmentKo:
     # researchAreaEn:
     # researchAreaKo:
-    projects: [reliability]
+    # projects: []
   - uid: 이경훈
     nameKo: 이경훈
     nameEn: Kyunghun Lee # cSpell: disable-line
