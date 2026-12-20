@@ -70,7 +70,7 @@ students: # 한글 이름 가나다순. degree: phd | ms | undergrad | intern (d
     projects: [agents]
   - uid: 김기성
     nameKo: 김기성
-    # nameEn: # cSpell: disable-line
+    nameEn: Kiseong Kim # cSpell: disable-line
     # departmentEn:
     # departmentKo:
     # researchAreaEn:
@@ -78,7 +78,7 @@ students: # 한글 이름 가나다순. degree: phd | ms | undergrad | intern (d
     projects: [reliability]
   - uid: 김범수
     nameKo: 김범수
-    # nameEn:
+    nameEn: Beomsu Kim # cSpell: disable-line
     # departmentEn:
     # departmentKo:
     researchAreaEn: Data Mining, Machine Learning
@@ -87,7 +87,7 @@ students: # 한글 이름 가나다순. degree: phd | ms | undergrad | intern (d
     projects: [logistics]
   - uid: 김예송
     nameKo: 김예송
-    # nameEn: # cSpell: disable-line
+    nameEn: Yesong Kim # cSpell: disable-line
     # departmentEn:
     # departmentKo:
     # researchAreaEn:
@@ -104,7 +104,7 @@ students: # 한글 이름 가나다순. degree: phd | ms | undergrad | intern (d
     projects: [atlas]
   - uid: 김종운
     nameKo: 김종운
-    # nameEn: # cSpell: disable-line
+    nameEn: Jongwoon Kim # cSpell: disable-line -- common spelling, not yet confirmed by the student
     # departmentEn:
     # departmentKo:
     # researchAreaEn:
@@ -112,7 +112,7 @@ students: # 한글 이름 가나다순. degree: phd | ms | undergrad | intern (d
     projects: [reliability]
   - uid: 김지민
     nameKo: 김지민
-    # nameEn: # cSpell: disable-line
+    nameEn: Jimin Kim # cSpell: disable-line
     roleEn: Webmaster
     roleKo: 웹마스터
     # departmentEn:
@@ -122,7 +122,7 @@ students: # 한글 이름 가나다순. degree: phd | ms | undergrad | intern (d
     projects: [reliability]
   - uid: 김태한
     nameKo: 김태한
-    # nameEn: # cSpell: disable-line
+    nameEn: Taehan Kim # cSpell: disable-line
     # departmentEn:
     # departmentKo:
     # researchAreaEn:
@@ -130,7 +130,7 @@ students: # 한글 이름 가나다순. degree: phd | ms | undergrad | intern (d
     projects: [reliability]
   - uid: 김형준
     nameKo: 김형준
-    # nameEn:
+    nameEn: Hyoungjun Kim # cSpell: disable-line
     # departmentEn:
     # departmentKo:
     # researchAreaEn:
@@ -155,7 +155,7 @@ students: # 한글 이름 가나다순. degree: phd | ms | undergrad | intern (d
     projects: [flood]
   - uid: 박소정
     nameKo: 박소정
-    # nameEn: # cSpell: disable-line
+    nameEn: Sojung Park # cSpell: disable-line
     # departmentEn:
     # departmentKo:
     # researchAreaEn:
@@ -179,7 +179,7 @@ students: # 한글 이름 가나다순. degree: phd | ms | undergrad | intern (d
     projects: [rofa, flood]
   - uid: 박준환
     nameKo: 박준환
-    # nameEn: # cSpell: disable-line
+    nameEn: Junhwan Park # cSpell: disable-line
     # departmentEn:
     # departmentKo:
     # researchAreaEn:
@@ -187,7 +187,7 @@ students: # 한글 이름 가나다순. degree: phd | ms | undergrad | intern (d
     projects: [reliability]
   - uid: 배나영
     nameKo: 배나영
-    # nameEn: # cSpell: disable-line
+    nameEn: Nayoung Bae # cSpell: disable-line
     # departmentEn:
     # departmentKo:
     # researchAreaEn:
@@ -195,7 +195,7 @@ students: # 한글 이름 가나다순. degree: phd | ms | undergrad | intern (d
     projects: [implantid]
   - uid: 서채윤
     nameKo: 서채윤
-    # nameEn: # cSpell: disable-line
+    nameEn: Chaeyoon Seo # cSpell: disable-line -- common spelling, not yet confirmed by the student
     # departmentEn:
     # departmentKo:
     # researchAreaEn:
@@ -203,7 +203,7 @@ students: # 한글 이름 가나다순. degree: phd | ms | undergrad | intern (d
     projects: [implantid]
   - uid: 소정호
     nameKo: 소정호
-    # nameEn: # cSpell: disable-line
+    nameEn: Jungho Soh # cSpell: disable-line
     departmentEn: Computer Engineering
     departmentKo: 컴퓨터공학
     # researchAreaEn:
@@ -211,7 +211,7 @@ students: # 한글 이름 가나다순. degree: phd | ms | undergrad | intern (d
     projects: [rofa, flood]
   - uid: 손기배
     nameKo: 손기배
-    # nameEn: # cSpell: disable-line
+    nameEn: Gibae Son # cSpell: disable-line
     # departmentEn:
     # departmentKo:
     # researchAreaEn:
@@ -227,7 +227,7 @@ students: # 한글 이름 가나다순. degree: phd | ms | undergrad | intern (d
     projects: [flood]
   - uid: 윤서준
     nameKo: 윤서준
-    # nameEn: # cSpell: disable-line
+    nameEn: Seojun Yoon # cSpell: disable-line -- common spelling, not yet confirmed by the student
     # departmentEn:
     # departmentKo:
     # researchAreaEn:
@@ -235,7 +235,7 @@ students: # 한글 이름 가나다순. degree: phd | ms | undergrad | intern (d
     projects: [implantid]
   - uid: 윤희중
     nameKo: 윤희중
-    # nameEn: # cSpell: disable-line
+    nameEn: Heejung Yoon # cSpell: disable-line -- common spelling, not yet confirmed by the student
     degree: intern
     # departmentEn:
     # departmentKo:
@@ -244,7 +244,7 @@ students: # 한글 이름 가나다순. degree: phd | ms | undergrad | intern (d
     projects: [reliability]
   - uid: 이경훈
     nameKo: 이경훈
-    # nameEn: # cSpell: disable-line
+    nameEn: Kyunghun Lee # cSpell: disable-line
     # departmentEn:
     # departmentKo:
     # researchAreaEn:
@@ -252,7 +252,7 @@ students: # 한글 이름 가나다순. degree: phd | ms | undergrad | intern (d
     projects: [rofa]
   - uid: 이광호
     nameKo: 이광호
-    # nameEn: # cSpell: disable-line
+    nameEn: Kwangho Lee # cSpell: disable-line
     # departmentEn:
     # departmentKo:
     # researchAreaEn:
@@ -260,7 +260,7 @@ students: # 한글 이름 가나다순. degree: phd | ms | undergrad | intern (d
     projects: [atlas]
   - uid: 이도현
     nameKo: 이도현
-    # nameEn: # cSpell: disable-line
+    nameEn: Dohyun Lee # cSpell: disable-line
     # departmentEn:
     # departmentKo:
     # researchAreaEn:
@@ -268,7 +268,7 @@ students: # 한글 이름 가나다순. degree: phd | ms | undergrad | intern (d
     projects: [flood]
   - uid: 이시현
     nameKo: 이시현
-    # nameEn: # cSpell: disable-line
+    nameEn: Sihyun Lee # cSpell: disable-line -- common spelling, not yet confirmed by the student
     # departmentEn:
     # departmentKo:
     # researchAreaEn:
@@ -284,7 +284,7 @@ students: # 한글 이름 가나다순. degree: phd | ms | undergrad | intern (d
     projects: [agents]
   - uid: 이태훈
     nameKo: 이태훈
-    # nameEn: # cSpell: disable-line
+    nameEn: Taehoon Lee # cSpell: disable-line
     # departmentEn:
     # departmentKo:
     # researchAreaEn:
@@ -300,7 +300,7 @@ students: # 한글 이름 가나다순. degree: phd | ms | undergrad | intern (d
     projects: [flood]
   - uid: 장현진
     nameKo: 장현진
-    # nameEn: # cSpell: disable-line
+    nameEn: Hyunjin Jang # cSpell: disable-line
     # departmentEn:
     # departmentKo:
     # researchAreaEn:
@@ -308,7 +308,7 @@ students: # 한글 이름 가나다순. degree: phd | ms | undergrad | intern (d
     projects: [atlas]
   - uid: 진려원
     nameKo: 진려원
-    # nameEn: # cSpell: disable-line
+    nameEn: Ryuwon Jin # cSpell: disable-line
     # departmentEn:
     # departmentKo:
     # researchAreaEn:
@@ -316,7 +316,7 @@ students: # 한글 이름 가나다순. degree: phd | ms | undergrad | intern (d
     projects: [reliability]
   - uid: 홍진우
     nameKo: 홍진우
-    # nameEn: # cSpell: disable-line
+    nameEn: Jinwoo Hong # cSpell: disable-line -- common spelling, not yet confirmed by the student
     # departmentEn:
     # departmentKo:
     # researchAreaEn:
