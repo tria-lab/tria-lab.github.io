@@ -1,0 +1,4 @@
+# Send the bare domain straight to the English home page with a server redirect, so visitors
+# never see the "Redirecting" fallback page (public/index.html). 302 because the root
+# is a language chooser, not a permanent move; ! because index.html exists.
+/    /en/    302!
