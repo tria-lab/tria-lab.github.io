@@ -58,6 +58,13 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
               {t("home.vision")}
             </p>
             <p className="text-xl/relaxed font-medium text-pretty">{t("home.mission")}</p>
+            <A
+              href={localePath(lang, "/about")}
+              className="mt-6 text-hongik-white decoration-hongik-white/50 hover:text-hongik-mint hover:decoration-hongik-mint focus-visible:outline-hongik-mint"
+            >
+              {t("home.aboutLab")}
+              <ArrowRight aria-hidden="true" size={16} />
+            </A>
           </div>
         </div>
       </section>
