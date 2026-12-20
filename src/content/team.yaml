@@ -50,6 +50,7 @@ projects: # ids used in each student's `projects` list
   logistics: { labelEn: Intelligent Logistics Optimization, labelKo: 지능형 물류 최적화 }
   ophthalmology: { labelEn: AI4Opth, labelKo: AI4Opth } # AI for Ophthalmology and Oculomics
   agents: { labelEn: Agent Orchestration, labelKo: 에이전트 오케스트레이션 }
+  reliability: { labelEn: Multimodal Reliability Profiling, labelKo: 멀티모달 신뢰성 프로파일링 }
 
 students: # 한글 이름 가나다순. degree: phd | ms | undergrad | intern (default undergrad)
   - uid: 권오진
@@ -67,6 +68,7 @@ students: # 한글 이름 가나다순. degree: phd | ms | undergrad | intern (d
     # departmentKo:
     # researchAreaEn:
     # researchAreaKo:
+    projects: [reliability]
   - uid: 김범수
     nameKo: 김범수
     # nameEn:
@@ -100,6 +102,7 @@ students: # 한글 이름 가나다순. degree: phd | ms | undergrad | intern (d
     # departmentKo:
     # researchAreaEn:
     # researchAreaKo:
+    projects: [reliability]
   - uid: 김지민
     nameKo: 김지민
     # nameEn: # cSpell: disable-line
@@ -109,6 +112,7 @@ students: # 한글 이름 가나다순. degree: phd | ms | undergrad | intern (d
     # departmentKo:
     # researchAreaEn:
     # researchAreaKo:
+    projects: [reliability]
   - uid: 김태한
     nameKo: 김태한
     # nameEn: # cSpell: disable-line
@@ -116,6 +120,7 @@ students: # 한글 이름 가나다순. degree: phd | ms | undergrad | intern (d
     # departmentKo:
     # researchAreaEn:
     # researchAreaKo:
+    projects: [reliability]
   - uid: 김형준
     nameKo: 김형준
     # nameEn:
@@ -172,6 +177,7 @@ students: # 한글 이름 가나다순. degree: phd | ms | undergrad | intern (d
     # departmentKo:
     # researchAreaEn:
     # researchAreaKo:
+    projects: [reliability]
   - uid: 배나영
     nameKo: 배나영
     # nameEn: # cSpell: disable-line
@@ -228,6 +234,7 @@ students: # 한글 이름 가나다순. degree: phd | ms | undergrad | intern (d
     # departmentKo:
     # researchAreaEn:
     # researchAreaKo:
+    projects: [reliability]
   - uid: 이경훈
     nameKo: 이경훈
     # nameEn: # cSpell: disable-line
@@ -299,6 +306,7 @@ students: # 한글 이름 가나다순. degree: phd | ms | undergrad | intern (d
     # departmentKo:
     # researchAreaEn:
     # researchAreaKo:
+    projects: [reliability]
   - uid: 홍진우
     nameKo: 홍진우
     # nameEn: # cSpell: disable-line
