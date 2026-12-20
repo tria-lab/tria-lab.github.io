@@ -19,11 +19,18 @@ professors:
       Hongik University and directs TRIA Lab. His research focuses on trustworthy intelligent
       systems that actively understand their environments, recognize their limitations, and
       adapt to changing conditions. Before joining Hongik University, he was a postdoctoral
-      research scientist at the University of Pennsylvania.
+      research scientist at the University of Pennsylvania, where he worked on uncertainty
+      quantification, AI for ophthalmology, and multimodal AI for clinical conversations. At
+      TRIA Lab, he builds on this work toward intelligent systems that people can trust in
+      everyday environments, with healthcare as a flagship application. He welcomes
+      collaborations with researchers, clinicians, and industry partners.
     bioKo: >-
       장국진 교수는 홍익대학교 컴퓨터공학과 조교수로 TRIA 연구실을 이끌고 있습니다. 환경을 능동적으로
       이해하고, 자신의 한계를 인식하며, 변화하는 상황에 적응할 수 있는 신뢰 가능한 지능형 시스템을
-      연구합니다. 홍익대학교 부임 전에는 미국 펜실베이니아대학교에서 박사후연구원으로 재직했습니다.
+      연구합니다. 홍익대학교 부임 전에는 미국 펜실베이니아대학교 박사후연구원으로 불확실성 정량화,
+      안과 AI, 진료 대화를 위한 멀티모달 AI를 연구했습니다. TRIA 연구실에서는 이러한 연구를
+      바탕으로, 의료를 대표 응용 분야로 삼아 일상 환경에서 사람들이 신뢰할 수 있는 지능형 시스템을
+      만들어 가고 있습니다. 연구자, 의료진, 산업계와의 협력을 환영합니다.
     educationEn:
       - Ph.D., Electrical and Systems Engineering, University of Pennsylvania
       - A.M., Statistics, The Wharton School, University of Pennsylvania
