@@ -11,7 +11,7 @@ import { ViewTransition } from "react"
 export default async function Team({ lang }: { lang: Locale }) {
   const { t } = await getTranslation(lang)
   const team = getTeam()
-  const { professors, students } = team
+  const { professors, students, alumni } = team
   const degreeOrder = { phd: 0, ms: 1, undergrad: 2, intern: 3 } as const
   const graduates = students
     .filter((member) => member.degree === "phd" || member.degree === "ms")
@@ -177,6 +177,30 @@ export default async function Team({ lang }: { lang: Locale }) {
           </div>
         )}
       </div>
+
+      {alumni.length > 0 && (
+        <div className="mt-12">
+          <Heading level={2} id="alumni">
+            {t("team.alumni")}
+          </Heading>
+          <ul className="divide-y divide-hongik-light-gray border-y border-hongik-light-gray">
+            {alumni.map((member) => {
+              const position = lang === "en" ? member.positionEn : member.positionKo
+              return (
+                <li
+                  key={member.uid}
+                  className="flex flex-col gap-x-4 gap-y-0.5 py-3 sm:flex-row sm:items-baseline"
+                >
+                  <span className="font-semibold sm:w-48 sm:shrink-0">
+                    {getMemberName(member, lang)}
+                  </span>
+                  {position && <span className="text-hongik-dark-gray">{position}</span>}
+                </li>
+              )
+            })}
+          </ul>
+        </div>
+      )}
     </section>
   )
 }

@@ -322,3 +322,10 @@ students: # 한글 이름 가나다순. degree: phd | ms | undergrad | intern (d
     # researchAreaEn:
     # researchAreaKo:
     projects: [rofa]
+
+alumni: # 한글 이름 가나다순. position: where they are now
+  - uid: 김태건
+    nameKo: 김태건
+    nameEn: Taegeon Kim # cSpell: disable-line
+    positionEn: AI Application Engineer, SK ecoplant # cSpell: disable-line
+    positionKo: SK에코플랜트 AI Application Engineer

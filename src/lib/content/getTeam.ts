@@ -25,6 +25,12 @@ const studentSchema = baseMemberSchema.extend({
   github: z.url().optional(),
 })
 
+/** Former members, listed by name with where they are now. */
+const alumnusSchema = baseMemberSchema.extend({
+  positionEn: z.string().optional(),
+  positionKo: z.string().optional(),
+})
+
 const professorSchema = baseMemberSchema.extend({
   email: z.email(),
   googleScholar: z.url().optional(),
@@ -47,12 +53,13 @@ const teamSchema = z.object({
   projects: z.record(z.string(), projectSchema).default({}),
   professors: z.array(professorSchema),
   students: z.array(studentSchema),
+  alumni: z.array(alumnusSchema).default([]),
 })
 
 export type TeamData = z.infer<typeof teamSchema>
 export type TeamMember = TeamData["professors"][number] | TeamData["students"][number]
 
-export function getMemberName(member: TeamMember, lang: Locale) {
+export function getMemberName(member: Pick<TeamMember, "nameKo" | "nameEn">, lang: Locale) {
   return lang === "en" ? (member.nameEn ?? member.nameKo) : member.nameKo
 }
 
@@ -78,7 +85,7 @@ export function getTeam(): TeamData {
   }
 
   const ids = new Set<string>()
-  for (const member of [...data.professors, ...data.students]) {
+  for (const member of [...data.professors, ...data.students, ...data.alumni]) {
     if (ids.has(member.uid)) {
       throw new Error(`Duplicate team member id: ${member.uid}`)
     }
